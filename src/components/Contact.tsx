@@ -15,7 +15,7 @@ export function Contact({ data, social }: { data: Portfolio["contact"]; social: 
               <li key={s.label}>
                 <a href={s.href} target={s.href.startsWith("mailto:") ? undefined : "_blank"} rel="noopener noreferrer"
                   className="flex min-h-12 items-center gap-3 rounded-2xl text-sm transition hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-brand shadow-glass"><Icon name={s.icon} size={18} /></span>
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-brand shadow-glass dark:bg-white/10 dark:text-accent dark:shadow-none"><Icon name={s.icon} size={18} /></span>
                   <span><span className="block text-xs text-muted">{s.label}</span><span className="break-all font-medium">{s.value}</span></span>
                 </a>
               </li>

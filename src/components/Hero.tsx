@@ -26,7 +26,7 @@ export function Hero({ person, hero }: { person: Portfolio["person"]; hero: Port
 
         <div className="relative order-1 mx-auto w-full max-w-sm lg:order-2 lg:max-w-none">
           <div className="absolute -right-10 -top-10 h-64 w-64 rounded-full bg-accent/40 blur-3xl" aria-hidden="true" />
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[2.5rem] border border-white/80 bg-gradient-to-br from-white/90 via-[#E9E4FB] to-accent/60 shadow-float">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[2.5rem] border border-white/80 bg-gradient-to-br from-white/90 via-[#E9E4FB] to-accent/60 shadow-float dark:border-white/10 dark:from-white/10 dark:via-white/5 dark:shadow-float-dark">
             {img ? (
               <Image src={img.src} alt={img.alt} fill priority sizes="(min-width:1024px) 40vw, 90vw" className="object-cover" />
             ) : (
@@ -39,7 +39,7 @@ export function Hero({ person, hero }: { person: Portfolio["person"]; hero: Port
           {hero.floatingCards.map((c, i) => (
             <Float key={c.title} delay={i * 1.2} amount={7}
               className={`glass absolute flex items-center gap-3 rounded-2xl p-3 pr-4 ${i === 0 ? "-left-2 top-8 sm:-left-8" : "-right-2 bottom-10 sm:-right-8"}`}>
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-white text-brand"><Icon name={c.icon} size={20} /></span>
+              <span className="grid h-10 w-10 place-items-center rounded-xl bg-white text-brand dark:bg-white/10 dark:text-accent"><Icon name={c.icon} size={20} /></span>
               <span className="text-xs leading-tight"><b className="block text-sm">{c.title}</b><span className="text-muted">{c.text}</span></span>
             </Float>
           ))}

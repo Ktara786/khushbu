@@ -37,7 +37,7 @@ export default async function ProjectPage({ params }: Props) {
             {p.sourceUrl && <a href={p.sourceUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost"><Github size={16} aria-hidden="true" />{d.projects.sourceLabel}</a>}
           </div>
 
-          <div className="relative mt-8 aspect-[16/10] overflow-hidden rounded-[1.75rem] border border-white/90 shadow-float">
+          <div className="relative mt-8 aspect-[16/10] overflow-hidden rounded-[1.75rem] border border-white/90 shadow-float dark:border-white/10 dark:shadow-float-dark">
             <Image src={p.image} alt={p.imageAlt} fill priority unoptimized={p.image.endsWith(".svg")} sizes="(min-width:1024px) 960px, 92vw" className="object-cover" />
           </div>
 

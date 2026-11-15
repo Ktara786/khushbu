@@ -9,7 +9,7 @@ export function Experience({ data }: { data: Portfolio["experience"] }) {
       <ol className="relative mt-8 space-y-5 border-l-2 border-accent/40 pl-6 sm:pl-8">
         {data.items.map((e, i) => (
           <li key={`${e.role}-${i}`} className="relative">
-            <span className="absolute -left-[2.15rem] top-6 h-3.5 w-3.5 rounded-full border-4 border-white bg-brand shadow-glass sm:-left-[2.65rem]" aria-hidden="true" />
+            <span className="absolute -left-[2.15rem] top-6 h-3.5 w-3.5 rounded-full border-4 border-canvas bg-brand shadow-glass sm:-left-[2.65rem]" aria-hidden="true" />
             <Reveal delay={i * 0.08}>
               <div className="tile p-5 sm:p-6">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">

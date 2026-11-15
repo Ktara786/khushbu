@@ -14,7 +14,7 @@ export function Process({ data }: { data: Portfolio["process"] }) {
             <Reveal delay={i * 0.08} className="h-full">
               <div className="tile relative h-full p-5 transition duration-300 hover:-translate-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-white text-brand shadow-glass"><Icon name={s.icon} size={20} /></span>
+                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-white text-brand shadow-glass dark:bg-white/10 dark:text-accent dark:shadow-none"><Icon name={s.icon} size={20} /></span>
                   <span className="text-2xl font-semibold text-accent">{s.step}</span>
                 </div>
                 <h3 className="mt-4 font-semibold leading-snug">{s.title}</h3>
