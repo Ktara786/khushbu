@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; scroll-padding-top: 6.5rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: #F5F5FA; color: #171725; -webkit-font-smoothing: antialiased; }
+
+/* soft lavender atmosphere behind the whole page */
+.bg-atmosphere {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(42rem 30rem at 88% 4%, rgba(169,154,239,.38), transparent 62%),
+    radial-gradient(34rem 30rem at -5% 42%, rgba(139,117,216,.16), transparent 60%),
+    radial-gradient(40rem 30rem at 105% 92%, rgba(169,154,239,.30), transparent 60%);
+}
+
+@layer components {
+  .glass { @apply bg-white/60 backdrop-blur-xl border border-white/80 shadow-glass; }
+  .panel { @apply glass rounded-[2rem] p-6 sm:p-10; }
+  .tile  { @apply bg-white/70 border border-white/90 rounded-2xl shadow-glass; }
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.14em] text-brand; }
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold transition duration-200 active:scale-[.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand; }
+  .btn-primary { @apply btn bg-ink text-white shadow-float hover:bg-[#2a2a40]; }
+  .btn-ghost { @apply btn bg-white/70 text-ink border border-white hover:bg-white; }
+  .field { @apply w-full min-h-12 rounded-2xl border border-white bg-white/80 px-4 text-sm text-ink placeholder:text-muted/70 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/40; }
+}

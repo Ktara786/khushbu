@@ -1,0 +1,221 @@
+{
+  "meta": {
+    "siteUrl": "https://your-domain.vercel.app",
+    "title": "Khushbu | Frontend-Focused Full Stack Developer",
+    "description": "Portfolio of Khushbu, a frontend-focused full stack developer building modern, responsive web applications with React, Next.js, Node.js and MongoDB.",
+    "keywords": ["Khushbu", "Frontend Developer", "Full Stack Developer", "React", "Next.js", "TypeScript", "MERN"],
+    "locale": "en_US",
+    "themeColor": "#F5F5FA"
+  },
+  "person": {
+    "name": "Khushbu",
+    "monogram": "KH",
+    "title": "Frontend-Focused Full Stack Developer",
+    "summary": "Frontend-focused full stack developer building modern web applications, responsive interfaces and eCommerce solutions."
+  },
+  "navigation": {
+    "links": [
+      { "label": "Home", "href": "#home" },
+      { "label": "About", "href": "#about" },
+      { "label": "Skills", "href": "#skills" },
+      { "label": "Experience", "href": "#experience" },
+      { "label": "Projects", "href": "#projects" },
+      { "label": "Contact", "href": "#contact" }
+    ],
+    "cta": { "label": "Let's Talk", "href": "#contact" }
+  },
+  "hero": {
+    "id": "home",
+    "greeting": "Hello, I'm",
+    "description": "I build modern, responsive and scalable web applications by combining thoughtful frontend experiences with reliable backend functionality.",
+    "primaryCta": { "label": "View My Work", "href": "#projects" },
+    "resume": { "label": "Download Resume", "url": "/resume.pdf" },
+    "profileImage": { "src": "", "alt": "Portrait of Khushbu" },
+    "floatingCards": [
+      { "icon": "Code2", "title": "Frontend", "text": "React.js · Next.js · TypeScript" },
+      { "icon": "Server", "title": "Backend", "text": "Node.js · Express.js · GraphQL" }
+    ]
+  },
+  "about": {
+    "id": "about",
+    "eyebrow": "About me",
+    "title": "Building Experiences Through Code",
+    "paragraphs": [
+      "I'm a frontend-focused full stack developer with professional experience building modern web applications, responsive interfaces and eCommerce solutions.",
+      "My main expertise is React.js, Next.js, JavaScript and TypeScript, backed by Node.js, Express.js, MongoDB, REST APIs and GraphQL. I enjoy turning ideas and designs into functional, scalable and user-friendly applications, and I use AI-assisted development tools to improve my workflow."
+    ],
+    "cards": [
+      { "icon": "LayoutTemplate", "title": "Frontend Development", "text": "Responsive interfaces built with React.js, Next.js and TypeScript." },
+      { "icon": "Layers", "title": "Full Stack Experience", "text": "Backend work with Node.js, Express.js, MongoDB, REST APIs and GraphQL." },
+      { "icon": "Users", "title": "Client Project Experience", "text": "Understanding requirements, integrating APIs and troubleshooting issues with teams." }
+    ]
+  },
+  "skills": {
+    "id": "skills",
+    "eyebrow": "Tools & skills",
+    "title": "Technologies I Work With",
+    "categories": [
+      { "name": "Frontend", "items": [
+        { "name": "React.js", "logo": "react" },
+        { "name": "Next.js", "logo": "nextdotjs" },
+        { "name": "JavaScript", "logo": "javascript" },
+        { "name": "TypeScript", "logo": "typescript" },
+        { "name": "HTML5", "logo": "html5" },
+        { "name": "CSS3", "logo": "css3" },
+        { "name": "Tailwind CSS", "logo": "tailwindcss" }
+      ] },
+      { "name": "Backend", "items": [
+        { "name": "Node.js", "logo": "nodedotjs" },
+        { "name": "Express.js", "logo": "express" },
+        { "name": "MongoDB", "logo": "mongodb" },
+        { "name": "REST APIs", "icon": "Workflow" },
+        { "name": "GraphQL", "logo": "graphql" }
+      ] },
+      { "name": "Tools", "items": [
+        { "name": "Git", "logo": "git" },
+        { "name": "GitHub", "logo": "github" },
+        { "name": "VS Code", "logo": "visualstudiocode" },
+        { "name": "Postman", "logo": "postman" },
+        { "name": "Figma", "logo": "figma" },
+        { "name": "AI-assisted development tools", "icon": "Sparkles" }
+      ] }
+    ]
+  },
+  "projects": {
+    "id": "projects",
+    "eyebrow": "Featured projects",
+    "title": "Selected Work",
+    "description": "A few projects I've built. Details marked in [brackets] are placeholders to replace.",
+    "liveLabel": "Live Demo",
+    "sourceLabel": "Source Code",
+    "detailsLabel": "View details",
+    "backLabel": "Back to all projects",
+    "labels": { "overview": "Overview", "role": "My role", "highlights": "What's included", "stack": "Tech stack", "status": "Status" },
+    "items": [
+      {
+        "slug": "estatetrack",
+        "title": "EstateTrack",
+        "category": "Real estate management application",
+        "summary": "A real estate management application built with the MERN stack, with property management and a dashboard.",
+        "image": "/projects/estatetrack.svg",
+        "imageAlt": "Preview of the EstateTrack property dashboard (placeholder artwork)",
+        "tags": ["MongoDB", "Express.js", "React.js", "Node.js"],
+        "liveUrl": "",
+        "sourceUrl": "",
+        "detail": {
+          "overview": "EstateTrack is a real estate management application built with the MERN stack, covering property management and a dashboard.",
+          "role": "[Add your role and responsibilities]",
+          "highlights": ["Property management", "Dashboard", "[Add another feature you completed]"],
+          "stack": ["MongoDB", "Express.js", "React.js", "Node.js"],
+          "status": "[Add status, e.g. completed / in progress]"
+        }
+      },
+      {
+        "slug": "fashion-ecommerce",
+        "title": "Fashion Ecommerce",
+        "category": "Ecommerce frontend",
+        "summary": "An ecommerce frontend built with Next.js, including the homepage and admin dashboard frontend.",
+        "image": "/projects/fashion-ecommerce.svg",
+        "imageAlt": "Preview of the Fashion Ecommerce homepage (placeholder artwork)",
+        "tags": ["Next.js", "React.js", "Tailwind CSS"],
+        "liveUrl": "",
+        "sourceUrl": "",
+        "detail": {
+          "overview": "A fashion ecommerce project built with Next.js, focused on frontend development: the storefront homepage and the admin dashboard frontend.",
+          "role": "[Add your role and responsibilities]",
+          "highlights": ["Homepage", "Admin dashboard frontend", "[Add another feature you completed]"],
+          "stack": ["Next.js", "React.js", "[Add styling / state tools used]"],
+          "status": "[Add status]"
+        }
+      },
+      {
+        "slug": "financial-freedom-assessment",
+        "title": "Financial Freedom Assessment",
+        "category": "Freelance client project",
+        "summary": "A financial freedom assessment platform built with Next.js, Prisma and PostgreSQL, with a questionnaire flow and results.",
+        "image": "/projects/financial-assessment.svg",
+        "imageAlt": "Preview of the assessment questionnaire and results (placeholder artwork)",
+        "tags": ["Next.js", "Prisma", "PostgreSQL"],
+        "liveUrl": "",
+        "sourceUrl": "",
+        "detail": {
+          "overview": "A freelance project: a financial freedom assessment platform built with Next.js, Prisma and PostgreSQL. Users move through a questionnaire-based flow and see results.",
+          "role": "[Add your role. Avoid client names unless you have permission.]",
+          "highlights": ["Questionnaire-based user flow", "Results view", "[Only list functionality that is complete]"],
+          "stack": ["Next.js", "Prisma", "PostgreSQL"],
+          "status": "[Add status]"
+        }
+      }
+    ]
+  },
+  "experience": {
+    "id": "experience",
+    "eyebrow": "Experience",
+    "title": "My Professional Journey",
+    "description": "Company names and dates are placeholders. Replace them in the JSON file.",
+    "items": [
+      {
+        "role": "Full Stack / MERN Developer",
+        "company": "[Company name]",
+        "period": "[Start date] – [End date]",
+        "type": "Professional experience",
+        "points": [
+          "Built frontend features with React and integrated them with APIs.",
+          "Fetched and managed data with GraphQL.",
+          "Communicated with clients to understand requirements.",
+          "Owned features end to end and coordinated with the team."
+        ]
+      },
+      {
+        "role": "Freelance Full Stack Developer",
+        "company": "Self-employed",
+        "period": "[Start date] – [End date]",
+        "type": "Freelance",
+        "points": [
+          "Developed full stack client projects from requirements to delivery.",
+          "Worked with Next.js, Prisma and PostgreSQL."
+        ]
+      }
+    ]
+  },
+  "process": {
+    "id": "process",
+    "eyebrow": "My process",
+    "title": "How I Build Applications",
+    "steps": [
+      { "step": "01", "icon": "ClipboardList", "title": "Understand Requirements", "text": "Clarify goals, users and constraints before writing code." },
+      { "step": "02", "icon": "Compass", "title": "Plan & Architect", "text": "Break the work into components, data models and API contracts." },
+      { "step": "03", "icon": "PenTool", "title": "Design & Develop", "text": "Turn designs into accessible, responsive, maintainable code." },
+      { "step": "04", "icon": "Gauge", "title": "Test & Optimize", "text": "Troubleshoot issues and improve performance and usability." },
+      { "step": "05", "icon": "Rocket", "title": "Deploy & Maintain", "text": "Ship the release and keep improving it after launch." }
+    ]
+  },
+  "testimonials": {
+    "id": "testimonials",
+    "eyebrow": "Testimonials",
+    "title": "What Clients Say",
+    "items": []
+  },
+  "contact": {
+    "id": "contact",
+    "eyebrow": "Let's connect",
+    "title": "Have a Project in Mind?",
+    "description": "Have an interesting opportunity or project? Let's connect and build something meaningful together.",
+    "form": {
+      "nameLabel": "Name", "namePlaceholder": "Your name",
+      "emailLabel": "Email", "emailPlaceholder": "you@example.com",
+      "projectTypeLabel": "Project type", "projectTypePlaceholder": "Select a project type",
+      "projectTypes": ["Frontend development", "Full stack web application", "Ecommerce website", "Job opportunity", "Something else"],
+      "messageLabel": "Message", "messagePlaceholder": "Tell me about your project",
+      "submitLabel": "Send Message", "loadingLabel": "Sending…",
+      "successMessage": "Message sent. I'll get back to you soon.",
+      "errorMessage": "The message couldn't be sent. Please try again or email me directly."
+    }
+  },
+  "social": [
+    { "label": "Email", "value": "your-email@example.com", "href": "mailto:your-email@example.com", "icon": "Mail" },
+    { "label": "LinkedIn", "value": "linkedin.com/in/your-handle", "href": "https://www.linkedin.com/in/your-handle", "icon": "Linkedin" },
+    { "label": "GitHub", "value": "github.com/your-handle", "href": "https://github.com/your-handle", "icon": "Github" }
+  ],
+  "footer": { "text": "Khushbu. Built with Next.js." }
+}
