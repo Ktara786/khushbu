@@ -37,7 +37,7 @@
     "greeting": "Hello, I'm",
     "description": "I build modern, responsive and scalable web applications by combining thoughtful frontend experiences with reliable backend functionality.",
     "primaryCta": { "label": "View My Work", "href": "#projects" },
-    "resume": { "label": "Download Resume", "url": "/resume-22-new.pdf" },
+    "resume": { "label": "View Resume", "url": "/resume-22-new.pdf" },
     "profileImage": { "src": "", "alt": "Portrait of Khushbu" },
     "floatingCards": [
       {
@@ -203,36 +203,58 @@
       }
     ]
   },
+
   "experience": {
     "id": "experience",
     "eyebrow": "Experience",
     "title": "My Professional Journey",
-    "description": "Company names and dates are placeholders. Replace them in the JSON file.",
+    "description": "My experience spans professional software development, independent freelance projects, and collaborating with teams to build and deliver web applications.",
     "items": [
       {
-        "role": "Full Stack / MERN Developer",
-        "company": "[Company name]",
-        "period": "[Start date] – [End date]",
+        "role": "Full Stack Developer",
+        "company": "Dynamic Dreamz",
+        "period": "Feb 2026 – Present",
         "type": "Professional experience",
         "points": [
-          "Built frontend features with React and integrated them with APIs.",
-          "Fetched and managed data with GraphQL.",
-          "Communicated with clients to understand requirements.",
-          "Owned features end to end and coordinated with the team."
+          "Developed and enhanced e-commerce storefront features using React.js, Next.js, and Shopify Hydrogen.",
+          "Built frontend modules for a headless Shopify storefront and integrated product and store data using the GraphQL Storefront API.",
+          "Developed frontend modules for a jewelry e-commerce platform using Next.js and integrated backend services through Medusa APIs.",
+          "Worked on frontend performance improvements, focusing on page loading speed, CSS loading, and API response handling.",
+          "Participated in client meetings to explain implemented features, understand requirements, and discuss development changes.",
+          "Coordinated two developers on a B2B portal by assigning tasks, tracking progress, and communicating updates to the team lead.",
+          "Handled project coordination and client communication independently during the team lead's three-day absence."
+        ]
+      },
+      {
+        "role": "Software Development Intern",
+        "company": "Dynamic Dreamz",
+        "period": "Sep 2025 – Jan 2026",
+        "type": "Internship",
+        "points": [
+          "Independently developed the frontend of a fitness website using Next.js, integrating dynamic content through WordPress REST APIs.",
+          "Built responsive user interfaces and reusable frontend components.",
+          "Performed end-to-end testing of a B2B portal, identifying bugs, usability issues, edge cases, and workflow improvements.",
+          "Researched feature enhancements and coordinated approved development tasks with frontend and backend developers."
         ]
       },
       {
         "role": "Freelance Full Stack Developer",
-        "company": "Self-employed",
-        "period": "[Start date] – [End date]",
+        "company": "FreedomCheckup",
+        "period": "Jul 2026 – Nov 2026",
         "type": "Freelance",
         "points": [
-          "Developed full stack client projects from requirements to delivery.",
-          "Worked with Next.js, Prisma and PostgreSQL."
+          "Independently developed a financial assessment platform using Next.js and Supabase, handling the project from requirements gathering to deployment.",
+          "Built a multi-section financial questionnaire, Next.js API routes, authentication, and database operations.",
+          "Integrated Razorpay for payments and implemented email functionality.",
+          "Developed a personalized dashboard displaying financial scores, insights, and downloadable PDF reports.",
+          "Implemented a seven-day financial tracking journey, certificate generation, and social-sharing functionality.",
+          "Managed client communication, discussed requirements, handled feedback, and independently delivered requested features.",
+          "Deployed the application using Vercel."
         ]
       }
     ]
   },
+
   "process": {
     "id": "process",
     "eyebrow": "My process",

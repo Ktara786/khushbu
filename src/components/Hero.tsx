@@ -1,7 +1,8 @@
 import Image from "next/image";
-import { ArrowUpRight, Download } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Float, Reveal } from "./Motion";
 import { Icon } from "./Icon";
+import { ResumeModal } from "./ResumeModal";
 import type { Portfolio } from "@/types/portfolio";
 
 export function Hero({ person, hero }: { person: Portfolio["person"]; hero: Portfolio["hero"] }) {
@@ -19,7 +20,7 @@ export function Hero({ person, hero }: { person: Portfolio["person"]; hero: Port
           <Reveal delay={0.32} className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a href={hero.primaryCta.href} className="btn-primary">{hero.primaryCta.label} <ArrowUpRight size={16} aria-hidden="true" /></a>
             {hero.resume.url && (
-              <a href={hero.resume.url} download className="btn-ghost">{hero.resume.label} <Download size={16} aria-hidden="true" /></a>
+              <ResumeModal url={hero.resume.url} label={hero.resume.label} />
             )}
           </Reveal>
         </div>
