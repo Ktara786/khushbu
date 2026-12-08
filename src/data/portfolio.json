@@ -135,28 +135,64 @@
       "status": "Status"
     },
     "items": [
-      {
-        "slug": "estatetrack",
-        "title": "EstateTrack",
-        "category": "Real estate management application",
-        "summary": "A real estate management application built with the MERN stack, with property management and a dashboard.",
-        "image": "/projects/estatetrack.svg",
-        "imageAlt": "Preview of the EstateTrack property dashboard (placeholder artwork)",
-        "tags": ["MongoDB", "Express.js", "React.js", "Node.js"],
-        "liveUrl": "",
-        "sourceUrl": "",
-        "detail": {
-          "overview": "EstateTrack is a real estate management application built with the MERN stack, covering property management and a dashboard.",
-          "role": "[Add your role and responsibilities]",
-          "highlights": [
-            "Property management",
-            "Dashboard",
-            "[Add another feature you completed]"
-          ],
-          "stack": ["MongoDB", "Express.js", "React.js", "Node.js"],
-          "status": "[Add status, e.g. completed / in progress]"
-        }
-      },
+      
+{
+  "slug": "headless-ecommerce-platform",
+  "title": "Headless E-commerce Platform",
+  "category": "Confidential Client Project",
+  "summary": "A modern headless jewellery commerce platform built to deliver a flexible shopping experience with dynamic product configurations, personalized product options, and integrated commerce functionality.",
+  "image": "/projects/headless-ecommerce.svg",
+  "imageAlt": "Headless jewellery commerce platform with product cards, configuration options, and shopping interface",
+  "tags": [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Medusa.js",
+    "Tailwind CSS",
+    "REST APIs"
+  ],
+  "liveUrl": "",
+  "sourceUrl": "",
+  "detail": {
+    "overview": "Worked on a headless e-commerce platform focused on migrating a traditional commerce experience into a modern Next.js storefront integrated with Medusa.js. The project involved dynamic product experiences, configurable jewellery products, customer account functionality, and commerce workflows.",
+    "role": "Full Stack Developer, primarily responsible for storefront development, API integration, application logic, and backend integration.",
+    "highlights": [
+      "Developed dynamic product listing and product detail experiences.",
+      "Integrated Medusa.js APIs for products, categories, cart, and customer functionality.",
+      "Implemented configurable jewellery products with diamond and setting selection.",
+      "Developed wishlist functionality with persistent storage and customer account synchronization.",
+      "Implemented cart persistence and synchronization across customer sessions.",
+      "Integrated product media galleries, videos, and interactive product experiences.",
+      "Implemented currency switching and dynamic product options.",
+      "Integrated the iJewel3D product configurator into product detail pages (PDPs), enabling interactive 3D product customization."
+    ],
+    "stack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Medusa.js v2",
+      "Medusa JS SDK",
+      "Tailwind CSS",
+      "REST APIs"
+    ],
+    "status": "Completed – Client Project",
+    "challenges": [
+      "Integrating a headless storefront with backend commerce services.",
+      "Managing complex product configurations and dynamic product options.",
+      "Maintaining cart and wishlist consistency across login sessions.",
+      "Handling product media and dynamic product data.",
+      "Building reusable storefront components without breaking existing functionality."
+    ],
+    "learnings": [
+      "Working with headless commerce architecture.",
+      "Integrating Medusa.js backend services with Next.js.",
+      "Managing complex e-commerce application state.",
+      "Building configurable product experiences.",
+      "Implementing persistent cart and wishlist workflows."
+    ]
+  }
+},
+
       {
         "slug": "fashion-ecommerce",
         "title": "Fashion Ecommerce",
@@ -180,27 +216,65 @@
         }
       },
       {
-        "slug": "financial-freedom-assessment",
-        "title": "Financial Freedom Assessment",
-        "category": "Freelance client project",
-        "summary": "A financial freedom assessment platform built with Next.js, Prisma and PostgreSQL, with a questionnaire flow and results.",
-        "image": "/projects/financial-assessment.svg",
-        "imageAlt": "Preview of the assessment questionnaire and results (placeholder artwork)",
-        "tags": ["Next.js", "Prisma", "PostgreSQL"],
-        "liveUrl": "",
-        "sourceUrl": "",
-        "detail": {
-          "overview": "A freelance project: a financial freedom assessment platform built with Next.js, Prisma and PostgreSQL. Users move through a questionnaire-based flow and see results.",
-          "role": "[Add your role. Avoid client names unless you have permission.]",
-          "highlights": [
-            "Questionnaire-based user flow",
-            "Results view",
-            "[Only list functionality that is complete]"
-          ],
-          "stack": ["Next.js", "Prisma", "PostgreSQL"],
-          "status": "[Add status]"
-        }
-      }
+  "slug": "financial-freedom-assessment",
+  "title": "FreedomCheckup – Financial Freedom Platform",
+  "category": "Freelance Client Project",
+  "summary": "A financial wellness platform that helps users understand their financial health, estimate their financial freedom age, and discover actionable steps towards financial independence.",
+  "image": "/projects/financial-assessment.svg",
+  "imageAlt": "FreedomCheckup financial assessment platform showing its questionnaire and financial dashboard",
+  "tags": [
+    "Next.js",
+    "TypeScript",
+    "React",
+    "Tailwind CSS",
+    "Supabase",
+    "Razorpay",
+    "Google Analytics 4"
+  ],
+  "liveUrl": "https://freedomcheckup.com",
+  "sourceUrl": "",
+  "detail": {
+    "overview": "FreedomCheckup is a freelance client project focused on helping people understand their current financial position and work towards financial independence. The platform guides users through a dynamic financial questionnaire and generates personalised financial insights, including financial health, net worth, wealth gaps, and estimated financial freedom age.",
+    "role": "Worked as a Frontend Tech Lead and Full-stack Developer, leading frontend development and contributing to application architecture, questionnaire implementation, Supabase integration, payment workflows, authentication, dashboard development, and analytics.",
+    "highlights": [
+      "Designed and developed the product landing page and financial assessment questionnaire.",
+      "Implemented financial assessment functionality to evaluate users' financial health, net worth, wealth gaps, and estimated financial freedom age.",
+      "Integrated Supabase authentication and PostgreSQL database services.",
+      "Integrated Razorpay payment gateway with server-side payment verification.",
+      "Redesigned and implemented the complete assessment-to-payment journey across three major iterations: dynamic questionnaire flow, login-before-payment, and payment-first with automatic user sign-in.",
+      "Developed a personalised financial dashboard with financial insights and downloadable PDF reports.",
+      "Implemented a 7-day financial awareness journey with daily activities, progress tracking, and a downloadable, shareable completion certificate.",
+      "Integrated Google Analytics 4 to track assessment activity, user interactions, and conversion funnels."
+    ],
+    "stack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Supabase",
+      "PostgreSQL",
+      "Razorpay",
+      "Resend",
+      "Google Analytics 4"
+    ],
+    "status": "Live – Ongoing freelance project",
+    "challenges": [
+      "Managing dynamic questionnaire flows and conditional question visibility.",
+      "Maintaining consistency between frontend assessment progress and backend data.",
+      "Implementing secure payment verification and report access.",
+      "Designing complex financial calculations and presenting results in an understandable way.",
+      "Creating a responsive dashboard and PDF reporting experience."
+    ],
+    "learnings": [
+      "Building a complete product workflow from assessment to payment and dashboard access.",
+      "Working with Supabase authentication and database integration.",
+      "Integrating payment gateways into a Next.js application.",
+      "Designing data-driven dashboards and user journeys.",
+      "Implementing analytics to understand user behaviour and conversion funnels.",
+      "Adapting existing application workflows to changing business requirements while maintaining existing functionality and data consistency."
+    ]
+  }
+}
     ]
   },
 
