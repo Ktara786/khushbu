@@ -193,29 +193,74 @@
   }
 },
 
-      {
-        "slug": "fashion-ecommerce",
-        "title": "Fashion Ecommerce",
-        "category": "Ecommerce frontend",
-        "summary": "An ecommerce frontend built with Next.js, including the homepage and admin dashboard frontend.",
-        "image": "/projects/fashion-ecommerce.svg",
-        "imageAlt": "Preview of the Fashion Ecommerce homepage (placeholder artwork)",
-        "tags": ["Next.js", "React.js", "Tailwind CSS"],
-        "liveUrl": "",
-        "sourceUrl": "",
-        "detail": {
-          "overview": "A fashion ecommerce project built with Next.js, focused on frontend development: the storefront homepage and the admin dashboard frontend.",
-          "role": "[Add your role and responsibilities]",
-          "highlights": [
-            "Homepage",
-            "Admin dashboard frontend",
-            "[Add another feature you completed]"
-          ],
-          "stack": ["Next.js", "React.js", "[Add styling / state tools used]"],
-          "status": "[Add status]"
-        }
-      },
-      {
+{
+  "slug": "enterprise-ecommerce-storefront",
+  "title": "Enterprise E-commerce Storefront",
+  "category": "Confidential Client Project",
+  "summary": "A modern Shopify-powered commerce storefront focused on dynamic product experiences, collection discovery, advanced product filtering, membership pricing, and seamless shopping workflows.",
+  "image": "/projects/enterprise-ecommerce.svg",
+  "imageAlt": "Modern fashion e-commerce storefront showing product collections and shopping interface",
+  "tags": [
+    "Shopify",
+    "Hydrogen",
+    "React",
+    "React Router",
+    "TypeScript",
+    "GraphQL",
+    "Boost Product Filter & Search",
+    "Google Analytics 4"
+  ],
+  "liveUrl": "",
+  "sourceUrl": "",
+  "detail": {
+    "overview": "Worked on a Shopify-powered e-commerce storefront using Hydrogen and React Router. The project involved storefront feature development, Shopify Storefront API integration, GraphQL data fetching, Boost-powered collection filtering, cart workflows, membership pricing, and analytics tracking.",
+    "role": "Frontend Developer responsible for storefront development, API integration, dynamic data handling, application logic, and e-commerce feature implementation.",
+    "highlights": [
+      "Developed and enhanced dynamic storefront sections.",
+      "Implemented collection discovery and fabric-based shopping experiences.",
+      "Integrated Shopify Storefront API using GraphQL for dynamic product and collection data.",
+      "Integrated Boost Product Filter & Search API for dynamic collection filtering.",
+      "Implemented cart merging and cart-related functionality.",
+      "Integrated membership pricing across multiple storefront sections.",
+      "Worked on custom events and enhanced e-commerce tracking implementation.",
+      "Integrated Google Analytics 4 (GA4) for storefront analytics and user interaction tracking.",
+      "Migrated selected storefront components to React Router architecture.",
+      "Worked on storefront feature improvements and production issue resolution."
+    ],
+    "stack": [
+      "Shopify",
+      "Hydrogen",
+      "React",
+      "React Router v7",
+      "TypeScript",
+      "GraphQL",
+      "Shopify Storefront API",
+      "Boost Product Filter & Search",
+      "Google Analytics 4",
+      "CSS"
+    ],
+    "status": "Client Project – Feature Development and Maintenance",
+    "challenges": [
+      "Working within an existing production storefront architecture.",
+      "Handling dynamic Shopify data and storefront API limitations.",
+      "Integrating third-party collection filtering functionality.",
+      "Maintaining consistent cart and membership pricing behavior.",
+      "Migrating existing functionality while preserving current storefront behavior.",
+      "Implementing and validating e-commerce analytics events."
+    ],
+    "learnings": [
+      "Working with Shopify Hydrogen and React Router architecture.",
+      "Using GraphQL for Shopify Storefront API integration.",
+      "Integrating third-party APIs for advanced collection filtering.",
+      "Managing complex cart and pricing workflows.",
+      "Implementing GA4 tracking and enhanced e-commerce events.",
+      "Working with existing production applications and maintaining feature stability."
+    ]
+  }
+},
+
+
+    {
   "slug": "financial-freedom-assessment",
   "title": "FreedomCheckup – Financial Freedom Platform",
   "category": "Freelance Client Project",
@@ -274,7 +319,66 @@
       "Adapting existing application workflows to changing business requirements while maintaining existing functionality and data consistency."
     ]
   }
+},
+
+{
+  "slug": "research-ecommerce-platform",
+  "title": "Research E-commerce Platform",
+  "category": "Confidential Client Project",
+  "summary": "A multilingual e-commerce platform featuring research-focused product information, batch transparency, professional account experiences, and dynamic product data.",
+  "image": "/projects/research-commerce.svg",
+  "imageAlt": "Scientific research e-commerce storefront with product information, batch details, and professional dashboard elements",
+  "tags": [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "WooCommerce",
+    "REST APIs",
+    "Multilingual"
+  ],
+  "liveUrl": "",
+  "sourceUrl": "",
+  "detail": {
+    "overview": "Worked on a research-focused e-commerce storefront built with Next.js and integrated with WooCommerce. The platform includes multilingual storefront experiences, dynamic product information, professional account functionality, and research-related product data.",
+    "role": "Frontend Developer responsible for storefront development, API integration, dynamic product functionality, multilingual implementation, and application logic.",
+    "highlights": [
+      "Implemented dynamic product and category experiences.",
+      "Developed Professional Access functionality for approved professional accounts.",
+      "Integrated FEFO-based current batch selection.",
+      "Implemented product purity information and Certificate of Analysis (COA) visibility.",
+      "Worked on multilingual support across product, category, and customer account pages.",
+      "Integrated dynamic product and professional account information from WooCommerce.",
+      "Implemented research-focused content sections and scientific specifications.",
+      "Integrated blog pages and improved shipping and returns page layouts.",
+      "Implemented dynamic frontend labels and multilingual category content."
+    ],
+    "stack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "WooCommerce",
+      "REST APIs",
+      "Tailwind CSS",
+      "Multilingual Integration"
+    ],
+    "status": "Client Project – Ongoing Development",
+    "challenges": [
+      "Managing multilingual content across multiple storefront sections.",
+      "Handling dynamic product and batch-related information.",
+      "Implementing account-dependent content visibility.",
+      "Maintaining consistency between frontend and WooCommerce data.",
+      "Building reusable components for complex product information."
+    ],
+    "learnings": [
+      "Integrating WooCommerce with a headless Next.js storefront.",
+      "Building multilingual e-commerce experiences.",
+      "Implementing role-based storefront functionality.",
+      "Working with dynamic product and batch information.",
+      "Managing complex frontend data and conditional rendering."
+    ]
+  }
 }
+
     ]
   },
 
