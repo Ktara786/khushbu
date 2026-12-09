@@ -377,7 +377,63 @@
       "Managing complex frontend data and conditional rendering."
     ]
   }
+},
+
+
+{
+  "slug": "shopify-upsell-application",
+  "title": "Shopify Upsell & Cross-sell Application",
+  "category": "Internal Company Project",
+  "summary": "An e-commerce upsell application designed to help merchants create and manage product offers across different shopping touchpoints.",
+  "image": "/projects/shopify-upsell.svg",
+  "imageAlt": "E-commerce upsell application dashboard showing offer configuration and product recommendations",
+  "tags": [
+    "Shopify",
+    "E-commerce",
+    "Application Testing",
+    "Quality Assurance",
+    "Functional Testing"
+  ],
+  
+  "liveUrl": "",
+  "sourceUrl": "",
+  "detail": {
+    "overview": "Worked on functional testing and quality assurance of a Shopify upsell application. The work involved validating offer creation workflows, testing upsell placements across the customer journey, identifying issues, documenting bugs, and coordinating with developers.",
+    "role": "Application QA and Testing, responsible for functional validation, bug reporting, documentation, and developer coordination.",
+    "highlights": [
+      "Tested the offer creation and management workflow.",
+      "Validated upsell placements on product pages and cart pages.",
+      "Tested cart drawer, checkout, and thank-you page upsell experiences.",
+      "Identified and documented functional and validation issues.",
+      "Prepared structured bug reports and testing documentation.",
+      "Coordinated with developers to explain reported issues.",
+      "Retested fixes and verified application behavior.",
+      "Evaluated conditional upsell rules and offer configuration logic."
+    ],
+    "stack": [
+      "Shopify",
+      "E-commerce Workflows",
+      "Functional Testing",
+      "Manual QA",
+      "Bug Tracking"
+    ],
+    "status": "Internal Project – Testing and Validation",
+    "challenges": [
+      "Validating upsell behavior across multiple shopping touchpoints.",
+      "Testing different offer configurations and conditions.",
+      "Identifying inconsistent validation and application behavior.",
+      "Reproducing issues and communicating them clearly to developers."
+    ],
+    "learnings": [
+      "Understanding Shopify upsell application workflows.",
+      "Testing complex e-commerce user journeys.",
+      "Writing clear and reproducible bug reports.",
+      "Understanding offer conditions and cart-based business logic.",
+      "Coordinating testing and issue resolution with developers."
+    ]
+  }
 }
+
 
     ]
   },
