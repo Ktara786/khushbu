@@ -60,7 +60,7 @@
     "title": "Building Experiences Through Code",
     "paragraphs": [
       "I'm a frontend-focused full stack developer with professional experience building modern web applications, responsive interfaces and eCommerce solutions.",
-      "My main expertise is React.js, Next.js, JavaScript and TypeScript, backed by Node.js, Express.js, MongoDB, REST APIs and GraphQL. I enjoy turning ideas and designs into functional, scalable and user-friendly applications, and I use AI-assisted development tools to improve my workflow."
+      "My main expertise is React.js, Next.js, JavaScript and TypeScript, backed by Node.js, Express.js, MongoDB, REST APIs and GraphQL. I enjoy turning ideas and designs into functional, scalable and user-friendly applications, and I use AI tools for speed, and review everything I ship."
     ],
     "cards": [
       {
@@ -93,7 +93,7 @@
           { "name": "JavaScript", "logo": "javascript" },
           { "name": "TypeScript", "logo": "typescript" },
           { "name": "HTML5", "logo": "html5" },
-          { "name": "CSS3", "logo": "css3" },
+          { "name": "CSS3", "logo": "css" },
           { "name": "Tailwind CSS", "logo": "tailwindcss" }
         ]
       },
@@ -112,10 +112,9 @@
         "items": [
           { "name": "Git", "logo": "git" },
           { "name": "GitHub", "logo": "github" },
-          { "name": "VS Code", "logo": "visualstudiocode" },
+          { "name": "VS Code", "logo": "visualstudiocode", "icon": "Terminal" },
           { "name": "Postman", "logo": "postman" },
-          { "name": "Figma", "logo": "figma" },
-          { "name": "AI-assisted development tools", "icon": "Sparkles" }
+          { "name": "Figma", "logo": "figma" }
         ]
       }
     ]
@@ -200,7 +199,7 @@
   "title": "Enterprise E-commerce Storefront",
   "category": "Confidential Client Project",
   "summary": "A modern Shopify-powered commerce storefront focused on dynamic product experiences, collection discovery, advanced product filtering, membership pricing, and seamless shopping workflows.",
-  "image": "/projects/enterprise-ecommerce.svg",
+  "image": "/Images/e-commerce-attire.png",
   "imageAlt": "Modern fashion e-commerce storefront showing product collections and shopping interface",
   "tags": [
     "Shopify",
@@ -267,7 +266,7 @@
   "title": "FreedomCheckup – Financial Freedom Platform",
   "category": "Freelance Client Project",
   "summary": "A financial wellness platform that helps users understand their financial health, estimate their financial freedom age, and discover actionable steps towards financial independence.",
-  "image": "/projects/financial-assessment.svg",
+  "image": "/Images/freedomcheckup-project.png",
   "imageAlt": "FreedomCheckup financial assessment platform showing its questionnaire and financial dashboard",
   "tags": [
     "Next.js",
@@ -328,7 +327,7 @@
   "title": "Research E-commerce Platform",
   "category": "Confidential Client Project",
   "summary": "A multilingual e-commerce platform featuring research-focused product information, batch transparency, professional account experiences, and dynamic product data.",
-  "image": "/projects/research-commerce.svg",
+  "image": "/Images/Research-ecommerce.png",
   "imageAlt": "Scientific research e-commerce storefront with product information, batch details, and professional dashboard elements",
   "tags": [
     "Next.js",
@@ -387,7 +386,7 @@
   "title": "Shopify Upsell & Cross-sell Application",
   "category": "Internal Company Project",
   "summary": "An e-commerce upsell application designed to help merchants create and manage product offers across different shopping touchpoints.",
-  "image": "/projects/shopify-upsell.svg",
+  "image": "/Images/upsell-project.png",
   "imageAlt": "E-commerce upsell application dashboard showing offer configuration and product recommendations",
   "tags": [
     "Shopify",

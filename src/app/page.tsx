@@ -3,6 +3,7 @@ import { Contact } from "@/components/Contact";
 import { Experience } from "@/components/Experience";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
+import { RecruiterCTA } from "@/components/RecruiterCTA";
 import { Navbar } from "@/components/Navbar";
 import { Process } from "@/components/Process";
 import { Projects } from "@/components/Projects";
@@ -24,6 +25,10 @@ export default function Home() {
         <Testimonials data={d.testimonials} />
         <Contact data={d.contact} social={d.social} />
       </main>
+      <RecruiterCTA
+        resumeUrl={d.hero.resume.url}
+        email={d.social.find((s) => s.label === "Email")?.href?.replace(/^mailto:/i, "") ?? ""}
+      />
       <Footer text={d.footer.text} />
     </>
   );
