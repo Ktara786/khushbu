@@ -38,7 +38,7 @@ export default async function ProjectPage({ params }: Props) {
           </div>
 
           <div className="relative mt-8 aspect-[16/10] overflow-hidden rounded-[1.75rem] border border-white/90 shadow-float dark:border-white/10 dark:shadow-float-dark">
-            <Image src={p.image} alt={p.imageAlt} fill priority unoptimized={p.image.endsWith(".svg")} sizes="(min-width:1024px) 960px, 92vw" className="object-cover" />
+            <Image src={p.image} alt={p.imageAlt} fill priority unoptimized={p.image.endsWith(".svg")} sizes="(min-width:1024px) 960px, 92vw" className="object-contain" />
           </div>
 
           <div className="mt-10 grid gap-8 md:grid-cols-[1.4fr_1fr]">

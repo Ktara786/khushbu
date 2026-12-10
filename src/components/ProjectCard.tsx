@@ -9,7 +9,7 @@ export function ProjectCard({ project, labels }: { project: Project; labels: Pic
       <div className="relative aspect-[4/3] overflow-hidden bg-accent/20">
         <Image src={project.image} alt={project.imageAlt} fill unoptimized={project.image.endsWith(".svg")}
           sizes="(min-width:1280px) 380px, (min-width:768px) 45vw, 92vw"
-          className="object-cover transition duration-500 group-hover:scale-[1.04]" />
+          className="object-contain transition duration-500 group-hover:scale-[1.04]" />
       </div>
       <div className="flex flex-1 flex-col p-5">
         <p className="text-xs font-medium text-brand">{project.category}</p>

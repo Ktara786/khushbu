@@ -2,9 +2,11 @@
   "meta": {
     "siteUrl": "https://your-domain.vercel.app",
     "title": "Khushbutara | Frontend-Focused Full Stack Developer",
-    "description": "Portfolio of Khushbu, a frontend-focused full stack developer building modern, responsive web applications with React, Next.js, Node.js and MongoDB.",
+    "description": "Portfolio of Khushbutara, a frontend-focused full stack developer building modern, responsive web applications with React, Next.js, Node.js and MongoDB.",
     "keywords": [
-      "Khushbu",
+      "Khushbutara",
+      "khushbu",
+      "khushbutara shaikh",
       "Frontend Developer",
       "Full Stack Developer",
       "React",
@@ -38,7 +40,7 @@
     "description": "I build modern, responsive and scalable web applications by combining thoughtful frontend experiences with reliable backend functionality.",
     "primaryCta": { "label": "View My Work", "href": "#projects" },
     "resume": { "label": "View Resume", "url": "/resume-22-new.pdf" },
-    "profileImage": { "src": "", "alt": "Portrait of Khushbu" },
+    "profileImage": { "src": "", "alt": "Portrait of Khushbutara" },
     "floatingCards": [
       {
         "icon": "Code2",
@@ -122,7 +124,7 @@
     "id": "projects",
     "eyebrow": "Featured projects",
     "title": "Selected Work",
-    "description": "A few projects I've built. Details marked in [brackets] are placeholders to replace.",
+    "description": "A few projects I've built.",
     "liveLabel": "Live Demo",
     "sourceLabel": "Source Code",
     "detailsLabel": "View details",
@@ -141,7 +143,7 @@
   "title": "Headless E-commerce Platform",
   "category": "Confidential Client Project",
   "summary": "A modern headless jewellery commerce platform built to deliver a flexible shopping experience with dynamic product configurations, personalized product options, and integrated commerce functionality.",
-  "image": "/projects/headless-ecommerce.svg",
+  "image": "/Images/jewellery-project.png",
   "imageAlt": "Headless jewellery commerce platform with product cards, configuration options, and shopping interface",
   "tags": [
     "Next.js",
@@ -459,19 +461,7 @@
           "Handled project coordination and client communication independently during the team lead's three-day absence."
         ]
       },
-      {
-        "role": "Software Development Intern",
-        "company": "Dynamic Dreamz",
-        "period": "Sep 2025 – Jan 2026",
-        "type": "Internship",
-        "points": [
-          "Independently developed the frontend of a fitness website using Next.js, integrating dynamic content through WordPress REST APIs.",
-          "Built responsive user interfaces and reusable frontend components.",
-          "Performed end-to-end testing of a B2B portal, identifying bugs, usability issues, edge cases, and workflow improvements.",
-          "Researched feature enhancements and coordinated approved development tasks with frontend and backend developers."
-        ]
-      },
-      {
+       {
         "role": "Freelance Full Stack Developer",
         "company": "FreedomCheckup",
         "period": "Jul 2026 – Nov 2026",
@@ -485,7 +475,20 @@
           "Managed client communication, discussed requirements, handled feedback, and independently delivered requested features.",
           "Deployed the application using Vercel."
         ]
+      },
+      {
+        "role": "Software Development Intern",
+        "company": "Dynamic Dreamz",
+        "period": "Sep 2025 – Jan 2026",
+        "type": "Internship",
+        "points": [
+          "Independently developed the frontend of a fitness website using Next.js, integrating dynamic content through WordPress REST APIs.",
+          "Built responsive user interfaces and reusable frontend components.",
+          "Performed end-to-end testing of a B2B portal, identifying bugs, usability issues, edge cases, and workflow improvements.",
+          "Researched feature enhancements and coordinated approved development tasks with frontend and backend developers."
+        ]
       }
+     
     ]
   },
 
@@ -562,22 +565,22 @@
   "social": [
     {
       "label": "Email",
-      "value": "your-email@example.com",
-      "href": "mailto:your-email@example.com",
+      "value": "khushbutarashekh3@gmail.com",
+      "href": "mailto:khushbutarashekh3@gmail.com",
       "icon": "Mail"
     },
     {
       "label": "LinkedIn",
-      "value": "linkedin.com/in/your-handle",
-      "href": "https://www.linkedin.com/in/your-handle",
+      "value": " linkedin.com/in/khushbutara-shaikh-51645627a",
+      "href": " linkedin.com/in/khushbutara-shaikh-51645627a",
       "icon": "Linkedin"
     },
     {
       "label": "GitHub",
-      "value": "github.com/your-handle",
-      "href": "https://github.com/your-handle",
+      "value": "https://github.com/Ktara786",
+      "href": "https://github.com/Ktara786",
       "icon": "Github"
     }
   ],
-  "footer": { "text": "Khushbu. Built with Next.js." }
+  "footer": { "text": "Khushbutara. Built with Next.js." }
 }

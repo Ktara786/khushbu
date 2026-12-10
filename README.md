@@ -1,4 +1,4 @@
-# Khushbu | Portfolio
+# Khushbutara | Portfolio
 
 Next.js (App Router) + TypeScript + Tailwind + Motion. **All content lives in `src/data/portfolio.json`.**
 
