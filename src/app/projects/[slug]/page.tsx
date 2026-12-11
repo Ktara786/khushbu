@@ -15,7 +15,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getProject((await params).slug);
-  return p ? { title: p.title, description: p.summary, openGraph: { title: p.title, description: p.summary } } : {};
+  return p ? { title: p.title, description: p.summary, openGraph: { title: p.title, description: p.summary }, twitter: { title: p.title, description: p.summary } } : {};
 }
 
 export default async function ProjectPage({ params }: Props) {

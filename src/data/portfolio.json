@@ -1,8 +1,8 @@
 {
   "meta": {
-    "siteUrl": "https://your-domain.vercel.app",
+    "siteUrl": "https://khushbu-psi.vercel.app",
     "title": "Khushbutara | Frontend-Focused Full Stack Developer",
-    "description": "Portfolio of Khushbutara, a frontend-focused full stack developer building modern, responsive web applications with React, Next.js, Node.js and MongoDB.",
+    "description": "Portfolio of Khushbutara, a frontend-focused full stack developer building modern, responsive web applications and headless e-commerce storefronts with Next.js, React, TypeScript, Shopify Hydrogen, Medusa.js, Supabase, WooCommerce and Razorpay.",
     "keywords": [
       "Khushbutara",
       "khushbu",
@@ -12,7 +12,14 @@
       "React",
       "Next.js",
       "TypeScript",
-      "MERN"
+      "Shopify Hydrogen",
+      "Medusa.js",
+      "Supabase",
+      "WooCommerce",
+      "Razorpay",
+      "PostgreSQL",
+      "Headless E-commerce",
+      "GraphQL"
     ],
     "locale": "en_US",
     "themeColor": "#F5F5FA"
@@ -50,7 +57,7 @@
       {
         "icon": "Server",
         "title": "Backend",
-        "text": "Node.js · Express.js · GraphQL"
+        "text": "Node.js · GraphQL · Supabase"
       }
     ]
   },
@@ -103,10 +110,19 @@
         "name": "Backend",
         "items": [
           { "name": "Node.js", "logo": "nodedotjs" },
-          { "name": "Express.js", "logo": "express" },
-          { "name": "MongoDB", "logo": "mongodb" },
+          { "name": "GraphQL", "logo": "graphql" },
           { "name": "REST APIs", "icon": "Workflow" },
-          { "name": "GraphQL", "logo": "graphql" }
+          { "name": "Supabase", "logo": "supabase" },
+          { "name": "PostgreSQL", "logo": "postgresql" }
+        ]
+      },
+      {
+        "name": "E-commerce & Payments",
+        "items": [
+          { "name": "Shopify Hydrogen", "logo": "shopify" },
+          { "name": "Medusa.js", "logo": "medusajs" },
+          { "name": "WooCommerce", "logo": "woocommerce" },
+          { "name": "Razorpay", "logo": "razorpay" }
         ]
       },
       {
@@ -572,8 +588,8 @@
     },
     {
       "label": "LinkedIn",
-      "value": " linkedin.com/in/khushbutara-shaikh-51645627a",
-      "href": " linkedin.com/in/khushbutara-shaikh-51645627a",
+      "value": "linkedin.com/in/khushbutara-shaikh-51645627a",
+      "href": "https://www.linkedin.com/in/khushbutara-shaikh-51645627a",
       "icon": "Linkedin"
     },
     {
