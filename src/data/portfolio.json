@@ -55,31 +55,33 @@
     ]
   },
   "about": {
-    "id": "about",
-    "eyebrow": "About me",
-    "title": "Building Experiences Through Code",
-    "paragraphs": [
-      "I'm a frontend-focused full stack developer with professional experience building modern web applications, responsive interfaces and eCommerce solutions.",
-      "My main expertise is React.js, Next.js, JavaScript and TypeScript, backed by Node.js, Express.js, MongoDB, REST APIs and GraphQL. I enjoy turning ideas and designs into functional, scalable and user-friendly applications, and I use AI tools for speed, and review everything I ship."
-    ],
-    "cards": [
-      {
-        "icon": "LayoutTemplate",
-        "title": "Frontend Development",
-        "text": "Responsive interfaces built with React.js, Next.js and TypeScript."
-      },
-      {
-        "icon": "Layers",
-        "title": "Full Stack Experience",
-        "text": "Backend work with Node.js, Express.js, MongoDB, REST APIs and GraphQL."
-      },
-      {
-        "icon": "Users",
-        "title": "Client Project Experience",
-        "text": "Understanding requirements, integrating APIs and troubleshooting issues with teams."
-      }
-    ]
-  },
+  "id": "about",
+  "eyebrow": "About me",
+  "title": "Design-minded, client-ready.",
+  "paragraphs": [
+    "I'm a frontend-focused full stack developer. In just over a year, I've gone from intern to shipping real client work: headless Shopify and Medusa storefronts at Dynamic Dreamz, and a paid financial platform that I built solo, from requirements to deployment.",
+    "I care about the details users actually feel: fast pages, clear interfaces and checkout flows that don't break. I'm comfortable on the backend too, so I can own a feature from database to UI, and I'm happy to join client calls to explain trade-offs in plain language.",
+    "I use AI tools to move faster, and I review everything I ship.",
+    "I'm looking for a full-time frontend or full stack role on a product-focused team, ideally building e-commerce or user-facing web applications, where I can keep learning from experienced engineers."
+  ],
+  "cards": [
+    {
+      "icon": "ShoppingBag",
+      "title": "Where I'm strongest",
+      "text": "Headless e-commerce with Shopify Hydrogen, Medusa.js and GraphQL storefronts."
+    },
+    {
+      "icon": "MessagesSquare",
+      "title": "How I work",
+      "text": "I join client meetings, clarify requirements early and explain technical decisions simply."
+    },
+    {
+      "icon": "Target",
+      "title": "What I'm looking for",
+      "text": "A full-time frontend or full stack role on a product team that values quality and growth."
+    }
+  ]
+},
   "skills": {
     "id": "skills",
     "eyebrow": "Tools & skills",
@@ -581,5 +583,5 @@
       "icon": "Github"
     }
   ],
-  "footer": { "text": "Khushbutara. Built with Next.js." }
+  "footer": { "text": "Khushbutara." }
 }
