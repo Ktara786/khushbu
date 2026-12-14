@@ -42,6 +42,7 @@ body { background: rgb(var(--canvas)); color: rgb(var(--ink)); -webkit-font-smoo
   .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold transition duration-200 active:scale-[.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand; }
   .btn-primary { @apply btn bg-ink text-canvas shadow-float hover:bg-[#2a2a40] dark:hover:bg-white/90; }
   .btn-ghost { @apply btn bg-white/70 text-ink border border-white hover:bg-white dark:bg-white/5 dark:border-white/10 dark:hover:bg-white/10; }
+  .btn-secondary { @apply btn bg-white text-ink border border-ink/15 shadow-float hover:bg-white/80 active:bg-white/70 dark:bg-white/10 dark:border-white/20 dark:text-accent dark:hover:bg-white/15; }
   .field { @apply w-full min-h-12 rounded-2xl border border-white bg-white/80 px-4 text-sm text-ink placeholder:text-muted/70 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/40 dark:bg-white/5 dark:border-white/10 dark:placeholder:text-muted/50; }
 }
 

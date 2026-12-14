@@ -39,7 +39,7 @@
       { "label": "Projects", "href": "#projects" },
       { "label": "Contact", "href": "#contact" }
     ],
-    "cta": { "label": "Let's Talk", "href": "#contact" }
+    "cta": { "label": "Resume", "href": "/resume-22-new.pdf" }
   },
   "hero": {
     "id": "home",
@@ -91,48 +91,30 @@
 },
   "skills": {
     "id": "skills",
-    "eyebrow": "Tools & skills",
+    "eyebrow": "Core skills",
     "title": "Technologies I Work With",
+    "description": "Twelve technologies I've shipped production work with, grouped by how deep I actually go with them.",
     "categories": [
       {
-        "name": "Frontend",
+        "name": "Strong",
         "items": [
           { "name": "React.js", "logo": "react" },
           { "name": "Next.js", "logo": "nextdotjs" },
-          { "name": "JavaScript", "logo": "javascript" },
           { "name": "TypeScript", "logo": "typescript" },
-          { "name": "HTML5", "logo": "html5" },
-          { "name": "CSS3", "logo": "css" },
-          { "name": "Tailwind CSS", "logo": "tailwindcss" }
-        ]
-      },
-      {
-        "name": "Backend",
-        "items": [
+          { "name": "JavaScript", "logo": "javascript" },
+          { "name": "Tailwind CSS", "logo": "tailwindcss" },
           { "name": "Node.js", "logo": "nodedotjs" },
-          { "name": "GraphQL", "logo": "graphql" },
-          { "name": "REST APIs", "icon": "Workflow" },
           { "name": "Supabase", "logo": "supabase" },
-          { "name": "PostgreSQL", "logo": "postgresql" }
-        ]
-      },
-      {
-        "name": "E-commerce & Payments",
-        "items": [
-          { "name": "Shopify Hydrogen", "logo": "shopify" },
           { "name": "Medusa.js", "logo": "medusajs" },
-          { "name": "WooCommerce", "logo": "woocommerce" },
-          { "name": "Razorpay", "logo": "razorpay" }
+          { "name": "Shopify Hydrogen", "logo": "shopify" }
         ]
       },
       {
-        "name": "Tools",
+        "name": "Familiar",
         "items": [
-          { "name": "Git", "logo": "git" },
-          { "name": "GitHub", "logo": "github" },
-          { "name": "VS Code", "logo": "visualstudiocode", "icon": "Terminal" },
-          { "name": "Postman", "logo": "postman" },
-          { "name": "Figma", "logo": "figma" }
+          { "name": "REST APIs", "icon": "Workflow" },
+          { "name": "GraphQL", "logo": "graphql" },
+          { "name": "PostgreSQL", "logo": "postgresql" }
         ]
       }
     ]
@@ -396,64 +378,7 @@
       "Managing complex frontend data and conditional rendering."
     ]
   }
-},
-
-
-{
-  "slug": "shopify-upsell-application",
-  "title": "Shopify Upsell & Cross-sell Application",
-  "category": "Internal Company Project",
-  "summary": "An e-commerce upsell application designed to help merchants create and manage product offers across different shopping touchpoints.",
-  "image": "/Images/upsell-project.png",
-  "imageAlt": "E-commerce upsell application dashboard showing offer configuration and product recommendations",
-  "tags": [
-    "Shopify",
-    "E-commerce",
-    "Application Testing",
-    "Quality Assurance",
-    "Functional Testing"
-  ],
-  
-  "liveUrl": "",
-  "sourceUrl": "",
-  "detail": {
-    "overview": "Worked on functional testing and quality assurance of a Shopify upsell application. The work involved validating offer creation workflows, testing upsell placements across the customer journey, identifying issues, documenting bugs, and coordinating with developers.",
-    "role": "Application QA and Testing, responsible for functional validation, bug reporting, documentation, and developer coordination.",
-    "highlights": [
-      "Tested the offer creation and management workflow.",
-      "Validated upsell placements on product pages and cart pages.",
-      "Tested cart drawer, checkout, and thank-you page upsell experiences.",
-      "Identified and documented functional and validation issues.",
-      "Prepared structured bug reports and testing documentation.",
-      "Coordinated with developers to explain reported issues.",
-      "Retested fixes and verified application behavior.",
-      "Evaluated conditional upsell rules and offer configuration logic."
-    ],
-    "stack": [
-      "Shopify",
-      "E-commerce Workflows",
-      "Functional Testing",
-      "Manual QA",
-      "Bug Tracking"
-    ],
-    "status": "Internal Project – Testing and Validation",
-    "challenges": [
-      "Validating upsell behavior across multiple shopping touchpoints.",
-      "Testing different offer configurations and conditions.",
-      "Identifying inconsistent validation and application behavior.",
-      "Reproducing issues and communicating them clearly to developers."
-    ],
-    "learnings": [
-      "Understanding Shopify upsell application workflows.",
-      "Testing complex e-commerce user journeys.",
-      "Writing clear and reproducible bug reports.",
-      "Understanding offer conditions and cart-based business logic.",
-      "Coordinating testing and issue resolution with developers."
-    ]
-  }
 }
-
-
     ]
   },
 
@@ -473,8 +398,8 @@
           "Built frontend modules for a headless Shopify storefront and integrated product and store data using the GraphQL Storefront API.",
           "Developed frontend modules for a jewelry e-commerce platform using Next.js and integrated backend services through Medusa APIs.",
           "Worked on frontend performance improvements, focusing on page loading speed, CSS loading, and API response handling.",
-          "Participated in client meetings to explain implemented features, understand requirements, and discuss development changes.",
-          "Coordinated two developers on a B2B portal by assigning tasks, tracking progress, and communicating updates to the team lead.",
+          "Gathered requirements directly from clients and translated them into tickets.",
+          "Led a 3-person sub-team on a B2B portal, tracking tasks and reporting to the team lead.",
           "Handled project coordination and client communication independently during the team lead's three-day absence."
         ]
       },
@@ -555,28 +480,13 @@
   "contact": {
     "id": "contact",
     "eyebrow": "Let's connect",
-    "title": "Have a Project in Mind?",
-    "description": "Have an interesting opportunity or project? Let's connect and build something meaningful together.",
-    "form": {
-      "nameLabel": "Name",
-      "namePlaceholder": "Your name",
-      "emailLabel": "Email",
-      "emailPlaceholder": "you@example.com",
-      "projectTypeLabel": "Project type",
-      "projectTypePlaceholder": "Select a project type",
-      "projectTypes": [
-        "Frontend development",
-        "Full stack web application",
-        "Ecommerce website",
-        "Job opportunity",
-        "Something else"
-      ],
-      "messageLabel": "Message",
-      "messagePlaceholder": "Tell me about your project",
-      "submitLabel": "Send Message",
-      "loadingLabel": "Sending…",
-      "successMessage": "Message sent. I'll get back to you soon.",
-      "errorMessage": "The message couldn't be sent. Please try again or email me directly."
+    "title": "Open to full-time frontend / full stack roles",
+    "description": "I'm looking for a product-focused team where I can build user-facing web apps and e-commerce experiences. If you're hiring or think I'd be a good fit, send me a message.",
+    "resume": { "label": "Download Resume", "url": "/resume-22-new.pdf" },
+    "emailCta": {
+      "title": "Hiring for a frontend or full stack role?",
+      "text": "Open an email straight to me with the role, the team or a question. I read everything and reply within 1-2 business days.",
+      "label": "Email me"
     }
   },
   "social": [

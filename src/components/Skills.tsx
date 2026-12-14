@@ -82,7 +82,7 @@ export function Skills({ data }: { data: Skills }) {
 
       <p className="mt-6 flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
         <span className="ping-dot h-2 w-2 rounded-full bg-emerald-400" />
-        {items.length} technologies{active === ALL ? " across the full stack" : ` in ${active}`}
+        {items.length} technologies{active === ALL ? ", chosen for depth over breadth" : ` in ${active}`}
       </p>
     </section>
   );

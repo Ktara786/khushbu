@@ -46,12 +46,8 @@ export interface Portfolio {
   process: SectionIntro & { steps: ProcessStep[] };
   testimonials: SectionIntro & { items: Testimonial[] };
   contact: SectionIntro & {
-    form: {
-      nameLabel: string; namePlaceholder: string; emailLabel: string; emailPlaceholder: string;
-      projectTypeLabel: string; projectTypePlaceholder: string; projectTypes: string[];
-      messageLabel: string; messagePlaceholder: string;
-      submitLabel: string; loadingLabel: string; successMessage: string; errorMessage: string;
-    };
+    resume: { label: string; url: string };
+    emailCta: { title: string; text: string; label: string };
   };
   social: SocialLink[];
   footer: { text: string };

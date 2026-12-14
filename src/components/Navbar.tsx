@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, Download, Menu, X } from "lucide-react";
 import type { Portfolio } from "@/types/portfolio";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
@@ -10,6 +10,7 @@ type Props = { person: Portfolio["person"]; navigation: Portfolio["navigation"] 
 export function Navbar({ person, navigation }: Props) {
   const [active, setActive] = useState(navigation.links[0]?.href ?? "");
   const [open, setOpen] = useState(false);
+  const isResumeLink = navigation.cta.href.toLowerCase().endsWith(".pdf");
 
   useEffect(() => {
     const ids = navigation.links.map((l) => l.href.slice(1));
@@ -56,7 +57,7 @@ export function Navbar({ person, navigation }: Props) {
           <div className="flex items-center gap-2">
             <ThemeToggle />
             <a href={navigation.cta.href} className="btn-ghost hidden !min-h-11 sm:inline-flex">
-              {navigation.cta.label} <ArrowUpRight size={16} aria-hidden="true" />
+              {navigation.cta.label} {isResumeLink ? <Download size={16} aria-hidden="true" /> : <ArrowUpRight size={16} aria-hidden="true" />}
             </a>
             <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"}
               className="btn-ghost !min-h-11 !w-11 !px-0 lg:hidden">

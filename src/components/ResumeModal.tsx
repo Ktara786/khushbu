@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Download, ExternalLink, FileText, X } from "lucide-react";
 
 /** Opens the resume in an in-page preview with a separate download action. */
-export function ResumeModal({ url, label }: { url: string; label: string }) {
+export function ResumeModal({ url, label, className = "btn-ghost" }: { url: string; label: string; className?: string }) {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -53,7 +53,7 @@ export function ResumeModal({ url, label }: { url: string; label: string }) {
 
   return (
     <>
-      <button ref={triggerRef} type="button" onClick={() => setOpen(true)} className="btn-ghost">
+      <button ref={triggerRef} type="button" onClick={() => setOpen(true)} className={className}>
         {label} <FileText size={16} aria-hidden="true" />
       </button>
 

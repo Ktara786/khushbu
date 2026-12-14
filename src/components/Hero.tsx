@@ -20,7 +20,7 @@ export function Hero({ person, hero }: { person: Portfolio["person"]; hero: Port
           <Reveal delay={0.32} className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a href={hero.primaryCta.href} className="btn-primary">{hero.primaryCta.label} <ArrowUpRight size={16} aria-hidden="true" /></a>
             {hero.resume.url && (
-              <ResumeModal url={hero.resume.url} label={hero.resume.label} />
+              <ResumeModal url={hero.resume.url} label={hero.resume.label} className="btn-secondary" />
             )}
           </Reveal>
         </div>
