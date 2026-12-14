@@ -27,7 +27,7 @@ export interface SocialLink { label: string; value: string; href: string; icon: 
 
 export interface Portfolio {
   meta: { siteUrl: string; title: string; description: string; keywords: string[]; locale: string; themeColor: string };
-  person: { name: string; monogram: string; title: string; summary: string };
+  person: { name: string; monogram: string; title: string; titleShort: string; summary: string };
   navigation: { links: Link[]; cta: Link };
   hero: {
     id: string; greeting: string; description: string;

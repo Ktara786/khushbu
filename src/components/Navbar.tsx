@@ -37,7 +37,7 @@ export function Navbar({ person, navigation }: Props) {
             <span className="grid h-11 w-11 place-items-center rounded-xl bg-white text-sm font-bold tracking-wide text-brand shadow-glass transition-colors duration-300 dark:bg-white/10 dark:text-accent dark:shadow-none">{person.monogram}</span>
             <span className="hidden leading-tight sm:block">
               <span className="block text-sm font-semibold">{person.name}</span>
-              <span className="block text-[11px] text-muted">{person.title}</span>
+              <span className="block text-[11px] text-muted">{person.titleShort}</span>
             </span>
           </a>
 

@@ -1,13 +1,13 @@
 {
   "meta": {
     "siteUrl": "https://khushbu-psi.vercel.app",
-    "title": "Khushbutara | Frontend-Focused Full Stack Developer",
-    "description": "Portfolio of Khushbutara, a frontend-focused full stack developer building modern, responsive web applications and headless e-commerce storefronts with Next.js, React, TypeScript, Shopify Hydrogen, Medusa.js, Supabase, WooCommerce and Razorpay.",
+    "title": "Khushbutara Shaikh | Frontend Developer (React & Next.js)",
+    "description": "Portfolio of Khushbutara Shaikh, a frontend developer specializing in React and Next.js, with full stack experience building responsive web apps and headless e-commerce storefronts with Shopify Hydrogen, Medusa.js, Supabase and Razorpay.",
     "keywords": [
+      "Frontend Developer",
       "Khushbutara",
       "khushbu",
       "khushbutara shaikh",
-      "Frontend Developer",
       "Full Stack Developer",
       "React",
       "Next.js",
@@ -25,10 +25,11 @@
     "themeColor": "#F5F5FA"
   },
   "person": {
-    "name": "Khushbutara",
+    "name": "Khushbutara Shaikh",
     "monogram": "KH",
-    "title": "Frontend-Focused Full Stack Developer",
-    "summary": "Frontend-focused full stack developer building modern web applications, responsive interfaces and eCommerce solutions."
+    "title": "Frontend Developer (React / Next.js) with full stack experience",
+    "titleShort": "Frontend Developer | React & Next.js",
+    "summary": "Frontend developer (React / Next.js) with full stack experience building modern web applications, responsive interfaces and eCommerce solutions."
   },
   "navigation": {
     "links": [
@@ -66,7 +67,7 @@
   "eyebrow": "About me",
   "title": "Design-minded, client-ready.",
   "paragraphs": [
-    "I'm a frontend-focused full stack developer. In just over a year, I've gone from intern to shipping real client work: headless Shopify and Medusa storefronts at Dynamic Dreamz, and a paid financial platform that I built solo, from requirements to deployment.",
+    "I'm a frontend developer with full stack experience. In just over a year, I've gone from intern to shipping real client work: headless Shopify and Medusa storefronts at Dynamic Dreamz, and a paid financial platform that I built solo, from requirements to deployment.",
     "I care about the details users actually feel: fast pages, clear interfaces and checkout flows that don't break. I'm comfortable on the backend too, so I can own a feature from database to UI, and I'm happy to join client calls to explain trade-offs in plain language.",
     "I use AI tools to move faster, and I review everything I ship.",
     "I'm looking for a full-time frontend or full stack role on a product-focused team, ideally building e-commerce or user-facing web applications, where I can keep learning from experienced engineers."
