@@ -14,7 +14,7 @@ export default function Home() {
   return (
     <>
       <Navbar person={d.person} navigation={d.navigation} />
-      <main id="main" className="mx-auto w-[calc(100%-1.5rem)] max-w-6xl space-y-5 pb-4">
+      <main id="main" className="mx-auto w-[calc(100%-1.5rem)] max-w-6xl space-y-24 pb-12">
         <Hero person={d.person} hero={d.hero} />
         <About data={d.about} />
         <Skills data={d.skills} />

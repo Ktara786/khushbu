@@ -5,7 +5,7 @@ import type { Portfolio } from "@/types/portfolio";
 
 export function Projects({ data }: { data: Portfolio["projects"] }) {
   return (
-    <section id={data.id} className="panel">
+    <section id={data.id}>
       <Reveal>
         <SectionHeader data={data} />
       </Reveal>

@@ -8,7 +8,7 @@ import type { Portfolio } from "@/types/portfolio";
 export function Hero({ person, hero }: { person: Portfolio["person"]; hero: Portfolio["hero"] }) {
   const img = hero.profileImage?.src ? hero.profileImage : null;
   return (
-    <section id={hero.id} aria-labelledby="hero-title" className="panel relative mt-4 overflow-hidden !p-6 sm:!p-12">
+    <section id={hero.id} aria-labelledby="hero-title" className="relative mt-4 overflow-hidden !p-6 sm:!p-12">
       <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_1fr]">
         <div className="order-2 lg:order-1">
           <Reveal><p className="eyebrow">{hero.greeting}</p></Reveal>

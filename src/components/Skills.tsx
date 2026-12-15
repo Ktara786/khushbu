@@ -34,7 +34,7 @@ export function Skills({ data }: { data: Skills }) {
       : data.categories.find((c) => c.name === active)?.items ?? [];
 
   return (
-    <section id={data.id} className="panel">
+    <section id={data.id}>
       <Reveal>
         <div className="flex flex-wrap items-end justify-between gap-5">
           <SectionHeader data={data} />

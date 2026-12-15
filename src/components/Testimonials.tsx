@@ -6,7 +6,7 @@ import type { Portfolio } from "@/types/portfolio";
 export function Testimonials({ data }: { data: Portfolio["testimonials"] }) {
   if (!data.items.length) return null;
   return (
-    <section id={data.id} className="panel">
+    <section id={data.id}>
       <Reveal><SectionHeader data={data} /></Reveal>
       <ul className="mt-8 grid gap-5 md:grid-cols-3">
         {data.items.map((t) => (

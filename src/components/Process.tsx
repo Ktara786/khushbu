@@ -5,7 +5,7 @@ import type { Portfolio } from "@/types/portfolio";
 
 export function Process({ data }: { data: Portfolio["process"] }) {
   return (
-    <section id={data.id} className="panel">
+    <section id={data.id}>
       <Reveal><SectionHeader data={data} /></Reveal>
       <ol className="relative mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <span className="absolute left-[10%] right-[10%] top-[3.1rem] hidden h-px bg-gradient-to-r from-transparent via-accent to-transparent lg:block" aria-hidden="true" />

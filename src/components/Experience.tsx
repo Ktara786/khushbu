@@ -4,7 +4,7 @@ import type { Portfolio } from "@/types/portfolio";
 
 export function Experience({ data }: { data: Portfolio["experience"] }) {
   return (
-    <section id={data.id} className="panel">
+    <section id={data.id}>
       <Reveal><SectionHeader data={data} /></Reveal>
       <ol className="relative mt-8 space-y-5 border-l-2 border-accent/40 pl-6 sm:pl-8">
         {data.items.map((e, i) => (

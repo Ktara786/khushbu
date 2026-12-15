@@ -5,7 +5,7 @@ import type { Portfolio } from "@/types/portfolio";
 
 export function About({ data }: { data: Portfolio["about"] }) {
   return (
-    <section id={data.id} aria-labelledby="about-title" className="panel">
+    <section id={data.id} aria-labelledby="about-title">
       <div className="grid gap-8 lg:grid-cols-2 lg:gap-14">
         <Reveal><SectionHeader data={data} /></Reveal>
         <Reveal delay={0.1} className="space-y-4 leading-relaxed text-muted">
