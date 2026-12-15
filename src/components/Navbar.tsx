@@ -32,7 +32,7 @@ export function Navbar({ person, navigation }: Props) {
     <motion.header initial={{ y: -24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       className="sticky top-0 z-50 w-full">
       <div className="border-b border-white/70 bg-white/60 shadow-glass backdrop-blur-xl transition-colors duration-300 dark:border-white/10 dark:bg-canvas/80 dark:shadow-glass-dark">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-2 sm:px-6">
+        <div className="mx-auto flex items-center justify-between gap-2 px-4 py-2 sm:px-6">
           <a href="#home" className="flex items-center gap-3 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand" aria-label={`${person.name}, back to top`}>
             <span className="grid h-11 w-11 place-items-center rounded-xl bg-white text-sm font-bold tracking-wide text-brand shadow-glass transition-colors duration-300 dark:bg-white/10 dark:text-accent dark:shadow-none">{person.monogram}</span>
             <span className="hidden leading-tight sm:block">
