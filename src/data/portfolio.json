@@ -106,7 +106,7 @@
           { "name": "Tailwind CSS", "logo": "tailwindcss" },
           { "name": "Node.js", "logo": "nodedotjs" },
           { "name": "Supabase", "logo": "supabase" },
-          { "name": "Medusa.js", "logo": "medusajs" },
+          { "name": "Medusa.js", "logo": "medusa" },
           { "name": "Shopify Hydrogen", "logo": "shopify" }
         ]
       },

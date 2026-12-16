@@ -106,14 +106,15 @@
           { "name": "Tailwind CSS", "logo": "tailwindcss" },
           { "name": "Node.js", "logo": "nodedotjs" },
           { "name": "Supabase", "logo": "supabase" },
-          { "name": "Medusa.js", "logo": "medusajs" },
+          { "name": "REST APIs", "icon": "Workflow" },
           { "name": "Shopify Hydrogen", "logo": "shopify" }
         ]
       },
       {
         "name": "Familiar",
         "items": [
-          { "name": "REST APIs", "icon": "Workflow" },
+          
+          { "name": "Medusa.js", "logo": "medusa" },
           { "name": "GraphQL", "logo": "graphql" },
           { "name": "PostgreSQL", "logo": "postgresql" }
         ]
