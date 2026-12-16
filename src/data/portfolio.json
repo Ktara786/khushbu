@@ -393,15 +393,13 @@
         "role": "Full Stack Developer",
         "company": "Dynamic Dreamz",
         "period": "Feb 2026 – Present",
-        "type": "Professional experience",
+        "type": "Professional Experience",
         "points": [
-          "Developed and enhanced e-commerce storefront features using React.js, Next.js, and Shopify Hydrogen.",
-          "Built frontend modules for a headless Shopify storefront and integrated product and store data using the GraphQL Storefront API.",
-          "Developed frontend modules for a jewelry e-commerce platform using Next.js and integrated backend services through Medusa APIs.",
-          "Worked on frontend performance improvements, focusing on page loading speed, CSS loading, and API response handling.",
-          "Gathered requirements directly from clients and translated them into tickets.",
-          "Led a 3-person sub-team on a B2B portal, tracking tasks and reporting to the team lead.",
-          "Handled project coordination and client communication independently during the team lead's three-day absence."
+          "Built and enhanced headless e-commerce storefronts using React, Next.js, Shopify Hydrogen, and the GraphQL Storefront API.",
+          "Developed frontend modules for a jewelry e-commerce platform with Next.js and integrated product, store, and backend services through Medusa APIs.",
+          "Improved storefront performance by optimizing page loading speed, CSS delivery, and API response handling.",
+          "Led a 3-person sub-team on a B2B portal, managing task tracking and reporting while translating client requirements into actionable tickets.",
+          "Coordinated client communication and project delivery independently during the team lead's absence."
         ]
       },
        {
@@ -410,13 +408,11 @@
         "period": "Jul 2026 – Nov 2026",
         "type": "Freelance",
         "points": [
-          "Independently developed a financial assessment platform using Next.js and Supabase, handling the project from requirements gathering to deployment.",
-          "Built a multi-section financial questionnaire, Next.js API routes, authentication, and database operations.",
-          "Integrated Razorpay for payments and implemented email functionality.",
-          "Developed a personalized dashboard displaying financial scores, insights, and downloadable PDF reports.",
-          "Implemented a seven-day financial tracking journey, certificate generation, and social-sharing functionality.",
-          "Managed client communication, discussed requirements, handled feedback, and independently delivered requested features.",
-          "Deployed the application using Vercel."
+          "Independently built and delivered a financial assessment platform using Next.js, Supabase, and Next.js API routes, from requirements gathering to deployment.",
+          "Built a multi-section financial questionnaire with authentication, Supabase database operations, Razorpay payments, and email functionality.",
+          "Developed personalized dashboards with financial scores, insights, and downloadable PDF reports.",
+          "Implemented a seven-day financial tracking journey with certificate generation and social sharing.",
+          "Owned client communication, feedback, feature delivery, and application deployment on Vercel."
         ]
       },
       {
@@ -425,7 +421,7 @@
         "period": "Sep 2025 – Jan 2026",
         "type": "Internship",
         "points": [
-          "Independently developed the frontend of a fitness website using Next.js, integrating dynamic content through WordPress REST APIs.",
+          "Independently developed the frontend of a fitness website with Next.js, integrating dynamic content through WordPress REST APIs.",
           "Built responsive user interfaces and reusable frontend components.",
           "Performed end-to-end testing of a B2B portal, identifying bugs, usability issues, edge cases, and workflow improvements.",
           "Researched feature enhancements and coordinated approved development tasks with frontend and backend developers."

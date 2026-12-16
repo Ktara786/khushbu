@@ -1,178 +1,218 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion, useScroll } from "motion/react";
+import type { KeyboardEvent } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { Reveal } from "./Motion";
 import type { Portfolio } from "@/types/portfolio";
 
+type ExperienceItem = Portfolio["experience"]["items"][number];
+type CompanyGroup = { company: string; roles: ExperienceItem[] };
+
+function groupByCompany(items: ExperienceItem[]): CompanyGroup[] {
+  const groups: CompanyGroup[] = [];
+
+  for (const item of items) {
+    const existing = groups.find((group) => group.company === item.company);
+    if (existing) {
+      existing.roles.push(item);
+    } else {
+      groups.push({ company: item.company, roles: [item] });
+    }
+  }
+
+  return groups;
+}
+
 export function Experience({ data }: { data: Portfolio["experience"] }) {
-  const timelineRef = useRef<HTMLOListElement>(null);
-  const itemRefs = useRef<Array<HTMLLIElement | null>>([]);
   const [activeIndex, setActiveIndex] = useState(0);
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const reduceMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: timelineRef,
-    offset: ["start 85%", "end 55%"],
-  });
+  const companyGroups = groupByCompany(data.items);
+  const companyCount = companyGroups.length;
+  const activeGroup = companyGroups[activeIndex] ?? companyGroups[0];
 
   useEffect(() => {
-    const updateActiveItem = () => {
-      const focusLine = window.innerHeight * 0.42;
-      let nextIndex = 0;
+    const keepActiveTabVisible = (behavior: ScrollBehavior) => {
+      const tab = tabRefs.current[activeIndex];
+      const tabList = tab?.parentElement;
+      if (!tab || !tabList || tabList.scrollWidth <= tabList.clientWidth) return;
 
-      for (let index = 0; index < data.items.length; index += 1) {
-        const item = itemRefs.current[index];
-        if (!item) continue;
+      const tabRect = tab.getBoundingClientRect();
+      const listRect = tabList.getBoundingClientRect();
+      const peekMargin = 32;
+      const leftMargin = activeIndex > 0 ? peekMargin : 0;
+      const rightMargin = activeIndex < companyCount - 1 ? peekMargin : 0;
 
-        const rect = item.getBoundingClientRect();
-        if (rect.top <= focusLine) {
-          nextIndex = index;
-          if (rect.bottom >= focusLine) break;
-        } else {
-          break;
-        }
+      if (tabRect.left < listRect.left + leftMargin) {
+        tabList.scrollBy({
+          left: tabRect.left - listRect.left - leftMargin,
+          behavior,
+        });
+      } else if (tabRect.right > listRect.right - rightMargin) {
+        tabList.scrollBy({
+          left: tabRect.right - listRect.right + rightMargin,
+          behavior,
+        });
       }
-
-      setActiveIndex((current) => (current === nextIndex ? current : nextIndex));
     };
 
-    updateActiveItem();
-    let frame = 0;
-    const handleScroll = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(updateActiveItem);
-    };
+    keepActiveTabVisible(reduceMotion ? "auto" : "smooth");
+    const handleResize = () => keepActiveTabVisible("auto");
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, [activeIndex, companyCount, reduceMotion]);
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("resize", handleScroll);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", handleScroll);
-    };
-  }, [data.items.length]);
+  const handleTabKeyDown = (
+    event: KeyboardEvent<HTMLButtonElement>,
+    index: number
+  ) => {
+    let nextIndex = index;
+
+    if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+      nextIndex = (index + 1) % companyCount;
+    } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+      nextIndex = (index - 1 + companyCount) % companyCount;
+    } else if (event.key === "Home") {
+      nextIndex = 0;
+    } else if (event.key === "End") {
+      nextIndex = companyCount - 1;
+    } else {
+      return;
+    }
+
+    event.preventDefault();
+    setActiveIndex(nextIndex);
+    tabRefs.current[nextIndex]?.focus();
+  };
+
+  if (!activeGroup) return null;
 
   return (
     <section
       id={data.id}
       aria-labelledby="experience-title"
-      className="overflow-hidden w-full"
+      className="overflow-hidden "
     >
-      {/* Ambient teal glows */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#64E6D6]/[0.07] blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-28 -left-24 h-72 w-72 rounded-full bg-[#64E6D6]/[0.05] blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-20 -top-20 hidden h-64 w-64 rounded-full border border-[#64E6D6]/15 sm:block"
-      />
-
-      {/* Decorative vertical label */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-24 right-7 top-24 z-0 hidden flex-col items-center gap-4 text-[10px] font-medium uppercase tracking-[0.34em] text-slate-400/50 xl:flex"
-      >
-        <span className="h-6 w-px bg-gradient-to-b from-transparent to-[#64E6D6]/60" />
-        <span className="[writing-mode:vertical-rl]">Career Path</span>
-        <span className="w-px flex-1 bg-gradient-to-b from-[#64E6D6]/40 to-transparent" />
-      </div>
-
-      <div className="relative z-10">
-        <Reveal>
-          <header className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#64E6D6] sm:text-sm">
-              {data.eyebrow}
-            </p>
-            <h2
-              id="experience-title"
-              className="mt-3 text-3xl font-bold leading-[1.05] tracking-tight text-white sm:text-4xl lg:text-5xl"
-            >
-              {data.title}
-            </h2>
-            {data.description && (
-              <p className="mt-4 text-sm leading-relaxed text-slate-300/80 sm:text-base">
-                {data.description}
-              </p>
-            )}
-          </header>
-        </Reveal>
-
-        <ol ref={timelineRef} className="relative mt-10 sm:mt-12 lg:mt-16">
-          {/* Glowing timeline rail */}
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute bottom-2 left-0 top-2 w-px -translate-x-1/2"
+      <Reveal>
+        <header className="max-w-2xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#64E6D6] sm:text-sm">
+            {data.eyebrow}
+          </p>
+          <h2
+            id="experience-title"
+            className="mt-2.5 text-3xl font-bold leading-[1.08] tracking-tight text-white sm:text-4xl"
           >
-            <span className="absolute inset-0 bg-gradient-to-b from-[#64E6D6]/25 via-[#64E6D6]/10 to-transparent" />
-            <motion.span
-              style={reduceMotion ? { scaleY: 1 } : { scaleY: scrollYProgress }}
-              className="absolute inset-0 origin-top bg-gradient-to-b from-[#64E6D6] via-[#64E6D6]/55 to-transparent shadow-[0_0_12px_rgba(100,230,214,0.55)]"
-            />
-          </span>
+            {data.title}
+          </h2>
+          {data.description && (
+            <p className="mt-3 text-sm leading-relaxed text-slate-300/75 sm:text-base">
+              {data.description}
+            </p>
+          )}
+        </header>
+      </Reveal>
 
-          {data.items.map((e, i) => {
-            const isActive = i === activeIndex;
+      <Reveal delay={0.08}>
+        <div className="mt-7 grid grid-cols-1 gap-4 sm:mt-9 sm:gap-5 md:mt-10 md:grid-cols-[215px_minmax(0,1fr)] md:gap-0 lg:grid-cols-[230px_minmax(0,1fr)] xl:grid-cols-[245px_minmax(0,1fr)]">
+          {/* Company tabs */}
+          <div
+            role="tablist"
+            aria-label="Companies"
+            className="flex min-w-0 gap-1.5 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-col md:gap-1 md:overflow-visible md:pb-0 md:pr-4 lg:pr-5"
+          >
+            {companyGroups.map((group, index) => {
+              const isActive = index === activeIndex;
 
-            return (
-              <li
-                key={`${e.role}-${i}`}
-                ref={(element) => {
-                  itemRefs.current[i] = element;
-                }}
-                className="relative mb-8 pl-8 last:mb-0 sm:mb-10 sm:pl-11 lg:mb-12 lg:pl-14"
-              >
-                {/* Timeline node */}
-                <span
-                  aria-hidden="true"
-                  className={`absolute left-0 -translate-x-1/2 rounded-full bg-[#64E6D6] transition-all duration-300 ease-out motion-reduce:transition-none ${
+              return (
+                <button
+                  key={group.company}
+                  ref={(element) => {
+                    tabRefs.current[index] = element;
+                  }}
+                  id={`experience-tab-${index}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-controls="experience-panel"
+                  tabIndex={isActive ? 0 : -1}
+                  onClick={() => setActiveIndex(index)}
+                  onKeyDown={(event) => handleTabKeyDown(event, index)}
+                  className={`group relative shrink-0 rounded-r-lg border-l-2 px-3.5 py-2.5 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#64E6D6]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#071629] sm:px-4 sm:py-3 md:w-full md:shrink ${
                     isActive
-                      ? "top-5 h-3.5 w-3.5 shadow-[0_0_0_5px_rgba(100,230,214,0.12),0_0_22px_5px_rgba(100,230,214,0.55)] sm:top-6 lg:top-8"
-                      : "top-1.5 h-2.5 w-2.5 shadow-[0_0_0_4px_rgba(100,230,214,0.10),0_0_14px_3px_rgba(100,230,214,0.45)]"
+                      ? "border-[#64E6D6] bg-white/[0.06]"
+                      : "border-transparent hover:bg-white/[0.03]"
                   }`}
-                />
-
-                <Reveal delay={i * 0.08} y={16}>
-                  <article
-                    className={`rounded-2xl border transition-all duration-300 ease-out motion-reduce:transition-none ${
+                >
+                  <span
+                    className={`block whitespace-nowrap text-sm font-semibold transition-colors ${
                       isActive
-                        ? "border-white/10 bg-white/[0.045] p-5 shadow-[0_18px_50px_-30px_rgba(0,0,0,0.85)] backdrop-blur-xl sm:p-6 lg:p-8"
-                        : "border-transparent bg-transparent px-5 py-1 sm:px-6 lg:px-8"
+                        ? "text-[#64E6D6]"
+                        : "text-slate-300 group-hover:text-slate-100"
                     }`}
                   >
-                    <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-[#64E6D6] sm:text-xs">
-                      <span>{e.period}</span>
-                      <span aria-hidden="true" className="h-3 w-px bg-[#64E6D6]/30" />
-                      <span>{e.type}</span>
-                    </p>
-                    <h3 className="mt-2.5 text-lg font-semibold leading-snug tracking-tight text-white sm:text-xl lg:text-2xl">
-                      {e.role}
-                    </h3>
-                    <p className="mt-1 text-sm text-slate-300/80 sm:text-[0.95rem]">
-                      {e.company} <span className="text-slate-500">·</span> {e.type}
-                    </p>
-                    <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-slate-300/85 sm:mt-5 sm:text-[0.95rem]">
-                      {e.points.map((pt) => (
-                        <li key={pt} className="flex gap-3">
-                          <span
-                            aria-hidden="true"
-                            className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-[#64E6D6] shadow-[0_0_8px_rgba(100,230,214,0.55)]"
-                          />
-                          <span>{pt}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </article>
-                </Reveal>
-              </li>
-            );
-          })}
-        </ol>
-      </div>
+                    {group.company}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Experience details */}
+          <div
+            id="experience-panel"
+            role="tabpanel"
+            aria-labelledby={`experience-tab-${activeIndex}`}
+            className="min-w-0 border-t border-white/10 pt-5 md:border-l md:border-t-0 md:pl-6 md:pt-0 lg:pl-9 xl:pl-10"
+          >
+            <motion.div
+              key={activeIndex}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.22, ease: "easeOut" }}
+            >
+              {activeGroup.roles.map((experience, roleIndex) => (
+                <div
+                  key={`${experience.role}-${experience.period}-${roleIndex}`}
+                  className={
+                    roleIndex > 0
+                      ? "mt-7 border-t border-white/10 pt-7"
+                      : undefined
+                  }
+                >
+                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#64E6D6] sm:text-xs">
+                    <span>{experience.period}</span>
+                    <span
+                      aria-hidden="true"
+                      className="h-3 w-px bg-[#64E6D6]/30"
+                    />
+                    <span>{experience.type}</span>
+                  </div>
+
+                  <h3 className="mt-2 text-xl font-bold leading-snug tracking-tight text-white sm:text-2xl lg:text-[1.75rem]">
+                    {experience.role}
+                  </h3>
+                  <p className="mt-1 text-sm font-medium text-slate-300/85 sm:text-[0.95rem]">
+                    {experience.company}
+                  </p>
+
+                  <ul className="mt-5 space-y-3 border-t border-white/10 pt-5 text-sm leading-relaxed text-slate-300/80 sm:space-y-3.5 sm:text-[0.95rem]">
+                    {experience.points.map((point) => (
+                      <li key={point} className="flex gap-3">
+                        <span
+                          aria-hidden="true"
+                          className="mt-[0.45em] h-0 w-0 shrink-0 border-y-[4px] border-l-[6px] border-y-transparent border-l-[#64E6D6]"
+                        />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </motion.div>
+          </div>
+        </div>
+      </Reveal>
     </section>
   );
 }
