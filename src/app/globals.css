@@ -16,7 +16,7 @@
 
 html { scroll-behavior: smooth; scroll-padding-top: 6.5rem; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { background: rgb(var(--canvas)); color: rgb(var(--ink)); -webkit-font-smoothing: antialiased; }
+body { background: rgb(var(--canvas)); color: rgb(var(--ink)); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 
 /* soft lavender atmosphere behind the whole page */
 .bg-atmosphere {

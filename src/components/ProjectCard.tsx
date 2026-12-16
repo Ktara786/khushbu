@@ -15,111 +15,151 @@ export function ProjectCard({
   labels: Pick<Portfolio["projects"], "liveLabel" | "sourceLabel" | "detailsLabel">;
   reverse?: boolean;
 }) {
-  const [imageHovered, setImageHovered] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [tapped, setTapped] = useState(false);
+  const active = hovered || tapped;
 
-  // Layout direction: normal = content left / image right, reversed mirrors it.
-  const row = reverse ? "lg:flex-row-reverse" : "lg:flex-row";
+  // Desktop grid columns: normal = content left / image right, reversed mirrors it.
+  const columns = reverse
+    ? "lg:grid-cols-[54%_minmax(0,1fr)]"
+    : "lg:grid-cols-[minmax(0,1fr)_54%]";
+  const contentPlacement = reverse
+    ? "lg:col-start-2 lg:row-start-1"
+    : "lg:col-start-1 lg:row-start-1";
+  const imagePlacement = reverse
+    ? "lg:col-start-1 lg:row-start-1"
+    : "lg:col-start-2 lg:row-start-1";
 
   // The description box bleeds into the image column (only on lg+).
-  // On mobile it stays contained. `isolation` keeps the negative margin
-  // from affecting the flex layout maths.
-  const overlap = reverse ? "lg:-ml-[26%]" : "lg:-mr-[26%]";
+  // Below lg it sits over the image from below instead.
+  // When active on desktop the negative margin is removed so the summary
+  // pulls back inside the content column — no horizontal overflow.
+  const overlap = active
+    ? "lg:ml-0 lg:mr-0"
+    : reverse
+      ? "lg:-ml-[26%]"
+      : "lg:-mr-[26%]";
 
-  // On image hover the summary slides back by the exact overlap amount
-  // so the whole card becomes visible next to the image (only on lg+).
-  const summaryShift = reverse
-    ? "lg:translate-x-[26%]"
-    : "lg:-translate-x-[26%]";
+  // Mobile/tablet: summary starts at a margin-top that keeps at least half
+  // of the image visible. When the image is tapped, the summary slides below
+  // the image so both are fully visible.
+  const summaryOffset = active
+    ? "mt-[calc(56.25%_+_2.5rem)] sm:mt-[calc(56.25%_+_2.5rem)] lg:mt-0"
+    : "mt-[48%] sm:mt-[34%] lg:mt-0";
+
+  // Desktop: pill button with label. Mobile/tablet: bare icon button.
+  const actionLink =
+    "group flex h-10 w-10 items-center justify-center gap-2 rounded-xl text-ink transition-colors hover:text-brand dark:text-slate-300 dark:hover:text-white lg:h-auto lg:w-auto lg:justify-start lg:border lg:border-black/10 lg:bg-white/70 lg:px-3 lg:py-2 lg:text-xs lg:font-medium lg:text-slate-600 dark:lg:border-white/10 dark:lg:bg-white/[0.04] dark:lg:hover:border-white/10 dark:lg:hover:bg-white/10";
 
   return (
     <section
-      className={`relative flex mb-[7.5rem] flex-col ${row} items-start gap-8 lg:gap-12`}
+      className={`relative grid mb-20 grid-cols-1 gap-8 lg:mb-[7.5rem] lg:gap-12 ${columns}`}
       aria-label={project.title}
     >
-      {/* ───────────────────────── LEFT (content) ───────────────────────── */}
-      <div className="flex-1 flex flex-col gap-5 min-w-0 w-full">
-        {/* Eyebrow label */}
-        <span className="text-brand dark:text-[#64E6D6] text-xs font-semibold uppercase tracking-[0.18em]">
-          Featured Project
-        </span>
+      {/* Mobile/tablet: children flatten into the section grid. Desktop: one content column. */}
+      <div
+        className={`contents lg:flex lg:flex-col lg:gap-5 lg:min-w-0 lg:w-full lg:self-start ${contentPlacement}`}
+      >
+        {/* Eyebrow + title */}
+        <div className="col-start-1 row-start-1 flex min-w-0 flex-col gap-4 lg:gap-5">
+          <span className="text-brand dark:text-[#64E6D6] text-xs font-semibold uppercase tracking-[0.18em]">
+            Featured Project
+          </span>
 
-        {/* Title – stretched link covers the whole card for keyboard/click */}
-        <h2 className="text-ink dark:text-white text-2xl lg:text-3xl font-bold tracking-tight leading-[1.05]">
-          <Link
-            href={`/projects/${project.slug}`}
-            className="inline-block after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand dark:focus-visible:ring-[#64E6D6] focus-visible:ring-offset-2 focus-visible:ring-offset-canvas dark:focus-visible:ring-offset-[#0b141f] rounded"
-          >
-            {project.title}
-          </Link>
-        </h2>
+          {/* Title – stretched link covers the whole card for keyboard/click */}
+          <h2 className="text-ink dark:text-white text-2xl sm:text-3xl lg:text-3xl font-bold tracking-tight leading-[1.05]">
+            <Link
+              href={`/projects/${project.slug}`}
+              className="inline-block after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand dark:focus-visible:ring-[#64E6D6] focus-visible:ring-offset-2 focus-visible:ring-offset-canvas dark:focus-visible:ring-offset-[#0b141f] rounded"
+            >
+              {project.title}
+            </Link>
+          </h2>
+        </div>
 
-        {/* Overlapping description box */}
+        {/* Description box — overlaps the image bottom on mobile/tablet */}
         <div
-          className={`relative z-10 transition-transform duration-300 ease-out ${
-            imageHovered ? summaryShift : ""
-          }`}
+          className={`relative z-10 col-start-1 row-start-2 self-start ${
+            reverse ? "justify-self-end" : "justify-self-start"
+          } w-[84%] sm:w-[72%] lg:self-auto lg:justify-self-auto lg:w-auto ${summaryOffset} transition-[margin] duration-300 ease-out`}
         >
           <div
-            className={`bg-white/80 backdrop-blur-md border border-white/90 rounded-2xl p-6 lg:p-7 shadow-2xl shadow-black/50 dark:bg-[#071629]/70 dark:border-white/10 ${overlap}`}
+            className={`bg-white/80 backdrop-blur-md border border-white/90 rounded-2xl p-4 sm:p-5 lg:p-7 shadow-2xl shadow-black/50 dark:bg-[#071629]/70 dark:border-white/10 transition-[margin] duration-300 ease-out ${overlap}`}
           >
-            <p className="text-slate-600 dark:text-slate-300/95 text-base lg:text-lg leading-relaxed">
+            <p className="text-slate-600 dark:text-slate-300/95 text-sm sm:text-base lg:text-lg leading-relaxed">
               {project.summary}
             </p>
           </div>
         </div>
 
-        {/* Tech stack pills */}
-        <ul className="flex flex-wrap gap-2 lg:gap-2.5 mt-1">
-          {project.tags.map((t) => (
-            <li
-              key={t}
-              className="rounded-full border border-black/10 bg-white/70 px-3 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-brand/30 hover:bg-white hover:text-brand dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:border-white/10 dark:hover:bg-white/10 dark:hover:text-white"
-            >
-              {t}
-            </li>
-          ))}
-        </ul>
+        {/* Tech stack pills + action links */}
+        <div className="col-start-1 row-start-3 mt-1 flex flex-col gap-5 lg:mt-0">
+          <ul className="flex flex-wrap gap-2.5">
+            {project.tags.map((t) => (
+              <li
+                key={t}
+                className="rounded-full border border-black/10 bg-white/70 px-4 py-2 text-sm font-medium text-slate-600 transition-colors hover:border-brand/30 hover:bg-white hover:text-brand dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:border-white/10 dark:hover:bg-white/10 dark:hover:text-white lg:px-3 lg:py-1.5 lg:text-xs"
+              >
+                {t}
+              </li>
+            ))}
+          </ul>
 
-        {/* Action links */}
-        <div className="flex flex-wrap items-center gap-3 lg:gap-4 mt-1">
-          {project.liveUrl && (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center gap-2 rounded-xl border border-black/10 bg-white/70 px-3 py-2 text-xs font-medium text-slate-600 transition-colors hover:border-brand/30 hover:bg-white hover:text-brand dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:border-white/10 dark:hover:bg-white/10 dark:hover:text-white"
-              aria-label={labels.liveLabel}
-            >
-              <ArrowUpRight
-                className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                aria-hidden="true"
-              />
-              <span>{labels.liveLabel}</span>
-            </a>
-          )}
-          {project.sourceUrl && (
-            <a
-              href={project.sourceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center gap-2 rounded-xl border border-black/10 bg-white/70 px-3 py-2 text-xs font-medium text-slate-600 transition-colors hover:border-brand/30 hover:bg-white hover:text-brand dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:border-white/10 dark:hover:bg-white/10 dark:hover:text-white"
-              aria-label={labels.sourceLabel}
-            >
-              <Github className="w-4 h-4" aria-hidden="true" />
-              <span>{labels.sourceLabel}</span>
-            </a>
-          )}
+          {/* Action links */}
+          <div className="flex flex-wrap items-center gap-5 lg:gap-4">
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={actionLink}
+                aria-label={labels.liveLabel}
+              >
+                <ArrowUpRight
+                  className="w-6 h-6 lg:w-4 lg:h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+                <span className="hidden lg:inline">{labels.liveLabel}</span>
+              </a>
+            )}
+            {project.sourceUrl && (
+              <a
+                href={project.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={actionLink}
+                aria-label={labels.sourceLabel}
+              >
+                <Github className="w-6 h-6 lg:w-4 lg:h-4" aria-hidden="true" />
+                <span className="hidden lg:inline">{labels.sourceLabel}</span>
+              </a>
+            )}
+          </div>
         </div>
       </div>
 
-      {/* ───────────────────────── RIGHT (image) ───────────────────────── */}
+      {/* Image — appears between title and summary on mobile/tablet */}
       <div
-        className="group/image flex-shrink-0 w-full lg:w-[54%] relative"
-        onMouseEnter={() => setImageHovered(true)}
-        onMouseLeave={() => setImageHovered(false)}
+        className={`relative col-start-1 row-start-2 self-start w-full cursor-pointer lg:cursor-default ${imagePlacement}`}
+        onPointerEnter={(e) => {
+          if (e.pointerType === "mouse") setHovered(true);
+        }}
+        onPointerLeave={(e) => {
+          if (e.pointerType === "mouse") {
+            setHovered(false);
+            setTapped(false);
+          }
+        }}
+        onClick={() => setTapped((v) => !v)}
       >
-        {/* Browser-style frame — rises above the summary box on hover */}
-        <div className="relative rounded-2xl overflow-hidden border border-black/10 bg-white/80 shadow-2xl shadow-black/60 transition-[transform,box-shadow] duration-300 ease-out group-hover/image:z-20 group-hover/image:scale-[1.02] group-hover/image:shadow-[0_24px_70px_-18px_rgba(100,230,214,0.35)] dark:border-white/10 dark:bg-[#0b141f]">
+        {/* Browser-style frame — rises above the summary box when active */}
+        <div
+          className={`relative rounded-2xl overflow-hidden border border-black/10 bg-white/80 transition-[transform,box-shadow] duration-300 ease-out dark:border-white/10 dark:bg-[#0b141f] ${
+            active
+              ? "z-20 scale-[1.02] shadow-[0_24px_70px_-18px_rgba(100,230,214,0.35)]"
+              : "shadow-2xl shadow-black/60"
+          }`}
+        >
           {/* Browser chrome: traffic-light dots + address bar */}
           <div className="flex items-center gap-2 px-4 h-9 bg-slate-100/90 border-b border-black/10 dark:bg-[#0f1a26] dark:border-white/10">
             <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]" />
@@ -149,7 +189,7 @@ export function ProjectCard({
         {/* Soft glow underneath the frame — matches the reference's ambience */}
         <div
           aria-hidden="true"
-          className="absolute -inset-4 -z-10 rounded-[28px] bg-[#64E6D6]/10 blur-2xl opacity-60"
+          className="absolute inset-x-0 -inset-y-4 -z-10 rounded-[28px] bg-[#64E6D6]/10 blur-2xl opacity-60"
         />
       </div>
     </section>
