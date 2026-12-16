@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Download, Menu, X } from "lucide-react";
 import type { Portfolio } from "@/types/portfolio";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import logo from "@/app/icon.png";
 
 type Props = { person: Portfolio["person"]; navigation: Portfolio["navigation"] };
 
@@ -34,7 +35,9 @@ export function Navbar({ person, navigation }: Props) {
       <div className="border-b border-white/70 bg-white/60 shadow-glass backdrop-blur-xl transition-colors duration-300 dark:border-white/10 dark:bg-canvas/80 dark:shadow-glass-dark">
         <div className="mx-auto flex items-center justify-between gap-2 px-4 py-2 sm:px-6">
           <a href="#home" className="flex items-center gap-3 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand" aria-label={`${person.name}, back to top`}>
-            <span className="grid h-11 w-11 place-items-center rounded-xl bg-white text-sm font-bold tracking-wide text-brand shadow-glass transition-colors duration-300 dark:bg-white/10 dark:text-accent dark:shadow-none">{person.monogram}</span>
+            <span className="relative h-11 w-11 rounded-xl overflow-hidden  shadow-glass transition-colors duration-300 ">
+              <img src={logo.src} alt={`${person.name} logo`} className="h-full w-full object-cover" />
+            </span>
             <span className="hidden leading-tight sm:block">
               <span className="block text-sm font-semibold">{person.name}</span>
               <span className="block text-[11px] text-muted">{person.titleShort}</span>

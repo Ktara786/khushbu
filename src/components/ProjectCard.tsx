@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Github } from "lucide-react";
@@ -12,109 +15,143 @@ export function ProjectCard({
   labels: Pick<Portfolio["projects"], "liveLabel" | "sourceLabel" | "detailsLabel">;
   reverse?: boolean;
 }) {
+  const [imageHovered, setImageHovered] = useState(false);
+
+  // Layout direction: normal = content left / image right, reversed mirrors it.
+  const row = reverse ? "lg:flex-row-reverse" : "lg:flex-row";
+
+  // The description box bleeds into the image column (only on lg+).
+  // On mobile it stays contained. `isolation` keeps the negative margin
+  // from affecting the flex layout maths.
+  const overlap = reverse ? "lg:-ml-[26%]" : "lg:-mr-[26%]";
+
+  // On image hover the summary slides back by the exact overlap amount
+  // so the whole card becomes visible next to the image (only on lg+).
+  const summaryShift = reverse
+    ? "lg:translate-x-[26%]"
+    : "lg:-translate-x-[26%]";
+
   return (
-    <article
-      className={`group relative flex flex-col md:flex-row overflow-hidden rounded-[1.75rem] border border-white/90 bg-white/70 shadow-glass transition duration-300 hover:-translate-y-1.5 hover:shadow-float dark:border-white/10 dark:bg-white/5 dark:shadow-glass-dark dark:hover:shadow-float-dark ${reverse ? "md:flex-row-reverse" : ""}`}
+    <section
+      className={`relative flex mb-[7.5rem] flex-col ${row} items-start gap-8 lg:gap-12`}
+      aria-label={project.title}
     >
-      <div className="relative flex-shrink-0 w-full md:w-1/2 aspect-[4/3] md:aspect-auto overflow-hidden bg-accent/20">
-        <Image
-          src={project.image}
-          alt={project.imageAlt}
-          fill
-          unoptimized={project.image.endsWith(".svg")}
-          sizes="(min-width:1280px) 380px, (min-width:768px) 45vw, 92vw"
-          className="object-cover transition duration-500 group-hover:scale-[1.04]"
-        />
-        <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition duration-300" />
-      </div>
-      <div className="flex flex-1 flex-col p-6 md:p-8">
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-semibold uppercase tracking-wider text-brand dark:text-accent">
-            Featured Project
-          </span>
-        </div>
-        <h3 className="mt-1 text-2xl font-semibold tracking-tight text-ink dark:text-ink md:text-3xl">
+      {/* ───────────────────────── LEFT (content) ───────────────────────── */}
+      <div className="flex-1 flex flex-col gap-5 min-w-0 w-full">
+        {/* Eyebrow label */}
+        <span className="text-brand dark:text-[#64E6D6] text-xs font-semibold uppercase tracking-[0.18em]">
+          Featured Project
+        </span>
+
+        {/* Title – stretched link covers the whole card for keyboard/click */}
+        <h2 className="text-ink dark:text-white text-2xl lg:text-3xl font-bold tracking-tight leading-[1.05]">
           <Link
             href={`/projects/${project.slug}`}
-            className="after:absolute after:inset-0 after:content-[''] focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
+            className="inline-block after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand dark:focus-visible:ring-[#64E6D6] focus-visible:ring-offset-2 focus-visible:ring-offset-canvas dark:focus-visible:ring-offset-[#0b141f] rounded"
           >
             {project.title}
           </Link>
-        </h3>
-        <div className="mt-4 bg-white/80 dark:bg-white/10 p-4 rounded-xl border border-white/90 dark:border-white/20">
-          <p className="text-sm leading-relaxed text-muted dark:text-muted/80">{project.summary}</p>
+        </h2>
+
+        {/* Overlapping description box */}
+        <div
+          className={`relative z-10 transition-transform duration-300 ease-out ${
+            imageHovered ? summaryShift : ""
+          }`}
+        >
+          <div
+            className={`bg-white/80 backdrop-blur-md border border-white/90 rounded-2xl p-6 lg:p-7 shadow-2xl shadow-black/50 dark:bg-[#071629]/70 dark:border-white/10 ${overlap}`}
+          >
+            <p className="text-slate-600 dark:text-slate-300/95 text-base lg:text-lg leading-relaxed">
+              {project.summary}
+            </p>
+          </div>
         </div>
-        <ul className="mt-5 flex flex-wrap gap-2">
+
+        {/* Tech stack pills */}
+        <ul className="flex flex-wrap gap-2 lg:gap-2.5 mt-1">
           {project.tags.map((t) => (
-            <li key={t} className="rounded-full bg-accent/10 px-3 py-1 text-xs font-medium text-brand dark:text-accent border border-accent/20 dark:border-accent/10">
+            <li
+              key={t}
+              className="rounded-full border border-black/10 bg-white/70 px-3 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-brand/30 hover:bg-white hover:text-brand dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:border-white/10 dark:hover:bg-white/10 dark:hover:text-white"
+            >
               {t}
             </li>
           ))}
         </ul>
-        <div className="mt-6 flex items-center justify-between gap-4">
-          <div className="flex flex-wrap gap-2">
-            {project.liveUrl && (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-lg bg-white/80 dark:bg-white/10 px-3 py-2 text-xs font-medium text-ink dark:text-ink transition hover:bg-white/90 dark:hover:bg-white/20"
-                aria-label={labels.liveLabel}
-              >
-                <GlobeIcon className="w-4 h-4" aria-hidden="true" />
-                <span className="ml-1">{labels.liveLabel}</span>
-              </a>
-            )}
-            {project.sourceUrl && (
-              <a
-                href={project.sourceUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-lg bg-white/80 dark:bg-white/10 px-3 py-2 text-xs font-medium text-ink dark:text-ink transition hover:bg-white/90 dark:hover:bg-white/20"
-                aria-label={labels.sourceLabel}
-              >
-                <GithubIcon className="w-4 h-4" aria-hidden="true" />
-                <span className="ml-1">{labels.sourceLabel}</span>
-              </a>
-            )}
-          </div>
-          <span className="ml-auto inline-flex items-center gap-1 text-sm font-semibold text-brand dark:text-accent cursor-pointer">
-            {labels.detailsLabel}<ArrowUpRight size={16} aria-hidden="true" />
-          </span>
+
+        {/* Action links */}
+        <div className="flex flex-wrap items-center gap-3 lg:gap-4 mt-1">
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center gap-2 rounded-xl border border-black/10 bg-white/70 px-3 py-2 text-xs font-medium text-slate-600 transition-colors hover:border-brand/30 hover:bg-white hover:text-brand dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:border-white/10 dark:hover:bg-white/10 dark:hover:text-white"
+              aria-label={labels.liveLabel}
+            >
+              <ArrowUpRight
+                className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
+              <span>{labels.liveLabel}</span>
+            </a>
+          )}
+          {project.sourceUrl && (
+            <a
+              href={project.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center gap-2 rounded-xl border border-black/10 bg-white/70 px-3 py-2 text-xs font-medium text-slate-600 transition-colors hover:border-brand/30 hover:bg-white hover:text-brand dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:border-white/10 dark:hover:bg-white/10 dark:hover:text-white"
+              aria-label={labels.sourceLabel}
+            >
+              <Github className="w-4 h-4" aria-hidden="true" />
+              <span>{labels.sourceLabel}</span>
+            </a>
+          )}
         </div>
       </div>
-    </article>
-  );
-}
 
-function GlobeIcon({ className }: { className: string }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      aria-hidden="true"
-      fill="none"
-      viewBox="0 0 24 24"
-      stroke="currentColor"
-      strokeWidth={2}
-    >
-      <path strokeLinecap="round" strokeLinejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 019-9" />
-    </svg>
-  );
-}
+      {/* ───────────────────────── RIGHT (image) ───────────────────────── */}
+      <div
+        className="group/image flex-shrink-0 w-full lg:w-[54%] relative"
+        onMouseEnter={() => setImageHovered(true)}
+        onMouseLeave={() => setImageHovered(false)}
+      >
+        {/* Browser-style frame — rises above the summary box on hover */}
+        <div className="relative rounded-2xl overflow-hidden border border-black/10 bg-white/80 shadow-2xl shadow-black/60 transition-[transform,box-shadow] duration-300 ease-out group-hover/image:z-20 group-hover/image:scale-[1.02] group-hover/image:shadow-[0_24px_70px_-18px_rgba(100,230,214,0.35)] dark:border-white/10 dark:bg-[#0b141f]">
+          {/* Browser chrome: traffic-light dots + address bar */}
+          <div className="flex items-center gap-2 px-4 h-9 bg-slate-100/90 border-b border-black/10 dark:bg-[#0f1a26] dark:border-white/10">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f]" />
+            <div className="ml-3 flex-1 h-4 rounded-md bg-black/[0.05] border border-black/5 dark:bg-white/[0.06] dark:border-white/5" />
+          </div>
 
-function GithubIcon({ className }: { className: string }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      aria-hidden="true"
-      fill="none"
-      viewBox="0 0 24 24"
-      stroke="currentColor"
-      strokeWidth={2}
-    >
-      <path strokeLinecap="round" strokeLinejoin="round" d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-4.75 0-0.84-.23-1.66-.7-2.28 1.26-.36 1.94-1.05 2.04-1.92C21.23 9.12 19.52 7 18 7c-1.13 0-2.01.63-2.44 1.47a3.37 3.37 0 00-.94-2.61c-.46-.09-.93-.09-1.39-.09h-2.84c-.46 0-.93 0-1.39.09a3.37 3.37 0 00-.94 2.61c-.43-.84-1.31-1.47-2.44-1.47C10.02 7 7.69 9.12 5.76 11.27c.1.87.78 1.56 2.04 1.92-.47.62-.7 1.44-.7 2.28 0 3.21 3.3 4.4 6.44 4.75a3.37 3.37 0 00-.94 2.61 3.37 3.37 0 00-.94 2.61 3.37 3.37 0 00-.94 2.61m14-6v-3.87c0-.35-.02-.69-.07-1.02 0-.04-.01-.08-.01-.12 0-.14-.02-.28-.07-.41-.04-.12-.07-.24-.12-.35A1 1 0 0019.376 10c-.27-.09-.55-.14-.84-.18-.59-.08-1.2-.13-1.82-.15-.57-.02-1.14-.04-1.71-.06-.87-.03-1.74-.04-2.61-.04-.87 0-1.74.01-2.61.04-.57.02-1.14.04-1.71.06-.62.02-1.23.07-1.82.15-.29.04-.57.09-.84.18-.09.04-.17.09-.25.14-.04.13-.07.27-.07.41 0 .04-.01.08-.01.12 0 .33.01.67.07 1.02m-5.5 0c0 .55-.45 1-1 1s-1-.45-1-1v-1c0-.55.45-1 1-1s1 .45 1 1v1zm-5 0c0 .55-.45 1-1 1s-1-.45-1-1v-1c0-.55.45-1 1-1s1 .45 1 1v1zM8.75 15c-.55 0-1-.45-1-1v-1c0-.55.45-1 1-1s1 .45 1 1v1c0 .55-.45 1-1 1z" />
-    </svg>
+          {/* Screenshot */}
+          <div className="relative aspect-[16/9]">
+            <Image
+              src={project.image}
+              alt={project.imageAlt}
+              fill
+              sizes="(min-width:1024px) 50vw, (min-width:768px) 60vw, 92vw"
+              className="object-cover"
+              unoptimized={project.image.endsWith(".svg")}
+              priority
+            />
+            {/* Subtle tint to sit in the theme */}
+            <div className="absolute inset-0 bg-[#071629]/10 dark:bg-[#071629]/20 pointer-events-none" />
+            {/* Hairline inner border so the image edge reads as glass */}
+            <div className="absolute inset-0 rounded-b-2xl ring-1 ring-inset ring-black/5 dark:ring-white/5 pointer-events-none" />
+          </div>
+        </div>
+
+        {/* Soft glow underneath the frame — matches the reference's ambience */}
+        <div
+          aria-hidden="true"
+          className="absolute -inset-4 -z-10 rounded-[28px] bg-[#64E6D6]/10 blur-2xl opacity-60"
+        />
+      </div>
+    </section>
   );
 }
