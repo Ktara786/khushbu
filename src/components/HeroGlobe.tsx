@@ -40,6 +40,13 @@ const INITIAL_ROTATION = 0.55;
 const AUTO_SPEED = 0.12; // radians per second
 const SPREAD = 38; // % of the stage radius
 const MIN_SCALE = 0.58;
+const MAX_TILT = 0.8; // radians (~46°)
+const DRAG_ROTATE_SPEED = 0.0075;
+const DRAG_TILT_SPEED = 0.006;
+const MAX_SPIN = 6; // radians per second
+const INERTIA_DAMPING = 1.8;
+const KEY_ROTATE_STEP = 0.18;
+const KEY_TILT_STEP = 0.12;
 
 /** Mix the four project previews with the site's tech logos, keeping a card in view. */
 function buildItems(projects: Project[], categories: SkillCategory[]): GlobeItem[] {
@@ -85,15 +92,19 @@ function buildItems(projects: Project[], categories: SkillCategory[]): GlobeItem
 }
 
 /** Project one point of the sphere to the 2D stage, billboarded to face the viewer. */
-function projectItem(item: PositionedItem, rotation: number, bob = 0) {
+function projectItem(item: PositionedItem, rotation: number, tilt = 0, bob = 0) {
   const ring = Math.sqrt(Math.max(0, 1 - item.y * item.y));
   const theta = item.baseTheta + rotation;
   const x3 = Math.sin(theta) * ring;
-  const z3 = Math.cos(theta) * ring;
+  const z0 = Math.cos(theta) * ring;
+  const cosTilt = Math.cos(tilt);
+  const sinTilt = Math.sin(tilt);
+  const y3 = item.y * cosTilt - z0 * sinTilt;
+  const z3 = item.y * sinTilt + z0 * cosTilt;
   const depth = (z3 + 1) / 2;
 
   return {
-    transform: `translate3d(${(x3 * SPREAD).toFixed(3)}%, ${(-item.y * SPREAD + bob).toFixed(3)}%, 0) scale(${(
+    transform: `translate3d(${(x3 * SPREAD).toFixed(3)}%, ${(-y3 * SPREAD + bob).toFixed(3)}%, 0) scale(${(
       MIN_SCALE +
       (1 - MIN_SCALE) * depth
     ).toFixed(3)})`,
@@ -156,9 +167,11 @@ function GlobeNode({ item }: { item: GlobeItem }) {
 export function HeroGlobe({
   projects,
   categories,
+  interactive = false,
 }: {
   projects: Project[];
   categories: SkillCategory[];
+  interactive?: boolean;
 }) {
   const positioned = useMemo<PositionedItem[]>(() => {
     const items = buildItems(projects, categories);
@@ -173,6 +186,11 @@ export function HeroGlobe({
   const reduceMotion = useReducedMotion();
   const stageRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const interactiveRef = useRef(interactive);
+
+  useEffect(() => {
+    interactiveRef.current = interactive;
+  }, [interactive]);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -181,16 +199,27 @@ export function HeroGlobe({
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     let reduced = motionQuery.matches;
     let rotation = INITIAL_ROTATION;
+    let tilt = 0;
+    let spinX = 0;
+    let spinY = 0;
+    let dragging = false;
+    let pointerId: number | null = null;
+    let lastX = 0;
+    let lastY = 0;
+    let lastMove = 0;
     let raf = 0;
     let running = false;
     let last = 0;
 
+    const clampTilt = (value: number) => Math.max(-MAX_TILT, Math.min(MAX_TILT, value));
+
     const paint = (now: number) => {
+      const active = interactiveRef.current;
       positioned.forEach((item, index) => {
         const el = itemRefs.current[index];
         if (!el) return;
-        const bob = reduced ? 0 : Math.sin(now / 1900 + item.phase) * 0.9;
-        const point = projectItem(item, rotation, bob);
+        const bob = reduced || active ? 0 : Math.sin(now / 1900 + item.phase) * 0.9;
+        const point = projectItem(item, rotation, tilt, bob);
         el.style.transform = point.transform;
         el.style.opacity = point.opacity;
         el.style.zIndex = String(point.zIndex);
@@ -200,8 +229,28 @@ export function HeroGlobe({
     const loop = (now: number) => {
       const dt = Math.min(Math.max((now - last) / 1000, 0), 0.05);
       last = now;
+      const active = interactiveRef.current;
 
-      if (!reduced) rotation += AUTO_SPEED * dt;
+      if (active) {
+        if (!dragging) {
+          rotation += spinX * dt;
+          tilt = clampTilt(tilt + spinY * dt);
+          const damping = Math.exp(-INERTIA_DAMPING * dt);
+          spinX *= damping;
+          spinY *= damping;
+          if (Math.abs(spinX) < 0.002) spinX = 0;
+          if (Math.abs(spinY) < 0.002) spinY = 0;
+        }
+      } else {
+        tilt += (0 - tilt) * Math.min(1, dt * 2.5);
+        const damping = Math.exp(-4 * dt);
+        spinX *= damping;
+        spinY *= damping;
+        if (Math.abs(spinX) < 0.002) spinX = 0;
+        if (Math.abs(spinY) < 0.002) spinY = 0;
+        rotation += spinX * dt;
+        if (!reduced) rotation += AUTO_SPEED * dt;
+      }
 
       paint(now);
       raf = requestAnimationFrame(loop);
@@ -218,6 +267,77 @@ export function HeroGlobe({
       running = false;
       cancelAnimationFrame(raf);
     };
+
+    const onPointerDown = (event: PointerEvent) => {
+      if (!interactiveRef.current) return;
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      dragging = true;
+      pointerId = event.pointerId;
+      lastX = event.clientX;
+      lastY = event.clientY;
+      lastMove = performance.now();
+      spinX = 0;
+      spinY = 0;
+      try {
+        stage.setPointerCapture(event.pointerId);
+      } catch {}
+      event.preventDefault();
+    };
+
+    const onPointerMove = (event: PointerEvent) => {
+      if (!dragging || !interactiveRef.current || event.pointerId !== pointerId) return;
+      const now = performance.now();
+      const dx = event.clientX - lastX;
+      const dy = event.clientY - lastY;
+      const dt = Math.max((now - lastMove) / 1000, 0.001);
+      const deltaRotation = dx * DRAG_ROTATE_SPEED;
+      const deltaTilt = dy * DRAG_TILT_SPEED;
+      rotation += deltaRotation;
+      tilt = clampTilt(tilt + deltaTilt);
+      spinX = Math.max(-MAX_SPIN, Math.min(MAX_SPIN, spinX * 0.35 + (deltaRotation / dt) * 0.65));
+      spinY = Math.max(-MAX_SPIN, Math.min(MAX_SPIN, spinY * 0.35 + (deltaTilt / dt) * 0.65));
+      lastX = event.clientX;
+      lastY = event.clientY;
+      lastMove = now;
+      paint(now);
+      event.preventDefault();
+    };
+
+    const onPointerUp = (event: PointerEvent) => {
+      if (!dragging || event.pointerId !== pointerId) return;
+      dragging = false;
+      if (performance.now() - lastMove > 90) {
+        spinX = 0;
+        spinY = 0;
+      }
+      if (pointerId !== null && stage.hasPointerCapture(pointerId)) {
+        stage.releasePointerCapture(pointerId);
+      }
+      pointerId = null;
+    };
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (!interactiveRef.current) return;
+      let deltaRotation = 0;
+      let deltaTilt = 0;
+      if (event.key === "ArrowLeft") deltaRotation = -KEY_ROTATE_STEP;
+      else if (event.key === "ArrowRight") deltaRotation = KEY_ROTATE_STEP;
+      else if (event.key === "ArrowUp") deltaTilt = -KEY_TILT_STEP;
+      else if (event.key === "ArrowDown") deltaTilt = KEY_TILT_STEP;
+      else return;
+      event.preventDefault();
+      rotation += deltaRotation;
+      tilt = clampTilt(tilt + deltaTilt);
+      spinX = 0;
+      spinY = 0;
+      paint(performance.now());
+    };
+
+    stage.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("pointermove", onPointerMove);
+    window.addEventListener("pointerup", onPointerUp);
+    window.addEventListener("pointercancel", onPointerUp);
+    window.addEventListener("keydown", onKeyDown);
 
     // Only animate while the globe is on screen.
     const observer = new IntersectionObserver(
@@ -243,12 +363,22 @@ export function HeroGlobe({
       stop();
       observer.disconnect();
       motionQuery.removeEventListener("change", onMotionChange);
+      stage.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("pointercancel", onPointerUp);
+      window.removeEventListener("keydown", onKeyDown);
     };
   }, [positioned]);
 
   return (
     <div aria-hidden="true" className="relative h-full w-full select-none">
-      <div ref={stageRef} className="relative h-full w-full">
+      <div
+        ref={stageRef}
+        className={`relative h-full w-full ${
+          interactive ? "cursor-grab touch-none active:cursor-grabbing" : ""
+        }`}
+      >
         {/* Ambient atmosphere behind the sphere */}
         <div className="pointer-events-none absolute inset-[8%] rounded-full bg-[radial-gradient(circle_at_50%_48%,rgba(20,184,166,0.32),rgba(20,184,166,0.1)_44%,transparent_72%)] blur-2xl dark:bg-[radial-gradient(circle_at_50%_48%,rgba(100,230,214,0.24),rgba(100,230,214,0.08)_46%,transparent_74%)]" />
 
@@ -292,8 +422,8 @@ export function HeroGlobe({
             <span className="absolute left-1/2 top-1/2 h-36 w-36 -translate-x-1/2 -translate-y-1/2 sm:h-44 sm:w-44">
               <motion.span
                 className="block h-full w-full rounded-full bg-[#2dd4bf]/45 blur-2xl dark:bg-[#64E6D6]/30"
-                animate={reduceMotion ? undefined : { scale: [1, 1.18, 1], opacity: [0.5, 0.85, 0.5] }}
-                transition={reduceMotion ? undefined : { duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
+                animate={reduceMotion || interactive ? { scale: 1, opacity: 0.5 } : { scale: [1, 1.18, 1], opacity: [0.5, 0.85, 0.5] }}
+                transition={reduceMotion || interactive ? { duration: 0 } : { duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
               />
             </span>
             <span className="absolute -inset-3 rounded-full border border-white/25 dark:border-white/15" />

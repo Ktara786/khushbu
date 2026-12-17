@@ -52,6 +52,43 @@ body { background: rgb(var(--canvas)); color: rgb(var(--ink)); -webkit-font-smoo
 }
 .ping-dot { box-shadow: 0 0 0 0 rgb(52 211 153 / 0.55); animation: ping-dot 2s infinite; }
 
+/* site-wide drifting background globe */
+@keyframes globe-drift-x {
+  0%, 100% { transform: translateX(-26vw); }
+  24% { transform: translateX(20vw); }
+  50% { transform: translateX(-8vw); }
+  76% { transform: translateX(24vw); }
+}
+@keyframes globe-drift-y {
+  0%, 100% { transform: translateY(-9vh); }
+  27% { transform: translateY(11vh); }
+  52% { transform: translateY(-5vh); }
+  78% { transform: translateY(10vh); }
+}
+@keyframes globe-drift-rotate {
+  0%, 100% { transform: rotate(-3deg); }
+  24% { transform: rotate(2deg); }
+  50% { transform: rotate(-1.5deg); }
+  76% { transform: rotate(2.5deg); }
+}
+@keyframes globe-drift-scale {
+  0%, 100% { transform: scale(0.82); }
+  25% { transform: scale(1.1); }
+  50% { transform: scale(0.88); }
+  75% { transform: scale(1.06); }
+}
+.globe-motion { will-change: transform; }
+.globe-drift-x { animation: globe-drift-x 32s ease-in-out infinite; }
+.globe-drift-y { animation: globe-drift-y 23s ease-in-out infinite; }
+.globe-drift-rotate { animation: globe-drift-rotate 29s ease-in-out infinite; }
+.globe-drift-scale { animation: globe-drift-scale 27s ease-in-out infinite; }
+.globe-motion-paused .globe-motion,
+.globe-motion-paused .globe-motion * { animation-play-state: paused !important; }
+
 @media (prefers-reduced-motion: reduce) {
   .ping-dot { animation: none; }
+  .globe-drift-x,
+  .globe-drift-y,
+  .globe-drift-rotate,
+  .globe-drift-scale { animation: none; }
 }
