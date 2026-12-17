@@ -1,50 +1,79 @@
-import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import { Float, Reveal } from "./Motion";
-import { Icon } from "./Icon";
+import { Reveal } from "./Motion";
 import { ResumeModal } from "./ResumeModal";
 import type { Portfolio } from "@/types/portfolio";
 
-export function Hero({ person, hero }: { person: Portfolio["person"]; hero: Portfolio["hero"] }) {
-  const img = hero.profileImage?.src ? hero.profileImage : null;
+export function Hero({
+  person,
+  hero,
+}: {
+  person: Portfolio["person"];
+  hero: Portfolio["hero"];
+}) {
   return (
-    <section id={hero.id} aria-labelledby="hero-title" className="relative mt-4 overflow-hidden !p-6 sm:!p-12">
-      <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_1fr]">
-        <div className="order-2 lg:order-1">
-          <Reveal><p className="eyebrow">{hero.greeting}</p></Reveal>
-          <Reveal delay={0.08}><h1 id="hero-title" className="mt-3 text-5xl font-semibold tracking-tight sm:text-7xl">{person.name}</h1></Reveal>
-          <Reveal delay={0.16}>
-            <p className="mt-3 bg-gradient-to-r from-brand to-accent bg-clip-text text-2xl font-semibold text-transparent sm:text-3xl">{person.title}</p>
-          </Reveal>
-          <Reveal delay={0.24}><p className="mt-5 max-w-md text-base leading-relaxed text-muted">{hero.description}</p></Reveal>
-          <Reveal delay={0.32} className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href={hero.primaryCta.href} className="btn-primary">{hero.primaryCta.label} <ArrowUpRight size={16} aria-hidden="true" /></a>
-            {hero.resume.url && (
-              <ResumeModal url={hero.resume.url} label={hero.resume.label} className="btn-secondary" />
-            )}
-          </Reveal>
-        </div>
+    <section
+      id={hero.id}
+      aria-labelledby="hero-title"
+      className="relative mt-4 isolate flex min-h-[520px] items-center overflow-hidden px-5 py-10 sm:min-h-[580px] sm:px-8 sm:py-12 lg:min-h-[660px] lg:px-12 lg:py-14 xl:px-16"
+    >
+      {/* Soft canvas fade keeps the centred text readable over the site-wide globe */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_62%_72%_at_50%_50%,rgba(245,245,250,0.82)_0%,rgba(245,245,250,0.46)_48%,rgba(245,245,250,0)_78%)] dark:bg-[radial-gradient(ellipse_62%_72%_at_50%_50%,rgba(15,15,26,0.86)_0%,rgba(15,15,26,0.5)_48%,rgba(15,15,26,0)_78%)]"
+      />
 
-        <div className="relative order-1 mx-auto w-full max-w-sm lg:order-2 lg:max-w-none">
-          <div className="absolute -right-10 -top-10 h-64 w-64 rounded-full bg-accent/40 blur-3xl" aria-hidden="true" />
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[2.5rem] border border-white/80 bg-gradient-to-br from-white/90 via-[#E9E4FB] to-accent/60 shadow-float dark:border-white/10 dark:from-white/10 dark:via-white/5 dark:shadow-float-dark">
-            {img ? (
-              <Image src={img.src} alt={img.alt} fill priority sizes="(min-width:1024px) 40vw, 90vw" className="object-cover" />
-            ) : (
-              <div className="absolute inset-0 grid place-items-center" aria-hidden="true">
-                <div className="absolute h-56 w-56 rounded-full bg-gradient-to-br from-white to-brand/50 blur-sm" />
-                <span className="relative text-7xl font-bold tracking-tight text-brand/90">{person.monogram}</span>
-              </div>
-            )}
-          </div>
-          {hero.floatingCards.map((c, i) => (
-            <Float key={c.title} delay={i * 1.2} amount={7}
-              className={`glass absolute flex items-center gap-3 rounded-2xl p-3 pr-4 ${i === 0 ? "-left-2 top-8 sm:-left-8" : "-right-2 bottom-10 sm:-right-8"}`}>
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-white text-brand dark:bg-white/10 dark:text-accent"><Icon name={c.icon} size={20} /></span>
-              <span className="text-xs leading-tight"><b className="block text-sm">{c.title}</b><span className="text-muted">{c.text}</span></span>
-            </Float>
-          ))}
-        </div>
+      {/* Full-width, centred text overlay */}
+      <div className="relative z-10 w-full text-center">
+        <Reveal>
+          <p className="flex items-center justify-center gap-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#0f766e] dark:text-[#64E6D6] sm:text-[11px]">
+            <span
+              aria-hidden="true"
+              className="h-px w-7 bg-gradient-to-r from-transparent via-[#0f766e]/60 to-[#0f766e] dark:via-[#64E6D6]/60 dark:to-[#64E6D6]"
+            />
+            {hero.greeting}
+            <span
+              aria-hidden="true"
+              className="h-px w-7 bg-gradient-to-l from-transparent via-[#0f766e]/60 to-[#0f766e] dark:via-[#64E6D6]/60 dark:to-[#64E6D6]"
+            />
+          </p>
+        </Reveal>
+
+        <Reveal delay={0.08}>
+          <h1
+            id="hero-title"
+            className="mt-4 w-full text-3xl font-semibold leading-[1.02] tracking-[-0.035em] text-ink sm:text-4xl md:text-5xl xl:text-[3.35rem]"
+          >
+            {person.name}
+          </h1>
+        </Reveal>
+
+        <Reveal delay={0.16}>
+          <p className="mt-3 w-full bg-gradient-to-r from-[#0f766e] via-[#0d9488] to-[#2dd4bf] bg-clip-text text-lg font-semibold leading-snug tracking-tight text-transparent dark:from-[#64E6D6] dark:via-[#a7f3e8] dark:to-[#2dd4bf] sm:text-xl lg:text-2xl">
+            {person.title}
+          </p>
+        </Reveal>
+
+        <Reveal delay={0.24}>
+          <p className="mt-4 w-full text-sm leading-relaxed text-muted sm:text-[15px]">
+            {hero.description}
+          </p>
+        </Reveal>
+
+        <Reveal delay={0.32} className="mt-6 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+          <a
+            href={hero.primaryCta.href}
+            className="btn-primary min-h-11 w-full px-5 text-[13px] sm:w-auto"
+          >
+            {hero.primaryCta.label} <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
+          {hero.resume.url && (
+            <ResumeModal
+              url={hero.resume.url}
+              label={hero.resume.label}
+              className="btn-secondary min-h-11 w-full px-5 text-[13px] !text-[#0f766e] dark:!text-[#64E6D6] sm:w-auto"
+            />
+          )}
+        </Reveal>
       </div>
     </section>
   );
