@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Download, Menu, X } from "lucide-react";
 import type { Portfolio } from "@/types/portfolio";
+import { GlobeToggle } from "@/components/GlobeToggle";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import logo from "@/app/icon.png";
 
@@ -58,6 +59,7 @@ export function Navbar({ person, navigation }: Props) {
           </nav>
 
           <div className="flex items-center gap-2">
+            <GlobeToggle />
             <ThemeToggle />
             <a href={navigation.cta.href} className="btn-ghost hidden !min-h-11 sm:inline-flex">
               {navigation.cta.label} {isResumeLink ? <Download size={16} aria-hidden="true" /> : <ArrowUpRight size={16} aria-hidden="true" />}

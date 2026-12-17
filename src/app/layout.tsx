@@ -19,14 +19,14 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { themeColor: meta.themeColor, width: "device-width", initialScale: 1 };
 
-const themeScript = `(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;if(d)document.documentElement.classList.add("dark");}catch(e){}})()`;
+const bootScript = `(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;if(d)document.documentElement.classList.add("dark");if(localStorage.getItem("globe-hidden")==="1")document.documentElement.classList.add("globe-hidden");}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={sans.variable} suppressHydrationWarning>
       <head>
-        {/* set dark class before first paint to avoid a flash of the wrong theme */}
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* restore theme and globe visibility before first paint to avoid flashes */}
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
       <body className="font-sans">
         <div className="bg-atmosphere" aria-hidden="true" />

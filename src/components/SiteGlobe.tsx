@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
 import { X } from "lucide-react";
+import { useGlobeHidden } from "./GlobeToggle";
 import { HeroGlobe } from "./HeroGlobe";
 import type { Portfolio } from "@/types/portfolio";
 
@@ -68,6 +69,8 @@ export function SiteGlobe({
   const [playing, setPlaying] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [hintVisible, setHintVisible] = useState(false);
+  const persistedHidden = useGlobeHidden();
+  const visuallyHidden = persistedHidden || hidden;
   const globeRef = useRef<HTMLDivElement>(null);
   const clickTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const hintTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -133,7 +136,7 @@ export function SiteGlobe({
 
   // A single click waits briefly so a double-click can hide the globe instead.
   useEffect(() => {
-    if (playing || hidden) return;
+    if (playing || visuallyHidden) return;
 
     const clearPendingClick = () => {
       if (clickTimer.current !== null) {
@@ -195,13 +198,14 @@ export function SiteGlobe({
     };
   }, [playing, hidden]);
 
-  // The globe comes back as soon as the page is scrolled again.
+  // The globe comes back on scroll only when hidden by double-click, not when
+  // hidden by the navbar toggle (that stays hidden until the toggle is clicked).
   useEffect(() => {
-    if (!hidden) return;
+    if (persistedHidden || !hidden) return;
     const reveal = () => setHidden(false);
     window.addEventListener("scroll", reveal, { passive: true, once: true });
     return () => window.removeEventListener("scroll", reveal);
-  }, [hidden]);
+  }, [persistedHidden, hidden]);
 
   // While playing, lock page scroll and let Escape release the globe.
   useEffect(() => {
@@ -221,14 +225,15 @@ export function SiteGlobe({
   return (
     <>
       <div
+        data-site-globe
         role={playing ? "dialog" : undefined}
-      aria-modal={playing || undefined}
-      aria-label={playing ? "Interactive globe" : undefined}
-      aria-hidden={playing ? undefined : "true"}
-      className={`pointer-events-none fixed inset-0 overflow-hidden ${
-        playing ? "z-[60]" : "-z-[1]"
-      }`}
-    >
+        aria-modal={playing || undefined}
+        aria-label={playing ? "Interactive globe" : undefined}
+        aria-hidden={playing ? undefined : "true"}
+        className={`pointer-events-none fixed inset-0 overflow-hidden ${
+          playing ? "z-[60]" : "-z-[1]"
+        } ${visuallyHidden ? "opacity-0" : ""}`}
+      >
       {playing && (
         <motion.div
           aria-hidden="true"
