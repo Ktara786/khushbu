@@ -14,7 +14,7 @@
   --muted: 160 160 182;    /* #A0A0B6 */
 }
 
-html { scroll-behavior: smooth; scroll-padding-top: 6.5rem; }
+html { scroll-behavior: smooth; scroll-padding-top: 6.5rem; overflow-x: hidden; }
 /* Site-wide globe hidden from the navbar toggle (applied pre-paint via boot script) */
 html.globe-hidden [data-site-globe] { display: none !important; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
