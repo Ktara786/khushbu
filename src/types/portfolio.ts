@@ -2,7 +2,8 @@ export interface Link { label: string; href: string }
 export interface IconCard { icon: string; title: string; text: string }
 export interface SectionIntro { id: string; eyebrow: string; title: string; description?: string }
 
-export interface TechItem { name: string; logo?: string; icon?: string }
+export type SkillProficiency = "Strong" | "Familiar";
+export interface TechItem { name: string; logo?: string; icon?: string; proficiency: SkillProficiency }
 export interface SkillCategory { name: string; items: TechItem[] }
 
 export interface Project {
