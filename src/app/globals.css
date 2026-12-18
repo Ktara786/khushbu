@@ -94,3 +94,168 @@ body { background: rgb(var(--canvas)); color: rgb(var(--ink)); -webkit-font-smoo
   .globe-drift-rotate,
   .globe-drift-scale { animation: none; }
 }
+
+/* ===== Project Details Page: Premium Dark Theme ===== */
+/* Ambient dark navy background with teal/cyan & purple glows */
+.project-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: rgb(10 12 26);
+  background-image:
+    radial-gradient(70rem 45rem at 15% 25%, rgba(34, 211, 238, 0.10), transparent 50%),
+    radial-gradient(55rem 40rem at 85% 75%, rgba(168, 85, 247, 0.08), transparent 50%);
+}
+.dark .project-ambient {
+  background-image:
+    radial-gradient(70rem 45rem at 15% 25%, rgba(34, 211, 238, 0.06), transparent 50%),
+    radial-gradient(55rem 40rem at 85% 75%, rgba(168, 85, 247, 0.05), transparent 50%);
+}
+
+/* Floating glass-inspired surface */
+.glass-surface {
+  position: relative;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(22px);
+  box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.55);
+}
+.dark .glass-surface {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0.005));
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+/* Orbital rings */
+.orbit-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(34, 211, 238, 0.12);
+  pointer-events: none;
+  animation: spin linear infinite;
+}
+.orbit-ring.purple { border-color: rgba(168, 85, 247, 0.10); }
+.orbit-ring.slow { animation-duration: 24s; }
+.orbit-ring.medium { animation-duration: 16s; }
+.orbit-ring.fast { animation-duration: 10s; }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* Floating glowing particles */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(34, 211, 238, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  animation: drift ease-in-out infinite;
+}
+@keyframes drift {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  40% { opacity: 0.85; }
+  100% { transform: translate3d(var(--tx), var(--ty), 0); opacity: 0; }
+}
+
+/* Subtle diamond-inspired visual (lower part, jewellery complement) */
+.diamond {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.10), rgba(168, 85, 247, 0.08));
+  border: 1px solid rgba(34, 211, 238, 0.22);
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  opacity: 0.55;
+  filter: blur(10px);
+  pointer-events: none;
+  animation: diamond-float 10s ease-in-out infinite;
+}
+@keyframes diamond-float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-24px) scale(1.05); }
+}
+
+/* Premium browser-style frame for the project preview */
+.browser-frame {
+  position: relative;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: 0 28px 60px -18px rgba(0, 0, 0, 0.6);
+  background: #071629;
+}
+.browser-chrome {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 1rem;
+  height: 36px;
+  background: #0b1726;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.traffic-light {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+}
+.tl-red { background: #ff5f56; box-shadow: 0 0 10px #ff5f56/40; }
+.tl-yellow { background: #ffbd2e; box-shadow: 0 0 10px #ffbd2e/40; }
+.tl-green { background: #27c93f; box-shadow: 0 0 10px #27c93f/40; }
+.address-bar {
+  flex: 1;
+  height: 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Hover movement for the preview frame */
+.preview-wrap {
+  transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.4s ease;
+}
+.preview-wrap:hover {
+  transform: translateY(-6px) rotateX(2deg) scale(1.01);
+  box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.7), 0 0 40px rgba(34, 211, 238, 0.15);
+}
+
+/* Floating tech panel alongside preview */
+.tech-floating-panel {
+  position: relative;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 25px 55px -15px rgba(0, 0, 0, 0.5);
+}
+.dark .tech-floating-panel {
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+/* Section headings for project details */
+.proj-eyebrow {
+  @apply text-xs font-semibold uppercase tracking-[0.16em] text-brand dark:text-[#64E6D6] mb-2 block;
+}
+.proj-title {
+  @apply text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.05] text-ink dark:text-white;
+}
+.proj-desc {
+  @apply mt-4 text-lg text-muted dark:text-slate-400 leading-relaxed max-w-2xl;
+}
+
+/* Glowing teal marker for feature list */
+.feature-marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #22d3ee;
+  box-shadow: 0 0 14px #22d3ee/60;
+  flex-shrink: 0;
+}
+
+.tech-chip {
+  @apply inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium border transition-colors duration-200;
+}
+
+/* Reveal-friendly container */
+.reveal-group > * { opacity: 0; }
