@@ -45,12 +45,7 @@ export default function Home() {
       {/* Desktop: vertical social sidebar with Let's Connect heading and line to bottom */}
       <div className="hidden lg:flex fixed left-0 top-0 bottom-0 z-10 flex flex-col items-center px-3 mt-20">
         {/* Let's Connect */}
-        <div className="mt-8 flex flex-col items-center">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-600 dark:text-slate-400 mb-2">
-            Let's connect
-          </p>
-          <div className="w-10 h-[1px] bg-[#0f766e]/30 dark:bg-[#64E6D6]/30" />
-        </div>
+        
 
         {/* Social icons */}
         <div className="mt-10 flex flex-col items-center space-y-14">

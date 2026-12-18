@@ -259,3 +259,171 @@ body { background: rgb(var(--canvas)); color: rgb(var(--ink)); -webkit-font-smoo
 
 /* Reveal-friendly container */
 .reveal-group > * { opacity: 0; }
+
+/* ===== Project Details: Reference-Match Design ===== */
+/* Left vertical social bar */
+.project-social-bar {
+  position: fixed;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 10px 6px;
+  background: rgba(15, 20, 35, 0.6);
+  border: 1px solid rgba(34, 211, 238, 0.18);
+  border-radius: 0 14px 14px 0;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.6);
+}
+.project-social-bar a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  color: #cbd5e1;
+  transition: all 0.3s ease;
+  position: relative;
+}
+.project-social-bar a:hover {
+  color: #22d3ee;
+  background: rgba(34, 211, 238, 0.12);
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.35);
+}
+.project-social-bar a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.project-social-bar a:hover::before { opacity: 1; }
+
+/* Project-specific decorative symbol (ring for jewellery) */
+.project-symbol {
+  position: fixed;
+  top: 10%;
+  right: 8%;
+  z-index: 20;
+  width: 260px;
+  height: 260px;
+  pointer-events: none;
+  filter: drop-shadow(0 0 24px rgba(34, 211, 238, 0.45));
+  animation: symbolFloat 9s ease-in-out infinite;
+}
+@keyframes symbolFloat {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-26px) rotate(2deg); }
+}
+
+/* Planet sphere bottom-right decoration */
+.project-planet {
+  position: fixed;
+  bottom: -14%;
+  right: -10%;
+  z-index: 15;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(99, 102, 241, 0.35), rgba(30, 41, 59, 0) 55%);
+  border: 1px solid rgba(99, 102, 241, 0.18);
+  pointer-events: none;
+  animation: planetFloat 11s ease-in-out infinite;
+}
+@keyframes planetFloat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-20px) scale(1.03); }
+}
+
+/* View Live Project CTA (cyan outline) */
+.btn-view-live {
+  @apply inline-flex items-center gap-2 rounded-full border border-cyan-400/40 bg-transparent px-6 py-3 text-sm font-semibold text-cyan-300 shadow-[0_0_20px_rgba(34,211,238,0.30)] transition-all duration-300;
+}
+.btn-view-live:hover {
+  background: rgba(34, 211, 238, 0.10);
+  border-color: #22d3ee;
+  color: #fff;
+  box-shadow: 0 0 28px rgba(34, 211, 238, 0.45);
+}
+
+/* Glass detail panel */
+.detail-panel {
+  @apply rounded-3xl p-8 sm:p-12;
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(26px);
+  box-shadow: 0 30px 70px -22px rgba(0,0,0,0.6);
+}
+
+/* Tech chip (compact, accent) */
+.detail-chip {
+  @apply inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium border transition-all duration-200;
+}
+
+/* Feature list marker */
+.feature-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #22d3ee;
+  box-shadow: 0 0 12px #22d3ee/70;
+  flex-shrink: 0;
+}
+
+/* Section heading */
+.proj-section-head {
+  @apply flex items-center gap-2.5 mb-6;
+}
+.proj-section-head h2 {
+  @apply text-2xl font-bold text-white tracking-tight;
+}
+.proj-section-icon {
+  width: 34px; height: 34px;
+  border-radius: 10px;
+  display: grid; place-items: center;
+  background: rgba(34, 211, 238, 0.12);
+  border: 1px solid rgba(34, 211, 238, 0.30);
+  color: #22d3ee;
+}
+
+/* Preview frames */
+.preview-grid {
+  display: grid;
+  gap: 20px;
+}
+@media (min-width: 1024px) {
+  .preview-grid { grid-template-columns: 1.15fr 0.7fr; }
+}
+.preview-frame {
+  position: relative;
+  border-radius: 2rem;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.10);
+  box-shadow: 0 35px 80px -22px rgba(0,0,0,0.7);
+  background: #07101e;
+}
+.preview-chrome {
+  display: flex; align-items: center; gap: 8px;
+  padding: 0 1rem; height: 40px;
+  background: #0b1726;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.preview-light { width: 9px; height: 9px; border-radius: 50%; }
+.preview-light.red { background: #ff5f56; }
+.preview-light.yellow { background: #ffbd2e; }
+.preview-light.green { background: #27c93f; }
+.preview-address { flex: 1; height: 10px; border-radius: 6px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); }
+
+/* Hover lift for preview */
+.preview-lift {
+  transition: transform 0.5s cubic-bezier(0.23,1,0.32,1), box-shadow 0.4s ease;
+}
+.preview-lift:hover {
+  transform: translateY(-8px) rotateX(3deg);
+  box-shadow: 0 50px 100px -25px rgba(0,0,0,0.75), 0 0 50px rgba(34,211,238,0.18);
+}

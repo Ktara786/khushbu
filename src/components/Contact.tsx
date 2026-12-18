@@ -14,9 +14,9 @@ export function Contact({ data, social }: { data: Portfolio["contact"]; social: 
         <div className="absolute bottom-0 right-[6%] h-72 w-72 rounded-full bg-[radial-gradient(closest-side,rgba(56,189,248,0.06),transparent)] dark:bg-[radial-gradient(closest-side,rgba(56,189,248,0.09),transparent)]" />
       </div>
 
-      <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
-        {/* Right: centered minimal content */}
-        <div className="lg:max-w-2xl lg:mx-auto">
+      <div className="grid items-center justify-center gap-12 lg:grid-cols-2 lg:gap-16">
+        {/* Centered minimal content */}
+        <div className="lg:col-span-2 lg:max-w-2xl lg:mx-auto">
           <Reveal>
             <header className="text-center">
               <div className="flex items-center justify-center gap-4">
@@ -36,7 +36,7 @@ export function Contact({ data, social }: { data: Portfolio["contact"]; social: 
               )}
             </header>
 
-            <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:gap-3">
+            <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row sm:justify-center sm:gap-3">
               <a
                 href={emailHref}
                 className="inline-flex items-center gap-2 rounded-full border border-[#0f766e]/40 bg-transparent px-6 py-2.5 text-sm font-medium text-[#0f766e] transition-colors hover:bg-[#0f766e] hover:text-white dark:border-[#64E6D6]/40 dark:text-[#64E6D6] dark:hover:bg-[#64E6D6] dark:hover:text-[#04141a]"
