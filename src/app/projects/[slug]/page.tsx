@@ -24,7 +24,6 @@ export default async function ProjectPage({ params }: Props) {
       <ProjectDetails
         project={p}
         labels={d.projects.labels}
-        backLabel={d.projects.backLabel}
         person={d.person}
         navigation={d.navigation}
       />

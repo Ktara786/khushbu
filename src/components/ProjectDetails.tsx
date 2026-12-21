@@ -2,283 +2,230 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, Github, Linkedin, Twitter, Mail, Monitor, Type, Code, CheckCircle } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  Github,
+  Linkedin,
+  Twitter,
+  Mail,
+  Layers,
+  User,
+  CheckCircle2,
+  CircleDot,
+} from "lucide-react";
 import { Reveal } from "@/components/Motion";
 import { Navbar } from "@/components/Navbar";
+import { SocialLinks } from "@/components/SocialLinks";
+import { Footer } from "@/components/Footer";
 import { portfolio as d } from "@/data";
 import type { Portfolio } from "@/types/portfolio";
-import { Footer } from "@/components/Footer";
 
 type Props = {
   project: Portfolio["projects"]["items"][number];
   labels: Portfolio["projects"]["labels"];
-  backLabel: string;
   person: Portfolio["person"];
   navigation: Portfolio["navigation"];
 };
 
-/** Accent color per technology for the compact chips. */
+/** Accent color per technology for compact chips. */
 function techColor(name: string): string {
   const n = name.toLowerCase();
-  if (n.includes("next")) return "border-cyan-400/35 text-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.40)]";
-  if (n.includes("react")) return "border-blue-400/35 text-blue-400 shadow-[0_0_10px_rgba(59,130,246,0.40)]";
-  if (n.includes("typescript")) return "border-blue-300/35 text-blue-300 shadow-[0_0_10px_rgba(59,130,246,0.35)]";
-  if (n.includes("medusa")) return "border-violet-400/35 text-violet-400 shadow-[0_0_10px_rgba(168,85,247,0.40)]";
-  if (n.includes("tailwind")) return "border-cyan-300/35 text-cyan-300";
-  if (n.includes("rest") || n.includes("api")) return "border-slate-400/35 text-slate-400";
-  if (n.includes("graphql")) return "border-pink-400/35 text-pink-400";
-  if (n.includes("supabase")) return "border-green-400/35 text-green-400";
-  if (n.includes("postgres") || n.includes("postgresql")) return "border-emerald-400/35 text-emerald-400";
-  if (n.includes("shopify")) return "border-green-500/35 text-green-400";
-  if (n.includes("hydrogen")) return "border-emerald-400/35 text-emerald-400";
-  return "border-slate-500/35 text-slate-400";
+  if (n.includes("next")) return "text-cyan-600 dark:text-cyan-300 bg-cyan-400/10";
+  if (n.includes("react")) return "text-blue-600 dark:text-blue-300 bg-blue-400/10";
+  if (n.includes("typescript")) return "text-blue-500 dark:text-blue-200 bg-blue-300/10";
+  if (n.includes("medusa")) return "text-violet-600 dark:text-violet-300 bg-violet-400/10";
+  if (n.includes("tailwind")) return "text-cyan-500 dark:text-cyan-200 bg-cyan-300/10";
+  if (n.includes("rest") || n.includes("api")) return "text-slate-600 dark:text-slate-300 bg-slate-400/10";
+  if (n.includes("graphql")) return "text-pink-600 dark:text-pink-300 bg-pink-400/10";
+  if (n.includes("supabase")) return "text-green-600 dark:text-green-300 bg-green-400/10";
+  if (n.includes("postgres") || n.includes("postgresql")) return "text-emerald-600 dark:text-emerald-300 bg-emerald-400/10";
+  if (n.includes("shopify")) return "text-green-600 dark:text-green-300 bg-green-500/10";
+  if (n.includes("hydrogen")) return "text-emerald-600 dark:text-emerald-300 bg-emerald-400/10";
+  return "text-slate-600 dark:text-slate-400 bg-slate-500/10";
 }
 
-/** Project-specific decorative symbol — ring for the jewellery project. */
-function ProjectSymbol() {
+export default function ProjectDetails({
+  project,
+  labels,
+  person,
+  navigation,
+}: Props) {
   return (
-    <div className="project-symbol" aria-hidden="true">
-      <svg width="260" height="260" viewBox="0 0 260 260" fill="none">
-        <defs>
-          <radialGradient id="ringGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.55" />
-            <stop offset="60%" stopColor="#22d3ee" stopOpacity="0.12" />
-            <stop offset="100%" stopColor="#22d3ee" stopOpacity="0" />
-          </radialGradient>
-          <filter id="ringBlur" x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="14" result="blur" />
-            <feComposite in="SourceGraphic" in2="blur" operator="over" />
-          </filter>
-        </defs>
-        {/* Ring band */}
-        <circle cx="130" cy="130" r="86" fill="none" stroke="url(#ringGlow)" strokeWidth="22" strokeLinecap="round" filter="url(#ringBlur)" />
-        <circle cx="130" cy="130" r="86" fill="none" stroke="#1e293b" strokeWidth="4" />
-        <circle cx="130" cy="130" r="78" fill="none" stroke="rgba(34,211,238,0.25)" strokeWidth="1" />
-        {/* Diamond (gem) */}
-        <path d="M130 72 L158 100 L130 124 L102 100 Z" fill="#22d3ee" filter="url(#ringBlur)" />
-        <path d="M130 72 L158 100 L130 124 L102 100 Z" fill="none" stroke="rgba(255,255,255,0.55)" strokeWidth="1.5" />
-        {/* Diamond highlight */}
-        <path d="M124 86 L130 94 L136 86 L130 78 Z" fill="#fff" fillOpacity="0.7" />
-        {/* Orbit around symbol */}
-        <circle cx="130" cy="130" r="132" fill="none" stroke="rgba(34,211,238,0.10)" strokeWidth="1" />
-        <circle cx="130" cy="130" r="132" fill="none" stroke="rgba(34,211,238,0.10)" strokeWidth="1" style={{ animation: "spin 20s linear infinite" }} />
-      </svg>
-    </div>
-  );
-}
-
-export default function ProjectDetails({ project, labels, backLabel, person, navigation }: Props) {
-  return (
-    <div className="relative z-0 min-h-[100vh]">
-      {/* Navbar (full width, sticky) */}
-      <Navbar person={person} navigation={navigation} />
-
-      {/* Left vertical social bar */}
-      <aside className="project-social-bar" aria-label="Social">
-        <a href="https://github.com/Ktara786" target="_blank" rel="noopener noreferrer" title="GitHub">
-          <Github size={18} aria-hidden="true" />
-        </a>
-        <a href="https://www.linkedin.com/in/khushbutara-shaikh-51645627a" target="_blank" rel="noopener noreferrer" title="LinkedIn">
-          <Linkedin size={18} aria-hidden="true" />
-        </a>
-        <a href="#" title="X">
-          <Twitter size={18} aria-hidden="true" />
-        </a>
-        <a href="mailto:khushbutarashekh3@gmail.com" title="Email">
-          <Mail size={18} aria-hidden="true" />
-        </a>
-      </aside>
-
-      {/* Ambient background decorations */}
-      <div className="project-ambient" aria-hidden="true" />
-      <div className="pointer-events-none" aria-hidden="true">
-        <div className="orbit-ring slow w-96 h-96 top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-40" />
-        <div className="orbit-ring medium purple w-80 h-80 top-1/6 left-1/10 -translate-x-1/2 opacity-50" style={{ animationDelay: "-6s" }} />
-        <div className="orbit-ring fast w-64 h-64 top-1/2 right-1/5 -translate-x-1/2 opacity-35" style={{ animationDelay: "-3s" }} />
-
-        <div className="particle w-2 h-2 top-20 left-20" style={{ animationDelay: "0s", animationDuration: "7s" }} />
-        <div className="particle w-1.5 h-1.5 top-1/3 left-4/5" style={{ animationDelay: "2s", animationDuration: "9s" }} />
-        <div className="particle w-2 h-2 top-3/4 left-1/3" style={{ animationDelay: "4s", animationDuration: "8s" }} />
-        <div className="particle w-1 h-1 top-1/5 left-1/2" style={{ animationDelay: "1s", animationDuration: "6s" }} />
-        <div className="particle w-2.5 h-2.5 top-4/5 left-3/4" style={{ animationDelay: "3s", animationDuration: "10s" }} />
-
-        {/* Project-specific symbol — jewellery ring (placeholders for other projects) */}
-        <ProjectSymbol />
-
-        {/* Planet sphere bottom-right */}
-        <div className="project-planet" />
-
-        <div className="diamond bottom-1/4 left-1/4" />
-        <div className="diamond bottom-1/3 right-1/6" style={{ width: "90px", height: "90px", opacity: 0.35, animationDelay: "-2s" }} />
+    <div className="relative min-h-screen bg-slate-50 text-slate-900 dark:bg-[#050810] dark:text-slate-100">
+      {/* Ambient gradient */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10">
+        <div className="absolute -top-40 left-1/2 h-[600px] w-[600px] -translate-x-1/2 rounded-full bg-cyan-500/10 blur-[140px]" />
+        <div className="absolute bottom-0 right-0 h-[500px] w-[500px] rounded-full bg-violet-500/10 blur-[140px]" />
       </div>
 
-      <main id="main" className="relative z-10 mx-auto w-[calc(100%-1.5rem)] max-w-6xl pt-24 pb-32 space-y-16">
+      <Navbar person={person} navigation={navigation} />
 
-        {/* ===== Project Header ===== */}
-        <header className="space-y-5">
-          <Reveal className="flex items-center gap-2">
-            <Link
-              href="/#projects"
-              className="glass-surface px-4 py-2 rounded-full text-sm font-medium text-ink dark:text-slate-200 hover:bg-white/10 dark:hover:bg-white/5 transition-colors inline-flex items-center"
-              aria-label="Back to all projects"
-            >
-              <ArrowLeft size={16} aria-hidden="true" />
-              <span className="ml-1">{backLabel ?? "Back to all projects"}</span>
-            </Link>
+      {/* Vertical social links */}
+      <div className="hidden lg:flex fixed left-0 top-0 bottom-0 z-20 flex flex-col items-center px-3">
+        <SocialLinks variant="desktop" />
+      </div>
+
+      <main className="relative z-10 mx-auto max-w-5xl px-6 pt-28 pb-24">
+        {/* ===== Header ===== */}
+        <header className="mb-16 space-y-6">
+          <Reveal delay={0.08} className="space-y-4">
+            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-start space-y-0 lg:space-y-0 lg:space-x-4 mb-2 lg:mb-0">
+              <Link
+                href="/#projects"
+                className="text-slate-600 transition-all hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
+              >
+                <ArrowLeft size={24} aria-hidden="true" />
+              </Link>
+              <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-cyan-600 dark:text-cyan-400">
+                <span className="h-1.5 w-1.5 rounded-full bg-cyan-500 shadow-[0_0_8px_rgba(34,211,238,0.8)]" />
+                Featured Project
+              </span>
+            </div>
+            <h1 className="text-4xl font-bold tracking-tight text-ink dark:text-white sm:text-5xl lg:text-6xl">
+              {project.title}
+            </h1>
+            <p className="max-w-2xl text-lg leading-relaxed text-muted dark:text-slate-400">
+              {project.summary}
+            </p>
           </Reveal>
 
-          <Reveal delay={0.08} className="flex flex-col gap-2">
-            <span className="proj-eyebrow">Featured Project</span>
-            <h1 className="proj-title">{project.title}</h1>
-            <p className="proj-desc">{project.summary}</p>
-          </Reveal>
-
-          <Reveal delay={0.16} className="flex items-center gap-3">
-            {project.liveUrl && (
+          {project.liveUrl && (
+            <Reveal delay={0.16}>
               <a
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-view-live"
+                className="group inline-flex items-center gap-2 rounded-full bg-cyan-400 px-6 py-3 text-sm font-semibold text-slate-950 shadow-[0_4px_20px_rgba(34,211,238,0.25)] transition-all hover:bg-cyan-300 hover:shadow-[0_6px_30px_rgba(34,211,238,0.4)]"
               >
-                View Live Project <span className="block text-[11px] font-normal opacity-70 ml-1 mt-0.5">→</span>
+                View Live Project
+                <ArrowUpRight
+                  size={16}
+                  className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
               </a>
-            )}
-          </Reveal>
+            </Reveal>
+          )}
         </header>
 
-        {/* ===== Project Preview (image layout: laptop + phone + tech stack) ===== */}
-        <section>
-          <Reveal delay={0.2} className="preview-grid">
-            {/* Left: laptop + mobile preview stacked */}
-            <div className="flex flex-col gap-20">
-              <div className="preview-lift group relative">
-                <div className="preview-frame">
-                  <div className="preview-chrome">
-                    <span className="preview-light red" aria-hidden="true" />
-                    <span className="preview-light yellow" aria-hidden="true" />
-                    <span className="preview-light green" aria-hidden="true" />
-                    <div className="preview-address" aria-hidden="true" />
-                  </div>
-                  <div className="relative aspect-video overflow-hidden bg-[#050a14]">
-                    {/*
-                      PLACEHOLDER — replace src with your actual image path,
-                      e.g. `/image/${project.slug}-preview.png`
-                    */}
-                    <Image
-                      src={project.image || "/image/placeholder-project.png"}
-                      alt={project.imageAlt}
-                      fill
-                      sizes="(min-width:1024px) 640px, 92vw"
-                      className="object-contain"
-                      unoptimized={project.image?.endsWith(".svg")}
-                      priority
-                    />
-                    <div className="absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/5 pointer-events-none" />
-                  </div>
-                </div>
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-x-0 -inset-y-8 -z-10 rounded-[40px] bg-cyan-500/10 blur-[90px] opacity-60 group-hover:opacity-90 transition-opacity duration-500"
-                />
-              </div>
+        {/* ===== Preview Image ===== */}
+        <Reveal delay={0.2} className="mb-20">
+          <div className="group relative overflow-hidden rounded-2xl bg-white p-2 shadow-lg shadow-slate-900/5 dark:bg-white/[0.03] dark:shadow-black/30">
+            <div className="relative aspect-video overflow-hidden rounded-xl bg-[#050a14]">
+              <Image
+                src={project.image || "/image/placeholder-project.png"}
+                alt={project.imageAlt}
+                fill
+                sizes="(min-width: 1024px) 960px, 92vw"
+                className="object-contain transition-transform duration-700 group-hover:scale-[1.02]"
+                unoptimized={project.image?.endsWith(".svg")}
+                priority
+              />
             </div>
+          </div>
+        </Reveal>
 
-            {/* Right: floating tech stack panel */}
-            <aside className="tech-floating-panel flex flex-col gap-4 self-start lg:self-start">
-              <div className="flex items-center gap-2">
-                <Monitor size={18} className="text-cyan-400" aria-hidden="true" />
-                <h3 className="text-sm font-semibold text-ink dark:text-slate-100">Technology Stack</h3>
+        {/* ===== Overview + Role ===== */}
+        <section className="mb-20 grid gap-6 lg:grid-cols-5">
+          <Reveal className="lg:col-span-3">
+            <div className="h-full rounded-2xl bg-white p-7 shadow-lg shadow-slate-900/5 dark:bg-white/[0.03] dark:shadow-black/30">
+              <div className="mb-5 flex items-center gap-3">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-cyan-400/10 text-cyan-600 dark:text-cyan-400">
+                  <Layers size={18} aria-hidden="true" />
+                </div>
+                <h2 className="text-xl font-bold text-ink dark:text-white">
+                  {labels.overview}
+                </h2>
               </div>
-              <p className="text-xs text-slate-400 dark:text-slate-500 leading-relaxed">
-                Composable headless stack built for flexible product experiences and performant storefronts.
+              <p className="text-base leading-relaxed text-muted dark:text-slate-300">
+                {project.detail.overview}
               </p>
-              <ul className="mt-2 flex flex-wrap gap-2">
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.08} className="lg:col-span-2">
+            <div className="h-full rounded-2xl bg-white p-7 shadow-lg shadow-slate-900/5 dark:bg-white/[0.03] dark:shadow-black/30">
+              <div className="mb-5 flex items-center gap-3">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-violet-400/10 text-violet-600 dark:text-violet-400">
+                  <User size={18} aria-hidden="true" />
+                </div>
+                <h2 className="text-xl font-bold text-ink dark:text-white">
+                  {labels.role}
+                </h2>
+              </div>
+              <p className="text-sm leading-relaxed text-muted dark:text-slate-300">
+                {project.detail.role}
+              </p>
+
+              {project.detail.status && (
+                <div className="mt-6 flex items-center gap-2 border-t border-slate-200/70 pt-5 dark:border-white/5">
+                  <CircleDot size={14} className="text-green-500 dark:text-green-400" aria-hidden="true" />
+                  <span className="text-xs font-medium uppercase tracking-wider text-muted dark:text-slate-400">
+                    {labels.status}:
+                  </span>
+                  <span className="text-sm text-green-600 dark:text-green-300">
+                    {project.detail.status}
+                  </span>
+                </div>
+              )}
+            </div>
+          </Reveal>
+        </section>
+
+        {/* ===== Tech Stack ===== */}
+        <section className="mb-20">
+          <Reveal>
+            <div className="rounded-2xl bg-white p-7 shadow-lg shadow-slate-900/5 dark:bg-white/[0.03] dark:shadow-black/30">
+              <div className="mb-5 flex items-center gap-3">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-400/10 text-blue-600 dark:text-blue-400">
+                  <Layers size={18} aria-hidden="true" />
+                </div>
+                <h2 className="text-xl font-bold text-ink dark:text-white">
+                  {labels.stack}
+                </h2>
+              </div>
+              <ul className="flex flex-wrap gap-2">
                 {project.detail.stack.map((s) => (
-                  <li key={s} className={`detail-chip ${techColor(s)}`} aria-label={s}>
+                  <li
+                    key={s}
+                    className={`rounded-full px-3.5 py-1.5 text-xs font-medium ${techColor(s)}`}
+                  >
                     {s}
                   </li>
                 ))}
               </ul>
-            </aside>
+            </div>
           </Reveal>
         </section>
 
-        {/* ===== Overview & My Role (two-column) ===== */}
+        {/* ===== Highlights ===== */}
         <section>
-          <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
-            {/* Left: Overview */}
-            <div className="detail-panel space-y-6">
-              <Reveal className="proj-section-head">
-                <Type size={20} className="text-cyan-400" aria-hidden="true" />
-                <h2 className="text-2xl font-bold text-white">{labels.overview}</h2>
-              </Reveal>
-              <p className="text-lg text-slate-300 leading-relaxed">
-                {project.detail.overview}
-              </p>
-            </div>
-
-            {/* Right: My Role + Status + Tech */}
-            <div className="detail-panel space-y-7">
-              <div className="space-y-3">
-                <Reveal delay={0.08} className="proj-section-head">
-                  <Code size={20} className="text-violet-400" aria-hidden="true" />
-                  <h3 className="text-lg font-bold text-white">{labels.role}</h3>
-                </Reveal>
-                <p className="text-sm text-slate-300 leading-relaxed">
-                  {project.detail.role}
-                </p>
+          <Reveal className="mb-6">
+            <div className="flex items-center gap-3">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-400/10 text-emerald-600 dark:text-emerald-400">
+                <CheckCircle2 size={18} aria-hidden="true" />
               </div>
-
-              {project.detail.status && (
-                <div className="space-y-2">
-                  <Reveal delay={0.12} className="flex items-center gap-2">
-                    <div className="w-2 h-2 rounded-full bg-green-400 shadow-[0_0_10px_rgba(74,222,128,0.7)]" aria-hidden="true" />
-                    <h3 className="text-sm font-semibold text-white">{labels.status}</h3>
-                  </Reveal>
-                  <p className="text-sm text-slate-300">{project.detail.status}</p>
-                </div>
-              )}
-
-              <div className="space-y-3">
-                <Reveal delay={0.16} className="proj-section-head">
-                  <Code size={20} className="text-slate-400" aria-hidden="true" />
-                  <h3 className="text-lg font-bold text-white">{labels.stack}</h3>
-                </Reveal>
-                <ul className="flex flex-wrap gap-2">
-                  {project.tags.map((s) => (
-                    <li key={s} className={`detail-chip ${techColor(s)}`}>
-                      {s}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <h2 className="text-xl font-bold text-ink dark:text-white">
+                {labels.highlights}
+              </h2>
             </div>
-          </div>
-        </section>
-
-        {/* ===== What's Included ===== */}
-        <section>
-          <Reveal className="proj-section-head">
-            <CheckCircle size={22} className="text-cyan-400" aria-hidden="true" />
-            <h2 className="text-2xl font-bold text-white">{labels.highlights}</h2>
           </Reveal>
-          <ul className="space-y-5 divide-y divide-white/5 dark:divide-white/5">
+
+          <div className="grid gap-3 sm:grid-cols-2">
             {project.detail.highlights.map((h, i) => (
-              <li key={i} className="group relative pl-2">
-                <Reveal delay={i * 0.05} className="flex gap-4 py-4 items-start">
-                  <div className="flex-shrink-0 mt-2">
-                    <div className="feature-dot" />
-                    <div
-                      className="absolute -inset-1.5 bg-cyan-500/25 blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-full"
-                      aria-hidden="true"
-                    />
-                  </div>
-                  <p className="text-sm text-slate-300 leading-relaxed">{h}</p>
-                </Reveal>
-              </li>
+              <Reveal key={i} delay={i * 0.05}>
+                <div className="group flex gap-3.5 rounded-xl bg-white p-5 shadow-sm shadow-slate-900/5 transition-all hover:-translate-y-0.5 hover:shadow-md hover:shadow-slate-900/10 dark:bg-white/[0.03] dark:shadow-black/20 dark:hover:bg-white/[0.05] dark:hover:shadow-black/40">
+                  <span className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-cyan-400/10 text-cyan-600 dark:text-cyan-400">
+                    <CheckCircle2 size={13} aria-hidden="true" />
+                  </span>
+                  <p className="text-sm leading-relaxed text-muted dark:text-slate-300">
+                    {h}
+                  </p>
+                </div>
+              </Reveal>
             ))}
-          </ul>
+          </div>
         </section>
       </main>
 
