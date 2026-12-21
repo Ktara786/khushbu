@@ -45,7 +45,7 @@
   "hero": {
     "id": "home",
     "greeting": "Hello, I'm",
-    "description": "I build modern, responsive and scalable web applications by combining thoughtful frontend experiences with reliable backend functionality.",
+    "description": "I build fast, responsive web apps with React and Next.js, with hands-on full stack experience taking features from database to UI.",
     "primaryCta": { "label": "View My Work", "href": "#projects" },
     "resume": { "label": "View Resume", "url": "/resume-22-new.pdf" },
     "profileImage": { "src": "", "alt": "Portrait of Khushbutara" },

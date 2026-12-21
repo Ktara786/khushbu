@@ -66,11 +66,11 @@ export function ProjectCard({
             Featured Project
           </span>
 
-          {/* Title – stretched link covers the whole card for keyboard/click */}
-          <h2 className="text-ink dark:text-white text-2xl sm:text-3xl lg:text-3xl font-bold tracking-tight leading-[1.05]">
+          {/* Title – clickable link to the project page */}
+          <h2 className="text-ink dark:text-white text-2xl sm:text-3xl lg:text-3xl font-bold tracking-tight leading-[1.05] rounded">
             <Link
               href={`/projects/${project.slug}`}
-              className="inline-block after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand dark:focus-visible:ring-[#64E6D6] focus-visible:ring-offset-2 focus-visible:ring-offset-canvas dark:focus-visible:ring-offset-[#0b141f] rounded"
+              className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand dark:focus-visible:ring-[#64E6D6] focus-visible:ring-offset-2 focus-visible:ring-offset-canvas dark:focus-visible:ring-offset-[#0b141f]"
             >
               {project.title}
             </Link>
@@ -107,11 +107,19 @@ export function ProjectCard({
 
           {/* Action links */}
           <div className="flex flex-wrap items-center gap-5 lg:gap-4">
+            <Link
+              href={`/projects/${project.slug}`}
+              className={actionLink}
+            >
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              <span className="hidden lg:inline">View</span>
+            </Link>
             {project.liveUrl && (
               <a
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
                 className={actionLink}
                 aria-label={labels.liveLabel}
               >
@@ -127,6 +135,7 @@ export function ProjectCard({
                 href={project.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
                 className={actionLink}
                 aria-label={labels.sourceLabel}
               >
@@ -138,20 +147,20 @@ export function ProjectCard({
         </div>
       </div>
 
-      {/* Image — appears between title and summary on mobile/tablet */}
-      <div
-        className={`relative col-start-1 row-start-2 self-start w-full cursor-pointer lg:cursor-default ${imagePlacement}`}
-        onPointerEnter={(e) => {
-          if (e.pointerType === "mouse") setHovered(true);
-        }}
-        onPointerLeave={(e) => {
-          if (e.pointerType === "mouse") {
-            setHovered(false);
-            setTapped(false);
-          }
-        }}
-        onClick={() => setTapped((v) => !v)}
-      >
+      {/* Image — clickable link to the project page */}
+      <Link href={`/projects/${project.slug}`} className="block">
+        <div
+          className={`relative col-start-1 row-start-2 self-start w-full cursor-pointer lg:cursor-default ${imagePlacement}`}
+          onPointerEnter={(e) => {
+            if (e.pointerType === "mouse") setHovered(true);
+          }}
+          onPointerLeave={(e) => {
+            if (e.pointerType === "mouse") {
+              setHovered(false);
+              setTapped(false);
+            }
+          }}
+        >
         {/* Browser-style frame — rises above the summary box when active */}
         <div
           className={`relative rounded-2xl overflow-hidden border border-black/10 bg-white/80 transition-[transform,box-shadow] duration-300 ease-out dark:border-white/10 dark:bg-[#0b141f] ${
@@ -192,6 +201,7 @@ export function ProjectCard({
           className="absolute inset-x-0 -inset-y-4 -z-10 rounded-[28px] bg-[#64E6D6]/10 blur-2xl opacity-60"
         />
       </div>
+      </Link>
     </section>
   );
 }

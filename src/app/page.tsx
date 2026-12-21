@@ -17,7 +17,7 @@ export default function Home() {
     <>
       <SiteGlobe projects={d.projects.items} skills={d.skills.categories} />
       <Navbar person={d.person} navigation={d.navigation} />
-      <main id="main" className="mx-auto w-[calc(100%-1.5rem)] max-w-7xl space-y-24 pb-12">
+      <main id="main" className="mx-auto w-[calc(100%-1.5rem)] max-w-7xl space-y-24 pb-12 pt-16">
         <Hero person={d.person} hero={d.hero} />
         <About data={d.about} />
         <Skills data={d.skills} />
@@ -42,13 +42,13 @@ export default function Home() {
           ))}
         </div>
       </main>
-      {/* Desktop: vertical social sidebar with Let's Connect heading and line to bottom */}
-      <div className="hidden lg:flex fixed left-0 top-0 bottom-0 z-10 flex flex-col items-center px-3 mt-20">
-        {/* Let's Connect */}
-        
+      {/* Desktop: vertical social sidebar — pushed to the bottom with empty space above */}
+      <div className="hidden lg:flex fixed left-0 top-0 bottom-0 z-10 flex flex-col items-center px-3">
+        {/* Extra empty space before the social links pushes them to the bottom */}
+        <div className="flex-1" />
 
         {/* Social icons */}
-        <div className="mt-10 flex flex-col items-center space-y-14">
+        <div className="flex flex-col items-center space-y-8">
           {d.social.map((s, i) => (
             <div key={s.label} className="relative">
               <div className="" /> 
@@ -64,8 +64,8 @@ export default function Home() {
           ))}
         </div>
 
-        {/* Line below last icon (GitHub) down to bottom of screen */}
-        <div className="w-[1px] flex-1 bg-[#0f766e]/20 dark:bg-[#64E6D6]/20 mx-auto" />
+        {/* Line below last icon (shorter) */}
+        <div className="w-[1px] h-20 bg-[#0f766e]/20 dark:bg-[#64E6D6]/20 mx-auto mb-4" />
       </div>
       <Footer text={d.footer.text} />
     </>

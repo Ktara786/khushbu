@@ -48,7 +48,7 @@ export function Hero({
         </Reveal>
 
         <Reveal delay={0.16}>
-          <p className="mt-3 w-full bg-gradient-to-r from-[#0f766e] via-[#0d9488] to-[#2dd4bf] bg-clip-text text-lg font-semibold leading-snug tracking-tight text-transparent dark:from-[#64E6D6] dark:via-[#a7f3e8] dark:to-[#2dd4bf] sm:text-xl lg:text-2xl">
+          <p className="mt-3 w-full bg-gradient-to-r from-[#0f766e] via-[#0d9488] to-[#2dd4bf] bg-clip-text text-xl font-semibold leading-snug tracking-tight text-transparent dark:from-[#64E6D6] dark:via-[#a7f3e8] dark:to-[#2dd4bf] sm:text-2xl lg:text-4xl">
             {person.title}
           </p>
         </Reveal>

@@ -31,8 +31,9 @@ export function Navbar({ person, navigation }: Props) {
   }, []);
 
   return (
+    <div className="fixed top-0 left-0 right-0 z-50">
     <motion.header initial={{ y: -24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className="sticky top-0 z-50 w-full">
+      className="w-full">
       <div className="border-b border-white/70 bg-white/60 shadow-glass backdrop-blur-xl transition-colors duration-300 dark:border-white/10 dark:bg-canvas/80 dark:shadow-glass-dark">
         <div className="mx-auto flex items-center justify-between gap-2 px-4 py-2 sm:px-6">
           <a href="#home" className="flex items-center gap-3 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand" aria-label={`${person.name}, back to top`}>
@@ -93,5 +94,6 @@ export function Navbar({ person, navigation }: Props) {
         )}
       </AnimatePresence>
     </motion.header>
+    </div>
   );
 }
