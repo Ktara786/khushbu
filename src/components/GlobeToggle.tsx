@@ -17,17 +17,18 @@ function subscribe(callback: () => void) {
 
 function getSnapshot() {
   try {
-    return window.localStorage.getItem(STORAGE_KEY) === "1";
+    // Hidden by default; only an explicit "0" turns the globe on.
+    return window.localStorage.getItem(STORAGE_KEY) !== "0";
   } catch {
-    return false;
+    return true;
   }
 }
 
 function getServerSnapshot() {
-  return false;
+  return true;
 }
 
-/** Persisted "hide globe" preference, shared between the navbar toggle and SiteGlobe. */
+/** Persisted globe visibility preference (hidden by default), shared between the navbar toggle and SiteGlobe. */
 export function useGlobeHidden() {
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }
@@ -42,14 +43,13 @@ export function setGlobeHidden(hidden: boolean) {
 
 export function GlobeToggle() {
   const hidden = useGlobeHidden();
-  const label = hidden ? "Show globe" : "Hide globe";
 
   return (
     <button
       type="button"
       onClick={() => setGlobeHidden(!hidden)}
-      aria-label={label}
-      className="btn-ghost group relative !min-h-11 !w-11 !px-0"
+      aria-label="Toggle globe"
+      className="btn-ghost !min-h-11 !w-11 !px-0 hover:text-[#0f766e] dark:hover:text-[#64E6D6]"
     >
       <span className="relative grid place-items-center">
         <Globe size={20} aria-hidden="true" className={hidden ? "opacity-45" : undefined} />
@@ -59,12 +59,6 @@ export function GlobeToggle() {
             className="absolute h-[2px] w-[22px] rotate-45 rounded-full bg-current ring-[3px] ring-white/80 dark:ring-canvas"
           />
         )}
-      </span>
-      <span
-        role="tooltip"
-        className="pointer-events-none absolute left-1/2 top-full z-50 mt-2 -translate-x-1/2 whitespace-nowrap rounded-lg border border-white/80 bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-ink opacity-0 shadow-glass backdrop-blur-xl transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 dark:border-white/10 dark:bg-[#071629]/95 dark:text-white dark:shadow-glass-dark"
-      >
-        {label}
       </span>
     </button>
   );

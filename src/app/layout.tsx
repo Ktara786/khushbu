@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { themeColor: meta.themeColor, width: "device-width", initialScale: 1 };
 
-const bootScript = `(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;if(d)document.documentElement.classList.add("dark");if(localStorage.getItem("globe-hidden")==="1")document.documentElement.classList.add("globe-hidden");}catch(e){}})();`;
+const bootScript = `(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;if(d)document.documentElement.classList.add("dark");}catch(e){}try{if(localStorage.getItem("globe-hidden")!=="0")document.documentElement.classList.add("globe-hidden");}catch(e){document.documentElement.classList.add("globe-hidden");}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
