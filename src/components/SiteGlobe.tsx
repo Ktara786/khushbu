@@ -1,17 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
-import { X } from "lucide-react";
+import { motion, useScroll, useTransform } from "motion/react";
 import { useGlobeHidden } from "./GlobeToggle";
 import { HeroGlobe } from "./HeroGlobe";
 import type { Portfolio } from "@/types/portfolio";
 
 const DOUBLE_CLICK_MS = 350;
 const SINGLE_CLICK_DELAY_MS = 350;
-const HINT_STORAGE_KEY = "globe-hint-seen";
-const HINT_SCROLL_THRESHOLD = 160;
-const HINT_DURATION_MS = 7000;
 
 /** Elements that should keep their normal click behaviour instead of grabbing the globe. */
 const IGNORE_CLICK_TARGET = [
@@ -68,71 +64,13 @@ export function SiteGlobe({
   const opacity = useTransform(scrollY, [0, 500, 1100], [0.92, 0.6, 0.42]);
   const [playing, setPlaying] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const [hintVisible, setHintVisible] = useState(false);
   const persistedHidden = useGlobeHidden();
   const visuallyHidden = persistedHidden || hidden;
   const globeRef = useRef<HTMLDivElement>(null);
   const clickTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const hintTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastClick = useRef<{ time: number; x: number; y: number } | null>(null);
 
   const stopPlaying = useCallback(() => setPlaying(false), []);
-  const dismissHint = useCallback(() => {
-    setHintVisible(false);
-    if (hintTimer.current !== null) {
-      clearTimeout(hintTimer.current);
-      hintTimer.current = null;
-    }
-  }, []);
-
-  // Show the double-click tip once per session, on the first meaningful scroll.
-  useEffect(() => {
-    let seen = false;
-    try {
-      seen = window.sessionStorage.getItem(HINT_STORAGE_KEY) === "1";
-    } catch {}
-    if (seen) return;
-
-    const showHint = () => {
-      try {
-        if (window.sessionStorage.getItem(HINT_STORAGE_KEY) === "1") return;
-        window.sessionStorage.setItem(HINT_STORAGE_KEY, "1");
-      } catch {}
-      setHintVisible(true);
-      hintTimer.current = setTimeout(() => {
-        hintTimer.current = null;
-        setHintVisible(false);
-      }, HINT_DURATION_MS);
-    };
-
-    const onScroll = () => {
-      if (window.scrollY <= HINT_SCROLL_THRESHOLD) return;
-      window.removeEventListener("scroll", onScroll);
-      showHint();
-    };
-
-    if (window.scrollY > HINT_SCROLL_THRESHOLD) showHint();
-    else window.addEventListener("scroll", onScroll, { passive: true });
-
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      if (hintTimer.current !== null) {
-        clearTimeout(hintTimer.current);
-        hintTimer.current = null;
-      }
-    };
-  }, []);
-
-  // The tip is no longer useful once the visitor plays with or hides the globe.
-  useEffect(() => {
-    if (!playing && !hidden) return;
-    dismissHint();
-    if (hidden) {
-      try {
-        window.sessionStorage.setItem(HINT_STORAGE_KEY, "1");
-      } catch {}
-    }
-  }, [playing, hidden, dismissHint]);
 
   // A single click waits briefly so a double-click can hide the globe instead.
   useEffect(() => {
@@ -308,41 +246,6 @@ export function SiteGlobe({
           </motion.div>
         </>
       )}
-      </div>
-
-      <div
-        role="status"
-        aria-live="polite"
-        className="pointer-events-none fixed inset-x-0 bottom-5 z-[55] flex justify-center px-4 sm:bottom-7"
-      >
-        <AnimatePresence>
-          {hintVisible && !playing && !hidden && (
-            <motion.div
-              key="globe-hint"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 8 }}
-              transition={{ duration: 0.25, ease: "easeOut" }}
-              className="pointer-events-auto flex max-w-[calc(100vw-2rem)] items-center gap-2 rounded-2xl border border-white/80 bg-white/90 py-2 pl-4 pr-2 text-xs font-medium text-muted shadow-glass backdrop-blur-xl dark:border-white/10 dark:bg-[#071629]/90 dark:text-slate-300 dark:shadow-glass-dark sm:rounded-full sm:py-1.5 sm:pr-1.5"
-            >
-              <span className="hidden leading-snug sm:inline">
-                <span className="font-semibold text-ink dark:text-white">Tip:</span>{" "}
-                double-click the globe to hide it · scroll to bring it back
-              </span>
-              <span className="leading-snug sm:hidden">
-                Double-click globe to hide · scroll to show again
-              </span>
-              <button
-                type="button"
-                onClick={dismissHint}
-                aria-label="Dismiss globe tip"
-                className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-muted transition hover:bg-black/[0.06] hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand dark:hover:bg-white/10 dark:hover:text-white"
-              >
-                <X size={14} aria-hidden="true" />
-              </button>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </div>
     </>
   );

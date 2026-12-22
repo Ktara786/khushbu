@@ -148,9 +148,12 @@ export function ProjectCard({
       </div>
 
       {/* Image — clickable link to the project page */}
-      <Link href={`/projects/${project.slug}`} className="block">
+      <Link
+        href={`/projects/${project.slug}`}
+        className={`block col-start-1 row-start-2 self-start lg:row-start-1 ${imagePlacement}`}
+      >
         <div
-          className={`relative col-start-1 row-start-2 self-start w-full cursor-pointer lg:cursor-default ${imagePlacement}`}
+          className="relative w-full cursor-pointer lg:cursor-default"
           onPointerEnter={(e) => {
             if (e.pointerType === "mouse") setHovered(true);
           }}

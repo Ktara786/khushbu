@@ -1,49 +1,15 @@
 "use client";
 
-import { useMemo, useState } from "react";
 import { motion } from "motion/react";
 import { Reveal } from "./Motion";
 import { TechLogo } from "./TechLogo";
-import type { Portfolio, SkillProficiency } from "@/types/portfolio";
+import type { Portfolio } from "@/types/portfolio";
 
 type Skills = Portfolio["skills"];
 type Item = Skills["categories"][number]["items"][number];
 
-const ALL = "All" as const;
-type Filter = typeof ALL | SkillProficiency;
-const PROFICIENCY_ORDER: SkillProficiency[] = ["Strong", "Familiar"];
-
 export function Skills({ data }: { data: Skills }) {
-  const [active, setActive] = useState<Filter>(ALL);
-
   const totalCount = data.categories.reduce((count, category) => count + category.items.length, 0);
-
-  const levels = useMemo(
-    () =>
-      Array.from(
-        new Set(data.categories.flatMap((category) => category.items.map((item) => item.proficiency))),
-      ).sort((a, b) => PROFICIENCY_ORDER.indexOf(a) - PROFICIENCY_ORDER.indexOf(b)),
-    [data.categories],
-  );
-
-  const tabs: Filter[] = [ALL, ...levels];
-
-  const groups = useMemo(
-    () =>
-      data.categories
-        .map((category, index) => ({
-          name: category.name,
-          number: String(index + 1).padStart(2, "0"),
-          items:
-            active === ALL
-              ? category.items
-              : category.items.filter((item) => item.proficiency === active),
-        }))
-        .filter((group) => group.items.length > 0),
-    [active, data.categories],
-  );
-
-  const visibleCount = groups.reduce((count, group) => count + group.items.length, 0);
   const technologyWord = totalCount === 1 ? "technology" : "technologies";
 
   return (
@@ -85,58 +51,30 @@ export function Skills({ data }: { data: Skills }) {
               />
               <span>
                 <span className="font-semibold tabular-nums text-slate-900 dark:text-white">
-                  {visibleCount}
+                  {totalCount}
                 </span>{" "}
-                {active === ALL
-                  ? `${technologyWord} · ${data.categories.length} categories`
-                  : `of ${totalCount} ${technologyWord}`}
+                {technologyWord} · {data.categories.length} categories
               </span>
             </p>
-
-            {/* Proficiency filter */}
-            <div
-              role="group"
-              aria-label="Filter technologies by proficiency"
-              className="inline-flex items-center gap-1 rounded-full border border-slate-900/[0.08] bg-white/75 p-1 shadow-[0_10px_28px_-18px_rgba(15,23,42,0.25)] backdrop-blur-xl dark:border-white/[0.08] dark:bg-[#071629]/60 dark:shadow-none"
-            >
-              {tabs.map((tab) => {
-                const selected = active === tab;
-                return (
-                  <button
-                    key={tab}
-                    type="button"
-                    aria-pressed={selected}
-                    onClick={() => setActive(tab)}
-                    className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f766e]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas dark:focus-visible:ring-[#64E6D6]/70 ${
-                      selected
-                        ? "bg-[#0f766e] text-white shadow-sm dark:bg-[#64E6D6] dark:text-[#04141a] dark:shadow-[0_0_18px_-4px_rgba(100,230,214,0.6)]"
-                        : "text-slate-600 hover:text-slate-900 dark:text-slate-300/75 dark:hover:text-white"
-                    }`}
-                  >
-                    {tab}
-                  </button>
-                );
-              })}
-            </div>
           </div>
         </div>
       </Reveal>
 
-      {/* key={active} replays the staggered entrance on every filter change */}
       <Reveal delay={0.08} className="mt-8 sm:mt-10">
-        <ul
-          key={active}
-          className="grid grid-cols-1 items-start gap-3.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4"
-        >
-          {groups.map((group, index) => (
+        <ul className="grid grid-cols-1 items-start gap-3.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+          {data.categories.map((category, index) => (
             <motion.li
-              key={group.name}
+              key={category.name}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
               className="min-w-0"
             >
-              <SkillGroup number={group.number} title={group.name} items={group.items} />
+              <SkillGroup
+                number={String(index + 1).padStart(2, "0")}
+                title={category.name}
+                items={category.items}
+              />
             </motion.li>
           ))}
         </ul>
@@ -184,7 +122,7 @@ function SkillGroup({ number, title, items }: { number: string; title: string; i
 function SkillChip({ item }: { item: Item }) {
   return (
     <li
-      title={`${item.name} · ${item.proficiency}`}
+      title={item.name}
       className="group/chip inline-flex items-center gap-1 rounded-lg border border-slate-900/[0.06] bg-white/80 py-1 pl-1 pr-1.5 text-xs font-medium text-slate-700 transition duration-200 hover:-translate-y-0.5 hover:border-[#0f766e]/25 hover:bg-white hover:text-slate-900 hover:shadow-[0_6px_16px_-8px_rgba(15,118,110,0.35)] dark:border-white/[0.06] dark:bg-white/[0.035] dark:text-slate-200/90 dark:hover:border-[#64E6D6]/25 dark:hover:bg-white/[0.07] dark:hover:text-white dark:hover:shadow-[0_6px_18px_-8px_rgba(100,230,214,0.35)]"
     >
       <span className="grid h-5 w-5 shrink-0 place-items-center rounded-md bg-slate-900/[0.045] ring-1 ring-slate-900/[0.05] transition duration-200 group-hover/chip:bg-white group-hover/chip:ring-[#0f766e]/15 dark:bg-white/[0.06] dark:ring-white/[0.08] dark:group-hover/chip:bg-white/[0.1] dark:group-hover/chip:ring-white/[0.14]">
@@ -195,7 +133,6 @@ function SkillChip({ item }: { item: Item }) {
         />
       </span>
       <span>{item.name}</span>
-      <span className="sr-only"> — {item.proficiency} proficiency</span>
     </li>
   );
 }

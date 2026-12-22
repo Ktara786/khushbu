@@ -40,14 +40,14 @@
       { "label": "Projects", "href": "#projects" },
       { "label": "Contact", "href": "#contact" }
     ],
-    "cta": { "label": "Resume", "href": "/resume-22-new.pdf" }
+    "cta": { "label": "Resume", "href": "/Khushbutara-Shaikh-Resume.pdf" }
   },
   "hero": {
     "id": "home",
     "greeting": "Hello, I'm",
     "description": "I build fast, responsive web apps with React and Next.js, with hands-on full stack experience taking features from database to UI.",
     "primaryCta": { "label": "View My Work", "href": "#projects" },
-    "resume": { "label": "View Resume", "url": "/resume-22-new.pdf" },
+    "resume": { "label": "View Resume", "url": "/Khushbutara-Shaikh-Resume.pdf" },
     "profileImage": { "src": "", "alt": "Portrait of Khushbutara" },
     "floatingCards": [
       {
@@ -489,7 +489,7 @@
     "eyebrow": "Let's connect",
     "title": "Open to full-time frontend / full stack roles",
     "description": "I'm looking for a product-focused team where I can build user-facing web apps and e-commerce experiences. If you're hiring or think I'd be a good fit, send me a message.",
-    "resume": { "label": "Download Resume", "url": "/resume-22-new.pdf" },
+    "resume": { "label": "Download Resume", "url": "/Khushbutara-Shaikh-Resume.pdf" },
     "emailCta": {
       "title": "Hiring for a frontend or full stack role?",
       "text": "Open an email straight to me with the role, the team or a question. I read everything and reply within 1-2 business days.",
