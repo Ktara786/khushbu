@@ -47,7 +47,10 @@
     "greeting": "Hello, I'm",
     "description": "I build fast, responsive web apps with React and Next.js, with hands-on full stack experience taking features from database to UI.",
     "primaryCta": { "label": "View My Work", "href": "#projects" },
-    "resume": { "label": "View Resume", "url": "/Khushbutara-Shaikh-Resume.pdf" },
+    "resume": {
+      "label": "View Resume",
+      "url": "/Khushbutara-Shaikh-Resume.pdf"
+    },
     "profileImage": { "src": "", "alt": "Portrait of Khushbutara" },
     "floatingCards": [
       {
@@ -63,33 +66,33 @@
     ]
   },
   "about": {
-  "id": "about",
-  "eyebrow": "About me",
-  "title": "Design-minded, client-ready.",
-  "paragraphs": [
-    "I'm a frontend developer with full stack experience. In just over a year, I've gone from intern to shipping real client work: headless Shopify and Medusa storefronts at Dynamic Dreamz, and a paid financial platform that I built solo, from requirements to deployment.",
-    "I care about the details users actually feel: fast pages, clear interfaces and checkout flows that don't break. I'm comfortable on the backend too, so I can own a feature from database to UI, and I'm happy to join client calls to explain trade-offs in plain language.",
-    "I use AI tools to move faster, and I review everything I ship.",
-    "I'm looking for a full-time frontend or full stack role on a product-focused team, ideally building e-commerce or user-facing web applications, where I can keep learning from experienced engineers."
-  ],
-  "cards": [
-    {
-      "icon": "ShoppingBag",
-      "title": "Where I'm strongest",
-      "text": "Headless e-commerce with Shopify Hydrogen, Medusa.js and GraphQL storefronts."
-    },
-    {
-      "icon": "MessagesSquare",
-      "title": "How I work",
-      "text": "I join client meetings, clarify requirements early and explain technical decisions simply."
-    },
-    {
-      "icon": "Target",
-      "title": "What I'm looking for",
-      "text": "A full-time frontend or full stack role on a product team that values quality and growth."
-    }
-  ]
-},
+    "id": "about",
+    "eyebrow": "About me",
+    "title": "Design-minded, client-ready.",
+    "paragraphs": [
+      "I'm a frontend developer with full stack experience. In just over a year, I've gone from intern to shipping real client work: headless Shopify and Medusa storefronts at Dynamic Dreamz, and a paid financial platform that I built solo, from requirements to deployment.",
+      "I care about the details users actually feel: fast pages, clear interfaces and checkout flows that don't break. I'm comfortable on the backend too, so I can own a feature from database to UI, and I'm happy to join client calls to explain trade-offs in plain language.",
+      "I use AI tools to move faster, and I review everything I ship.",
+      "I'm looking for a full-time frontend or full stack role on a product-focused team, ideally building e-commerce or user-facing web applications, where I can keep learning from experienced engineers."
+    ],
+    "cards": [
+      {
+        "icon": "ShoppingBag",
+        "title": "Where I'm strongest",
+        "text": "Headless e-commerce with Shopify Hydrogen, Medusa.js and GraphQL storefronts."
+      },
+      {
+        "icon": "MessagesSquare",
+        "title": "How I work",
+        "text": "I join client meetings, clarify requirements early and explain technical decisions simply."
+      },
+      {
+        "icon": "Target",
+        "title": "What I'm looking for",
+        "text": "A full-time frontend or full stack role on a product team that values quality and growth."
+      }
+    ]
+  },
   "skills": {
     "id": "skills",
     "eyebrow": "My Technical Toolkit",
@@ -101,16 +104,32 @@
         "items": [
           { "name": "React.js", "logo": "react", "proficiency": "Strong" },
           { "name": "Next.js", "logo": "nextdotjs", "proficiency": "Strong" },
-          { "name": "TypeScript", "logo": "typescript", "proficiency": "Strong" },
-          { "name": "JavaScript", "logo": "javascript", "proficiency": "Strong" },
-          { "name": "Tailwind CSS", "logo": "tailwindcss", "proficiency": "Strong" }
+          {
+            "name": "TypeScript",
+            "logo": "typescript",
+            "proficiency": "Strong"
+          },
+          {
+            "name": "JavaScript",
+            "logo": "javascript",
+            "proficiency": "Strong"
+          },
+          {
+            "name": "Tailwind CSS",
+            "logo": "tailwindcss",
+            "proficiency": "Strong"
+          }
         ]
       },
       {
         "name": "Backend & APIs",
         "items": [
           { "name": "Node.js", "logo": "nodedotjs", "proficiency": "Strong" },
-          { "name": "REST APIs", "icon": "Workflow", "proficiency": "Familiar" },
+          {
+            "name": "REST APIs",
+            "icon": "Workflow",
+            "proficiency": "Familiar"
+          },
           { "name": "GraphQL", "logo": "graphql", "proficiency": "Familiar" }
         ]
       },
@@ -118,14 +137,23 @@
         "name": "Database",
         "items": [
           { "name": "Supabase", "logo": "supabase", "proficiency": "Strong" },
-          { "name": "PostgreSQL", "logo": "postgresql", "proficiency": "Familiar" }
+          {
+            "name": "PostgreSQL",
+            "logo": "postgresql",
+            "proficiency": "Familiar"
+          },
+          { "name": "MongoDB", "logo": "mongodb", "proficiency": "Strong" }
         ]
       },
       {
         "name": "Commerce Platforms",
         "items": [
           { "name": "Medusa.js", "logo": "medusa", "proficiency": "Strong" },
-          { "name": "Shopify Hydrogen", "logo": "shopify", "proficiency": "Strong" }
+          {
+            "name": "Shopify Hydrogen",
+            "logo": "shopify",
+            "proficiency": "Strong"
+          }
         ]
       }
     ]
@@ -147,249 +175,247 @@
       "status": "Status"
     },
     "items": [
-      
-{
-  "slug": "headless-ecommerce-platform",
-  "title": "Headless E-commerce Platform",
-  "category": "Confidential Client Project",
-  "summary": "A modern headless jewellery commerce platform built to deliver a flexible shopping experience with dynamic product configurations, personalized product options, and integrated commerce functionality.",
-  "image": "/Images/jewellery-project.png",
-  "imageAlt": "Headless jewellery commerce platform with product cards, configuration options, and shopping interface",
-  "tags": [
-    "Next.js",
-    "React",
-    "TypeScript",
-    "Medusa.js",
-    "Tailwind CSS",
-    "REST APIs"
-  ],
-  "liveUrl": "",
-  "sourceUrl": "",
-  "detail": {
-    "overview": "Worked on a headless e-commerce platform focused on migrating a traditional commerce experience into a modern Next.js storefront integrated with Medusa.js. The project involved dynamic product experiences, configurable jewellery products, customer account functionality, and commerce workflows.",
-    "role": "Full Stack Developer, primarily responsible for storefront development, API integration, application logic, and backend integration.",
-    "highlights": [
-      "Developed dynamic product listing and product detail experiences.",
-      "Integrated Medusa.js APIs for products, categories, cart, and customer functionality.",
-      "Implemented configurable jewellery products with diamond and setting selection.",
-      "Developed wishlist functionality with persistent storage and customer account synchronization.",
-      "Implemented cart persistence and synchronization across customer sessions.",
-      "Integrated product media galleries, videos, and interactive product experiences.",
-      "Implemented currency switching and dynamic product options.",
-      "Integrated the iJewel3D product configurator into product detail pages (PDPs), enabling interactive 3D product customization."
-    ],
-    "stack": [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Medusa.js v2",
-      "Medusa JS SDK",
-      "Tailwind CSS",
-      "REST APIs"
-    ],
-    "status": "Completed – Client Project",
-    "challenges": [
-      "Integrating a headless storefront with backend commerce services.",
-      "Managing complex product configurations and dynamic product options.",
-      "Maintaining cart and wishlist consistency across login sessions.",
-      "Handling product media and dynamic product data.",
-      "Building reusable storefront components without breaking existing functionality."
-    ],
-    "learnings": [
-      "Working with headless commerce architecture.",
-      "Integrating Medusa.js backend services with Next.js.",
-      "Managing complex e-commerce application state.",
-      "Building configurable product experiences.",
-      "Implementing persistent cart and wishlist workflows."
-    ]
-  }
-},
+      {
+        "slug": "headless-ecommerce-platform",
+        "title": "Headless E-commerce Platform",
+        "category": "Confidential Client Project",
+        "summary": "A modern headless jewellery commerce platform built to deliver a flexible shopping experience with dynamic product configurations, personalized product options, and integrated commerce functionality.",
+        "image": "/Images/jewellery-project.png",
+        "imageAlt": "Headless jewellery commerce platform with product cards, configuration options, and shopping interface",
+        "tags": [
+          "Next.js",
+          "React",
+          "TypeScript",
+          "Medusa.js",
+          "Tailwind CSS",
+          "REST APIs"
+        ],
+        "liveUrl": "",
+        "sourceUrl": "",
+        "detail": {
+          "overview": "Worked on a headless e-commerce platform focused on migrating a traditional commerce experience into a modern Next.js storefront integrated with Medusa.js. The project involved dynamic product experiences, configurable jewellery products, customer account functionality, and commerce workflows.",
+          "role": "Full Stack Developer, primarily responsible for storefront development, API integration, application logic, and backend integration.",
+          "highlights": [
+            "Developed dynamic product listing and product detail experiences.",
+            "Integrated Medusa.js APIs for products, categories, cart, and customer functionality.",
+            "Implemented configurable jewellery products with diamond and setting selection.",
+            "Developed wishlist functionality with persistent storage and customer account synchronization.",
+            "Implemented cart persistence and synchronization across customer sessions.",
+            "Integrated product media galleries, videos, and interactive product experiences.",
+            "Implemented currency switching and dynamic product options.",
+            "Integrated the iJewel3D product configurator into product detail pages (PDPs), enabling interactive 3D product customization."
+          ],
+          "stack": [
+            "Next.js",
+            "React",
+            "TypeScript",
+            "Medusa.js v2",
+            "Medusa JS SDK",
+            "Tailwind CSS",
+            "REST APIs"
+          ],
+          "status": "Completed – Client Project",
+          "challenges": [
+            "Integrating a headless storefront with backend commerce services.",
+            "Managing complex product configurations and dynamic product options.",
+            "Maintaining cart and wishlist consistency across login sessions.",
+            "Handling product media and dynamic product data.",
+            "Building reusable storefront components without breaking existing functionality."
+          ],
+          "learnings": [
+            "Working with headless commerce architecture.",
+            "Integrating Medusa.js backend services with Next.js.",
+            "Managing complex e-commerce application state.",
+            "Building configurable product experiences.",
+            "Implementing persistent cart and wishlist workflows."
+          ]
+        }
+      },
 
-{
-  "slug": "enterprise-ecommerce-storefront",
-  "title": "Enterprise E-commerce Storefront",
-  "category": "Confidential Client Project",
-  "summary": "A modern Shopify-powered commerce storefront focused on dynamic product experiences, collection discovery, advanced product filtering, membership pricing, and seamless shopping workflows.",
-  "image": "/Images/e-commerce-attire.png",
-  "imageAlt": "Modern fashion e-commerce storefront showing product collections and shopping interface",
-  "tags": [
-    "Shopify",
-    "Hydrogen",
-    "React",
-    "React Router",
-    "TypeScript",
-    "GraphQL",
-    "Boost Product Filter & Search",
-    "Google Analytics 4"
-  ],
-  "liveUrl": "",
-  "sourceUrl": "",
-  "detail": {
-    "overview": "Worked on a Shopify-powered e-commerce storefront using Hydrogen and React Router. The project involved storefront feature development, Shopify Storefront API integration, GraphQL data fetching, Boost-powered collection filtering, cart workflows, membership pricing, and analytics tracking.",
-    "role": "Frontend Developer responsible for storefront development, API integration, dynamic data handling, application logic, and e-commerce feature implementation.",
-    "highlights": [
-      "Developed and enhanced dynamic storefront sections.",
-      "Implemented collection discovery and fabric-based shopping experiences.",
-      "Integrated Shopify Storefront API using GraphQL for dynamic product and collection data.",
-      "Integrated Boost Product Filter & Search API for dynamic collection filtering.",
-      "Implemented cart merging and cart-related functionality.",
-      "Integrated membership pricing across multiple storefront sections.",
-      "Worked on custom events and enhanced e-commerce tracking implementation.",
-      "Integrated Google Analytics 4 (GA4) for storefront analytics and user interaction tracking.",
-      "Migrated selected storefront components to React Router architecture.",
-      "Worked on storefront feature improvements and production issue resolution."
-    ],
-    "stack": [
-      "Shopify",
-      "Hydrogen",
-      "React",
-      "React Router v7",
-      "TypeScript",
-      "GraphQL",
-      "Shopify Storefront API",
-      "Boost Product Filter & Search",
-      "Google Analytics 4",
-      "CSS"
-    ],
-    "status": "Client Project – Feature Development and Maintenance",
-    "challenges": [
-      "Working within an existing production storefront architecture.",
-      "Handling dynamic Shopify data and storefront API limitations.",
-      "Integrating third-party collection filtering functionality.",
-      "Maintaining consistent cart and membership pricing behavior.",
-      "Migrating existing functionality while preserving current storefront behavior.",
-      "Implementing and validating e-commerce analytics events."
-    ],
-    "learnings": [
-      "Working with Shopify Hydrogen and React Router architecture.",
-      "Using GraphQL for Shopify Storefront API integration.",
-      "Integrating third-party APIs for advanced collection filtering.",
-      "Managing complex cart and pricing workflows.",
-      "Implementing GA4 tracking and enhanced e-commerce events.",
-      "Working with existing production applications and maintaining feature stability."
-    ]
-  }
-},
+      {
+        "slug": "enterprise-ecommerce-storefront",
+        "title": "Enterprise E-commerce Storefront",
+        "category": "Confidential Client Project",
+        "summary": "A modern Shopify-powered commerce storefront focused on dynamic product experiences, collection discovery, advanced product filtering, membership pricing, and seamless shopping workflows.",
+        "image": "/Images/e-commerce-attire.png",
+        "imageAlt": "Modern fashion e-commerce storefront showing product collections and shopping interface",
+        "tags": [
+          "Shopify",
+          "Hydrogen",
+          "React",
+          "React Router",
+          "TypeScript",
+          "GraphQL",
+          "Boost Product Filter & Search",
+          "Google Analytics 4"
+        ],
+        "liveUrl": "",
+        "sourceUrl": "",
+        "detail": {
+          "overview": "Worked on a Shopify-powered e-commerce storefront using Hydrogen and React Router. The project involved storefront feature development, Shopify Storefront API integration, GraphQL data fetching, Boost-powered collection filtering, cart workflows, membership pricing, and analytics tracking.",
+          "role": "Frontend Developer responsible for storefront development, API integration, dynamic data handling, application logic, and e-commerce feature implementation.",
+          "highlights": [
+            "Developed and enhanced dynamic storefront sections.",
+            "Implemented collection discovery and fabric-based shopping experiences.",
+            "Integrated Shopify Storefront API using GraphQL for dynamic product and collection data.",
+            "Integrated Boost Product Filter & Search API for dynamic collection filtering.",
+            "Implemented cart merging and cart-related functionality.",
+            "Integrated membership pricing across multiple storefront sections.",
+            "Worked on custom events and enhanced e-commerce tracking implementation.",
+            "Integrated Google Analytics 4 (GA4) for storefront analytics and user interaction tracking.",
+            "Migrated selected storefront components to React Router architecture.",
+            "Worked on storefront feature improvements and production issue resolution."
+          ],
+          "stack": [
+            "Shopify",
+            "Hydrogen",
+            "React",
+            "React Router v7",
+            "TypeScript",
+            "GraphQL",
+            "Shopify Storefront API",
+            "Boost Product Filter & Search",
+            "Google Analytics 4",
+            "CSS"
+          ],
+          "status": "Client Project – Feature Development and Maintenance",
+          "challenges": [
+            "Working within an existing production storefront architecture.",
+            "Handling dynamic Shopify data and storefront API limitations.",
+            "Integrating third-party collection filtering functionality.",
+            "Maintaining consistent cart and membership pricing behavior.",
+            "Migrating existing functionality while preserving current storefront behavior.",
+            "Implementing and validating e-commerce analytics events."
+          ],
+          "learnings": [
+            "Working with Shopify Hydrogen and React Router architecture.",
+            "Using GraphQL for Shopify Storefront API integration.",
+            "Integrating third-party APIs for advanced collection filtering.",
+            "Managing complex cart and pricing workflows.",
+            "Implementing GA4 tracking and enhanced e-commerce events.",
+            "Working with existing production applications and maintaining feature stability."
+          ]
+        }
+      },
 
+      {
+        "slug": "financial-freedom-assessment",
+        "title": "FreedomCheckup – Financial Freedom Platform",
+        "category": "Freelance Client Project",
+        "summary": "A financial wellness platform that helps users understand their financial health, estimate their financial freedom age, and discover actionable steps towards financial independence.",
+        "image": "/Images/freedomcheckup-project.png",
+        "imageAlt": "FreedomCheckup financial assessment platform showing its questionnaire and financial dashboard",
+        "tags": [
+          "Next.js",
+          "TypeScript",
+          "React",
+          "Tailwind CSS",
+          "Supabase",
+          "Razorpay",
+          "Google Analytics 4"
+        ],
+        "liveUrl": "https://freedomcheckup.com",
+        "sourceUrl": "",
+        "detail": {
+          "overview": "FreedomCheckup is a freelance client project focused on helping people understand their current financial position and work towards financial independence. The platform guides users through a dynamic financial questionnaire and generates personalised financial insights, including financial health, net worth, wealth gaps, and estimated financial freedom age.",
+          "role": "Worked as a Frontend Tech Lead and Full-stack Developer, leading frontend development and contributing to application architecture, questionnaire implementation, Supabase integration, payment workflows, authentication, dashboard development, and analytics.",
+          "highlights": [
+            "Designed and developed the product landing page and financial assessment questionnaire.",
+            "Implemented financial assessment functionality to evaluate users' financial health, net worth, wealth gaps, and estimated financial freedom age.",
+            "Integrated Supabase authentication and PostgreSQL database services.",
+            "Integrated Razorpay payment gateway with server-side payment verification.",
+            "Redesigned and implemented the complete assessment-to-payment journey across three major iterations: dynamic questionnaire flow, login-before-payment, and payment-first with automatic user sign-in.",
+            "Developed a personalised financial dashboard with financial insights and downloadable PDF reports.",
+            "Implemented a 7-day financial awareness journey with daily activities, progress tracking, and a downloadable, shareable completion certificate.",
+            "Integrated Google Analytics 4 to track assessment activity, user interactions, and conversion funnels."
+          ],
+          "stack": [
+            "Next.js",
+            "React",
+            "TypeScript",
+            "Tailwind CSS",
+            "Supabase",
+            "PostgreSQL",
+            "Razorpay",
+            "Resend",
+            "Google Analytics 4"
+          ],
+          "status": "Live – Ongoing freelance project",
+          "challenges": [
+            "Managing dynamic questionnaire flows and conditional question visibility.",
+            "Maintaining consistency between frontend assessment progress and backend data.",
+            "Implementing secure payment verification and report access.",
+            "Designing complex financial calculations and presenting results in an understandable way.",
+            "Creating a responsive dashboard and PDF reporting experience."
+          ],
+          "learnings": [
+            "Building a complete product workflow from assessment to payment and dashboard access.",
+            "Working with Supabase authentication and database integration.",
+            "Integrating payment gateways into a Next.js application.",
+            "Designing data-driven dashboards and user journeys.",
+            "Implementing analytics to understand user behaviour and conversion funnels.",
+            "Adapting existing application workflows to changing business requirements while maintaining existing functionality and data consistency."
+          ]
+        }
+      },
 
-    {
-  "slug": "financial-freedom-assessment",
-  "title": "FreedomCheckup – Financial Freedom Platform",
-  "category": "Freelance Client Project",
-  "summary": "A financial wellness platform that helps users understand their financial health, estimate their financial freedom age, and discover actionable steps towards financial independence.",
-  "image": "/Images/freedomcheckup-project.png",
-  "imageAlt": "FreedomCheckup financial assessment platform showing its questionnaire and financial dashboard",
-  "tags": [
-    "Next.js",
-    "TypeScript",
-    "React",
-    "Tailwind CSS",
-    "Supabase",
-    "Razorpay",
-    "Google Analytics 4"
-  ],
-  "liveUrl": "https://freedomcheckup.com",
-  "sourceUrl": "",
-  "detail": {
-    "overview": "FreedomCheckup is a freelance client project focused on helping people understand their current financial position and work towards financial independence. The platform guides users through a dynamic financial questionnaire and generates personalised financial insights, including financial health, net worth, wealth gaps, and estimated financial freedom age.",
-    "role": "Worked as a Frontend Tech Lead and Full-stack Developer, leading frontend development and contributing to application architecture, questionnaire implementation, Supabase integration, payment workflows, authentication, dashboard development, and analytics.",
-    "highlights": [
-      "Designed and developed the product landing page and financial assessment questionnaire.",
-      "Implemented financial assessment functionality to evaluate users' financial health, net worth, wealth gaps, and estimated financial freedom age.",
-      "Integrated Supabase authentication and PostgreSQL database services.",
-      "Integrated Razorpay payment gateway with server-side payment verification.",
-      "Redesigned and implemented the complete assessment-to-payment journey across three major iterations: dynamic questionnaire flow, login-before-payment, and payment-first with automatic user sign-in.",
-      "Developed a personalised financial dashboard with financial insights and downloadable PDF reports.",
-      "Implemented a 7-day financial awareness journey with daily activities, progress tracking, and a downloadable, shareable completion certificate.",
-      "Integrated Google Analytics 4 to track assessment activity, user interactions, and conversion funnels."
-    ],
-    "stack": [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "Supabase",
-      "PostgreSQL",
-      "Razorpay",
-      "Resend",
-      "Google Analytics 4"
-    ],
-    "status": "Live – Ongoing freelance project",
-    "challenges": [
-      "Managing dynamic questionnaire flows and conditional question visibility.",
-      "Maintaining consistency between frontend assessment progress and backend data.",
-      "Implementing secure payment verification and report access.",
-      "Designing complex financial calculations and presenting results in an understandable way.",
-      "Creating a responsive dashboard and PDF reporting experience."
-    ],
-    "learnings": [
-      "Building a complete product workflow from assessment to payment and dashboard access.",
-      "Working with Supabase authentication and database integration.",
-      "Integrating payment gateways into a Next.js application.",
-      "Designing data-driven dashboards and user journeys.",
-      "Implementing analytics to understand user behaviour and conversion funnels.",
-      "Adapting existing application workflows to changing business requirements while maintaining existing functionality and data consistency."
-    ]
-  }
-},
-
-{
-  "slug": "research-ecommerce-platform",
-  "title": "Research E-commerce Platform",
-  "category": "Confidential Client Project",
-  "summary": "A multilingual e-commerce platform featuring research-focused product information, batch transparency, professional account experiences, and dynamic product data.",
-  "image": "/Images/Research-ecommerce.png",
-  "imageAlt": "Scientific research e-commerce storefront with product information, batch details, and professional dashboard elements",
-  "tags": [
-    "Next.js",
-    "React",
-    "TypeScript",
-    "WooCommerce",
-    "REST APIs",
-    "Multilingual"
-  ],
-  "liveUrl": "",
-  "sourceUrl": "",
-  "detail": {
-    "overview": "Worked on a research-focused e-commerce storefront built with Next.js and integrated with WooCommerce. The platform includes multilingual storefront experiences, dynamic product information, professional account functionality, and research-related product data.",
-    "role": "Frontend Developer responsible for storefront development, API integration, dynamic product functionality, multilingual implementation, and application logic.",
-    "highlights": [
-      "Implemented dynamic product and category experiences.",
-      "Developed Professional Access functionality for approved professional accounts.",
-      "Integrated FEFO-based current batch selection.",
-      "Implemented product purity information and Certificate of Analysis (COA) visibility.",
-      "Worked on multilingual support across product, category, and customer account pages.",
-      "Integrated dynamic product and professional account information from WooCommerce.",
-      "Implemented research-focused content sections and scientific specifications.",
-      "Integrated blog pages and improved shipping and returns page layouts.",
-      "Implemented dynamic frontend labels and multilingual category content."
-    ],
-    "stack": [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "WooCommerce",
-      "REST APIs",
-      "Tailwind CSS",
-      "Multilingual Integration"
-    ],
-    "status": "Client Project – Ongoing Development",
-    "challenges": [
-      "Managing multilingual content across multiple storefront sections.",
-      "Handling dynamic product and batch-related information.",
-      "Implementing account-dependent content visibility.",
-      "Maintaining consistency between frontend and WooCommerce data.",
-      "Building reusable components for complex product information."
-    ],
-    "learnings": [
-      "Integrating WooCommerce with a headless Next.js storefront.",
-      "Building multilingual e-commerce experiences.",
-      "Implementing role-based storefront functionality.",
-      "Working with dynamic product and batch information.",
-      "Managing complex frontend data and conditional rendering."
-    ]
-  }
-}
+      {
+        "slug": "research-ecommerce-platform",
+        "title": "Research E-commerce Platform",
+        "category": "Confidential Client Project",
+        "summary": "A multilingual e-commerce platform featuring research-focused product information, batch transparency, professional account experiences, and dynamic product data.",
+        "image": "/Images/Research-ecommerce.png",
+        "imageAlt": "Scientific research e-commerce storefront with product information, batch details, and professional dashboard elements",
+        "tags": [
+          "Next.js",
+          "React",
+          "TypeScript",
+          "WooCommerce",
+          "REST APIs",
+          "Multilingual"
+        ],
+        "liveUrl": "",
+        "sourceUrl": "",
+        "detail": {
+          "overview": "Worked on a research-focused e-commerce storefront built with Next.js and integrated with WooCommerce. The platform includes multilingual storefront experiences, dynamic product information, professional account functionality, and research-related product data.",
+          "role": "Frontend Developer responsible for storefront development, API integration, dynamic product functionality, multilingual implementation, and application logic.",
+          "highlights": [
+            "Implemented dynamic product and category experiences.",
+            "Developed Professional Access functionality for approved professional accounts.",
+            "Integrated FEFO-based current batch selection.",
+            "Implemented product purity information and Certificate of Analysis (COA) visibility.",
+            "Worked on multilingual support across product, category, and customer account pages.",
+            "Integrated dynamic product and professional account information from WooCommerce.",
+            "Implemented research-focused content sections and scientific specifications.",
+            "Integrated blog pages and improved shipping and returns page layouts.",
+            "Implemented dynamic frontend labels and multilingual category content."
+          ],
+          "stack": [
+            "Next.js",
+            "React",
+            "TypeScript",
+            "WooCommerce",
+            "REST APIs",
+            "Tailwind CSS",
+            "Multilingual Integration"
+          ],
+          "status": "Client Project – Ongoing Development",
+          "challenges": [
+            "Managing multilingual content across multiple storefront sections.",
+            "Handling dynamic product and batch-related information.",
+            "Implementing account-dependent content visibility.",
+            "Maintaining consistency between frontend and WooCommerce data.",
+            "Building reusable components for complex product information."
+          ],
+          "learnings": [
+            "Integrating WooCommerce with a headless Next.js storefront.",
+            "Building multilingual e-commerce experiences.",
+            "Implementing role-based storefront functionality.",
+            "Working with dynamic product and batch information.",
+            "Managing complex frontend data and conditional rendering."
+          ]
+        }
+      }
     ]
   },
 
@@ -412,7 +438,7 @@
           "Coordinated client communication and project delivery independently during the team lead's absence."
         ]
       },
-       {
+      {
         "role": "Freelance Full Stack Developer",
         "company": "FreedomCheckup",
         "period": "Jul 2026 – Nov 2026",
@@ -437,7 +463,6 @@
           "Researched feature enhancements and coordinated approved development tasks with frontend and backend developers."
         ]
       }
-     
     ]
   },
 
@@ -489,7 +514,10 @@
     "eyebrow": "Let's connect",
     "title": "Open to full-time frontend / full stack roles",
     "description": "I'm looking for a product-focused team where I can build user-facing web apps and e-commerce experiences. If you're hiring or think I'd be a good fit, send me a message.",
-    "resume": { "label": "Download Resume", "url": "/Khushbutara-Shaikh-Resume.pdf" },
+    "resume": {
+      "label": "Download Resume",
+      "url": "/Khushbutara-Shaikh-Resume.pdf"
+    },
     "emailCta": {
       "title": "Hiring for a frontend or full stack role?",
       "text": "Open an email straight to me with the role, the team or a question. I read everything and reply within 1-2 business days.",
@@ -516,5 +544,5 @@
       "icon": "Github"
     }
   ],
-  "footer": { "text": "Khushbutara." }
+  "footer": { "text": "Designed & Built By Khushbutara Shaikh" }
 }
