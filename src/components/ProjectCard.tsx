@@ -62,9 +62,16 @@ export function ProjectCard({
       >
         {/* Eyebrow + title */}
         <div className="col-start-1 row-start-1 flex min-w-0 flex-col gap-4 lg:gap-5">
-          <span className="text-brand dark:text-[#64E6D6] text-xs font-semibold uppercase tracking-[0.18em]">
-            Featured Project
-          </span>
+          <div className="flex items-center gap-2">
+            <span className="text-brand dark:text-[#64E6D6] text-xs font-semibold uppercase tracking-[0.18em]">
+              Featured Project
+            </span>
+            {!project.liveUrl && !project.sourceUrl && (
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/50 bg-amber-500/10 px-3 py-1 text-[10px] font-semibold tracking-wider text-amber-700 uppercase shadow-sm dark:border-amber-400/60 dark:bg-amber-900/20 dark:text-amber-300">
+                Confidential
+              </span>
+            )}
+          </div>
 
           {/* Title – clickable link to the project page */}
           <h2 className="text-ink dark:text-white text-2xl sm:text-3xl lg:text-3xl font-bold tracking-tight leading-[1.05] rounded">
