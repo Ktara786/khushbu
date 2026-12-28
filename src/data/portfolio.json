@@ -15,7 +15,6 @@
       "Shopify Hydrogen",
       "Medusa.js",
       "Supabase",
-      "WooCommerce",
       "Razorpay",
       "PostgreSQL",
       "Headless E-commerce",
@@ -370,14 +369,14 @@
           "Next.js",
           "React",
           "TypeScript",
-          "WooCommerce",
+          "Medusa",
           "REST APIs",
           "Multilingual"
         ],
         "liveUrl": "",
         "sourceUrl": "",
         "detail": {
-          "overview": "Worked on a research-focused e-commerce storefront built with Next.js and integrated with WooCommerce. The platform includes multilingual storefront experiences, dynamic product information, professional account functionality, and research-related product data.",
+          "overview": "Worked on a research-focused e-commerce storefront built with Next.js and integrated with Medusa. The platform includes multilingual storefront experiences, dynamic product information, professional account functionality, and research-related product data.",
           "role": "Frontend Developer responsible for storefront development, API integration, dynamic product functionality, multilingual implementation, and application logic.",
           "highlights": [
             "Implemented dynamic product and category experiences.",
@@ -385,7 +384,7 @@
             "Integrated FEFO-based current batch selection.",
             "Implemented product purity information and Certificate of Analysis (COA) visibility.",
             "Worked on multilingual support across product, category, and customer account pages.",
-            "Integrated dynamic product and professional account information from WooCommerce.",
+            "Integrated dynamic product and professional account information from Medusa.",
             "Implemented research-focused content sections and scientific specifications.",
             "Integrated blog pages and improved shipping and returns page layouts.",
             "Implemented dynamic frontend labels and multilingual category content."
@@ -394,7 +393,7 @@
             "Next.js",
             "React",
             "TypeScript",
-            "WooCommerce",
+            "Medusa",
             "REST APIs",
             "Tailwind CSS",
             "Multilingual Integration"
@@ -404,11 +403,11 @@
             "Managing multilingual content across multiple storefront sections.",
             "Handling dynamic product and batch-related information.",
             "Implementing account-dependent content visibility.",
-            "Maintaining consistency between frontend and WooCommerce data.",
+            "Maintaining consistency between frontend and Medusa data.",
             "Building reusable components for complex product information."
           ],
           "learnings": [
-            "Integrating WooCommerce with a headless Next.js storefront.",
+            "Integrating Medusa with a headless Next.js storefront.",
             "Building multilingual e-commerce experiences.",
             "Implementing role-based storefront functionality.",
             "Working with dynamic product and batch information.",
